@@ -6,6 +6,7 @@ const zhCN: Record<I18nKey, string> = {
   'nav.home': '首页',
   'nav.level': '我的职级',
   'nav.career': '职级对比',
+  'nav.target': '目标与差距',
   'nav.match': '技能匹配',
   'nav.topics': '主题',
   'account.menu': '账户',

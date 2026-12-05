@@ -179,6 +179,13 @@ function onQuizBatchSelected(batch: {
           @click="closeMobile"
         />
         <NavItem
+          :label="t('nav.target')"
+          icon="target"
+          to="/target"
+          :active="page === 'target'"
+          @click="closeMobile"
+        />
+        <NavItem
           :label="t('nav.match')"
           icon="match"
           to="/onboarding"

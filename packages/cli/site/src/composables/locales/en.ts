@@ -4,6 +4,7 @@ const en = {
   'nav.home': 'Home',
   'nav.level': 'Your level',
   'nav.career': 'Career levels',
+  'nav.target': 'Target & gaps',
   'nav.match': 'Match my skills',
   'nav.topics': 'Topics',
   'account.menu': 'Account',
