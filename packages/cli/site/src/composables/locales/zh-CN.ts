@@ -92,6 +92,22 @@ const zhCN: Record<I18nKey, string> = {
   'review.stale': '久未复习',
   'review.daysAgo': '天前',
   'review.never': '未练习',
+  'career.title': '职级对比',
+  'career.subtitle': '对比各公司的工程师职级。悬停查看薪酬；点击带课程的职级可打开对应的晋升课程。',
+  'career.companies': '公司',
+  'career.track': '职业路径',
+  'career.totalComp': '预估年度总薪酬',
+  'career.salary': '基本工资',
+  'career.stock': '股票 / 年',
+  'career.bonus': '奖金',
+  'career.noComp': '暂无薪酬数据。请在 .learn/career-levels.json 中为该职级添加 "comp"。',
+  'career.sourceDefault':
+    '当前显示内置示例职级。复制到 .learn/career-levels.json 后即可编辑职级并添加薪酬。',
+  'career.sourceProject': '已从 .learn/career-levels.json 加载。',
+  'career.openCourse': '打开课程',
+  'career.noneSelected': '请至少选择一家公司。',
+  'career.lessons': '课程',
+  'career.clickForLessons': '点击打开本次晋升的课程 →',
 };
 
 export default zhCN;

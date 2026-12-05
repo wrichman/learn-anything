@@ -1,0 +1,84 @@
+<script setup lang="ts">
+import { computed, ref } from 'vue';
+import { useRouter } from 'vue-router';
+import { useI18n } from '@/composables/useI18n';
+import { useCareerLevels, type CareerLevel } from '@/composables/useCareerLevels';
+import { useCourseNavigation } from '@/composables/useCourseNavigation';
+import LevelTrack from '@/components/career/LevelTrack.vue';
+
+const STORAGE_KEY = 'learn-anything-career-track';
+
+const emit = defineEmits<{ navigated: [] }>();
+
+const router = useRouter();
+const { t } = useI18n();
+const { data } = useCareerLevels();
+const { openCourse } = useCourseNavigation();
+
+/** A company the user picked from the select; remembered across visits. */
+const chosen = ref<string>(
+  (typeof localStorage !== 'undefined' && localStorage.getItem(STORAGE_KEY)) || '',
+);
+
+/** The user's pick if it still exists, else the first company with a course, else the first. */
+const companySlug = computed<string>({
+  get() {
+    const companies = data.value.companies;
+    if (companies.some((c) => c.slug === chosen.value)) return chosen.value;
+    return (companies.find((c) => c.courseTopic) ?? companies[0])?.slug ?? '';
+  },
+  set(slug) {
+    chosen.value = slug;
+    if (typeof localStorage !== 'undefined') localStorage.setItem(STORAGE_KEY, slug);
+  },
+});
+
+const company = computed(() => data.value.companies.find((c) => c.slug === companySlug.value));
+
+function onLevelClick(level: CareerLevel) {
+  const c = company.value;
+  if (c?.courseTopic && level.courseDomain) {
+    void openCourse(c.courseTopic, level.courseDomain);
+    emit('navigated');
+  }
+}
+
+function openPage() {
+  void router.push('/career');
+  emit('navigated');
+}
+</script>
+
+<template>
+  <section v-if="company" class="mt-6">
+    <div class="mb-2 flex items-center justify-between">
+      <p class="text-xs font-semibold text-text-2 uppercase tracking-wide">
+        {{ t('career.track') }}
+      </p>
+      <button
+        type="button"
+        class="text-xs text-text-3 hover:text-brand-2 transition-colors cursor-pointer"
+        @click="openPage"
+      >
+        {{ t('career.title') }} →
+      </button>
+    </div>
+
+    <select
+      v-model="companySlug"
+      class="mb-3 w-full rounded-md border border-(--color-divider) bg-(--color-bg) px-2 py-1.5 text-sm text-text-1 cursor-pointer"
+      :aria-label="t('career.companies')"
+    >
+      <option v-for="c in data.companies" :key="c.slug" :value="c.slug">{{ c.name }}</option>
+    </select>
+
+    <LevelTrack
+      :company="company"
+      :currency="data.currency"
+      :default-location="data.defaultLocation"
+      :unit="24"
+      compact
+      @level-click="onLevelClick"
+    />
+  </section>
+</template>

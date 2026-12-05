@@ -90,6 +90,24 @@ const en = {
   'review.stale': 'Due for review',
   'review.daysAgo': 'd ago',
   'review.never': 'Never',
+  'career.title': 'Career Levels',
+  'career.subtitle':
+    'Compare engineering ladders across companies. Hover a level to see compensation; click one with a course to open its promotion lessons.',
+  'career.companies': 'Companies',
+  'career.track': 'Career track',
+  'career.totalComp': 'Estimated total comp / yr',
+  'career.salary': 'Salary',
+  'career.stock': 'Stock / yr',
+  'career.bonus': 'Bonus',
+  'career.noComp':
+    'No compensation data yet. Add a "comp" entry for this level in .learn/career-levels.json.',
+  'career.sourceDefault':
+    'Showing the built-in example ladders. Copy them to .learn/career-levels.json to edit levels and add compensation.',
+  'career.sourceProject': 'Loaded from .learn/career-levels.json.',
+  'career.openCourse': 'Open course',
+  'career.noneSelected': 'Pick at least one company.',
+  'career.lessons': 'Lessons',
+  'career.clickForLessons': 'Click to open the lessons for this promotion →',
 };
 
 export type I18nKey = keyof typeof en;

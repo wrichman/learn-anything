@@ -81,6 +81,11 @@
   --color-mastered-rgb: 24 121 78;
   --color-progress: #915930;
 
+  /* --- Career comp breakdown --- */
+  --career-salary: #3fae86;
+  --career-stock: #3b7be8;
+  --career-bonus: #e8b93b;
+
   /* --- Code --- */
   --color-code-bg: var(--color-bg-alt);
 

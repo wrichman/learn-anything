@@ -504,6 +504,15 @@ function handler(req, res) {
     );
   }
 
+  // Career ladders: <.learn>/career-levels.json (404 → the site uses its bundled default)
+  if (pathname === '/api/career-levels') {
+    const data = safeReadJson(join(dirname(resolve(TOPICS_DIR)), 'career-levels.json'));
+    if (!data) {
+      return json(res, { error: 'No career-levels.json' }, 404);
+    }
+    return json(res, data);
+  }
+
   if (pathname === '/api/search-index') {
     return json(res, getSearchIndex());
   }
@@ -537,7 +546,9 @@ function handler(req, res) {
   }
 
   // Static files
-  const cleanPath = pathname === '/' ? '/index.html' : decodeURIComponent(pathname);
+  // App routes (/career, /topics/x) have no file extension: serve the SPA shell.
+  const decoded = decodeURIComponent(pathname);
+  const cleanPath = pathname === '/' || !extname(decoded) ? '/index.html' : decoded;
   serveStatic(res, cleanPath);
 }
 

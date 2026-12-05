@@ -2,9 +2,11 @@
 import { computed } from 'vue';
 import { useI18n } from '@/composables/useI18n';
 import { listAllTopics, getDataVersion } from '@/composables/useTopicData';
+import SidebarCareerTrack from './SidebarCareerTrack.vue';
 
 defineEmits<{
   'topic-selected': [slug: string];
+  navigated: [];
 }>();
 
 const { t } = useI18n();
@@ -40,5 +42,7 @@ const topics = computed(() => {
     <div v-if="topics.length === 0" class="text-xs text-text-2 mt-2">
       {{ t('dashboard.noTopics') }}
     </div>
+
+    <SidebarCareerTrack @navigated="$emit('navigated')" />
   </nav>
 </template>

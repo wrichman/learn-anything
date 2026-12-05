@@ -9,6 +9,11 @@ const router = createRouter({
       component: () => import('@/views/Dashboard.vue'),
     },
     {
+      path: '/career',
+      name: 'career',
+      component: () => import('@/views/CareerLevels.vue'),
+    },
+    {
       path: '/topics/:slug',
       name: 'topic',
       component: () => import('@/views/TopicPage.vue'),

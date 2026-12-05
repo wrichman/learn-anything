@@ -86,7 +86,11 @@ function onQuizBatchSelected(batch: {
     <div class="mx-6 border-t border-(--color-divider)" />
 
     <!-- Dashboard: topic list -->
-    <SidebarDashboard v-if="context === 'dashboard'" @topic-selected="onTopicSelected" />
+    <SidebarDashboard
+      v-if="context === 'dashboard'"
+      @topic-selected="onTopicSelected"
+      @navigated="onMobileClose"
+    />
 
     <!-- Topic mode: tabs + trees -->
     <SidebarTabs
