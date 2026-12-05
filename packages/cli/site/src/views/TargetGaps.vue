@@ -206,7 +206,15 @@ function isNew(s: SkillGap) {
 
 function findMentors() {
   const skills = (gaps.value?.skills ?? []).filter((s) => s.rating !== 'green').map((s) => s.slug);
-  void router.push({ path: '/mentors', query: { skills: skills.join(',') } });
+  void router.push({
+    path: '/mentors',
+    query: {
+      skills: skills.join(','),
+      company: company.value,
+      field: field.value,
+      level: level.value,
+    },
+  });
 }
 </script>
 
