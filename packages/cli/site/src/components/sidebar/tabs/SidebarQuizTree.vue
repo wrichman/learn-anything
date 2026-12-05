@@ -3,11 +3,15 @@ import { computed } from 'vue';
 import { useI18n } from '@/composables/useI18n';
 import { useAutoExpand } from './useAutoExpand';
 import { loadTopicFiles, getDataVersion } from '@/composables/useTopicData';
-import { buildFileTree, collectFiles, type FileLeaf, type DirNode } from '@/components/sidebar/tabs/buildFileTree';
+import {
+  buildFileTree,
+  collectFiles,
+  type FileLeaf,
+  type DirNode,
+} from '@/components/sidebar/tabs/buildFileTree';
 import type { QueueItem } from '@/components/quiz/types';
 import QuizIcons from '@/components/quiz/QuizIcons.vue';
 import FileTreeBranch from '@/components/sidebar/tabs/FileTreeBranch.vue';
-
 
 const props = defineProps<{
   topicSlug: string;
@@ -32,10 +36,7 @@ const firstDirPath = computed(() => {
   return first?.path;
 });
 
-const {
-  expanded: expandedKeys,
-  toggle: toggleExpansion,
-} = useAutoExpand(
+const { expanded: expandedKeys, toggle: toggleExpansion } = useAutoExpand(
   'quizzes',
   () => props.topicSlug,
   () => firstDirPath.value,
@@ -83,7 +84,7 @@ function onAllRandom() {
 </script>
 
 <template>
-  <nav class="flex-1 overflow-y-auto px-6 py-3">
+  <nav class="px-1 pt-3">
     <div v-if="nodes.length > 0" class="space-y-px">
       <div class="flex items-center justify-between py-1 mb-1">
         <span class="text-xs font-medium uppercase tracking-wide text-text-3">{{

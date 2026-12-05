@@ -4,7 +4,11 @@ import { useI18n } from '@/composables/useI18n';
 import { useAutoExpand } from './useAutoExpand';
 import { loadTopicFiles, getDataVersion } from '@/composables/useTopicData';
 import { isMarkdownFile } from '@/utils/markdown';
-import { buildFileTree, ancestorDirPaths, type FileLeaf } from '@/components/sidebar/tabs/buildFileTree';
+import {
+  buildFileTree,
+  ancestorDirPaths,
+  type FileLeaf,
+} from '@/components/sidebar/tabs/buildFileTree';
 import FileTreeBranch from '@/components/sidebar/tabs/FileTreeBranch.vue';
 
 const props = defineProps<{
@@ -70,7 +74,7 @@ function onFileSelected(file: FileLeaf) {
 </script>
 
 <template>
-  <nav class="flex-1 overflow-y-auto px-6 py-3">
+  <nav class="px-1 pt-3">
     <FileTreeBranch
       v-if="nodes.length > 0"
       :nodes="nodes"

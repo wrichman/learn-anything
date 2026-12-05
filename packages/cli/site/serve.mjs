@@ -174,8 +174,11 @@ function safeReadText(filePath) {
 /*  Profile uploads (resume / LinkedIn) for skill matching             */
 /* ------------------------------------------------------------------ */
 
-const PROFILE_KINDS = new Set(['resume', 'linkedin']);
+const PROFILE_KINDS = new Set(['resume', 'linkedin', 'avatar']);
 const PROFILE_EXTS = new Set(['.pdf', '.docx', '.txt', '.md']);
+/** The sidebar account photo: images only. */
+const AVATAR_EXTS = new Set(['.png', '.jpg', '.jpeg', '.webp']);
+const extsFor = (kind) => (kind === 'avatar' ? AVATAR_EXTS : PROFILE_EXTS);
 const PROFILE_MAX_BYTES = 10 * 1024 * 1024;
 
 /**
@@ -203,7 +206,10 @@ function isTrustedWrite(req) {
 
 const PROFILE_META = 'profile.json';
 
-/** { linkedinUrl } — a LinkedIn link can't be read (sign-in), but is kept for reference. */
+/**
+ * { linkedinUrl, name, email } — the LinkedIn link is kept for reference (it
+ * can't be read without sign-in); name and email label the sidebar account.
+ */
 function readProfileMeta() {
   const meta = safeReadJson(join(PROFILE_DIR, PROFILE_META));
   return meta && typeof meta === 'object' ? meta : {};
@@ -224,7 +230,12 @@ function isLinkedinUrl(value) {
 
 function profileResponse() {
   const meta = readProfileMeta();
-  return { files: listProfileFiles(), linkedinUrl: meta.linkedinUrl || null };
+  return {
+    files: listProfileFiles(),
+    linkedinUrl: meta.linkedinUrl || null,
+    name: meta.name || null,
+    email: meta.email || null,
+  };
 }
 
 function listProfileFiles() {
@@ -234,7 +245,7 @@ function listProfileFiles() {
     .map((e) => {
       const ext = extname(e.name).toLowerCase();
       const kind = e.name.slice(0, e.name.length - ext.length);
-      if (!PROFILE_KINDS.has(kind) || !PROFILE_EXTS.has(ext)) return null;
+      if (!PROFILE_KINDS.has(kind) || !extsFor(kind).has(ext)) return null;
       const st = statSync(join(PROFILE_DIR, e.name));
       return { kind, name: e.name, size: st.size, updated: st.mtime.toISOString() };
     })
@@ -283,15 +294,24 @@ async function handleProfile(req, res, url) {
   }
   const kind = url.searchParams.get('kind') || '';
   if (!PROFILE_KINDS.has(kind)) {
-    return json(res, { error: 'kind must be resume or linkedin' }, 400);
+    return json(res, { error: 'kind must be resume, linkedin or avatar' }, 400);
   }
   if (req.method === 'DELETE') {
     removeProfileKind(kind);
     return json(res, profileResponse());
   }
   const ext = (url.searchParams.get('ext') || '').toLowerCase();
-  if (!PROFILE_EXTS.has(ext)) {
-    return json(res, { error: 'Use a .pdf, .docx, .txt or .md file' }, 400);
+  if (!extsFor(kind).has(ext)) {
+    return json(
+      res,
+      {
+        error:
+          kind === 'avatar'
+            ? 'Use a .png, .jpg or .webp image'
+            : 'Use a .pdf, .docx, .txt or .md file',
+      },
+      400,
+    );
   }
   let body;
   try {
@@ -313,6 +333,10 @@ const PROFILE_TYPES = {
   '.txt': 'text/plain; charset=utf-8',
   '.md': 'text/plain; charset=utf-8',
   '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
 };
 
 /** GET /api/profile/file?kind=resume — preview for the onboarding page, this machine only. */
@@ -334,7 +358,7 @@ function serveProfileFile(req, res, url) {
   res.end(readFileSync(join(PROFILE_DIR, file.name)));
 }
 
-/** PUT /api/profile/meta  { linkedinUrl: string | null } */
+/** PUT /api/profile/meta  { linkedinUrl?, name?, email? } — only the keys sent change. */
 async function handleProfileMeta(req, res) {
   if (req.method !== 'PUT') return json(res, { error: 'Method not allowed' }, 405);
   if (!isTrustedWrite(req)) return json(res, { error: 'Forbidden' }, 403);
@@ -344,7 +368,17 @@ async function handleProfileMeta(req, res) {
   } catch {
     return json(res, { error: 'Invalid JSON' }, 400);
   }
-  const url = typeof body?.linkedinUrl === 'string' ? body.linkedinUrl.trim() : null;
+  const text = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+  const meta = readProfileMeta();
+  if (body && 'name' in body) meta.name = text(body.name, 80) || undefined;
+  if (body && 'email' in body) {
+    const email = text(body.email, 120);
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return json(res, { error: 'That email address doesn’t look right' }, 400);
+    }
+    meta.email = email || undefined;
+  }
+  const url = body && 'linkedinUrl' in body ? text(body.linkedinUrl, 300) : meta.linkedinUrl;
   if (url && !isLinkedinUrl(url)) {
     return json(
       res,
@@ -352,7 +386,7 @@ async function handleProfileMeta(req, res) {
       400,
     );
   }
-  const meta = { ...readProfileMeta(), linkedinUrl: url || undefined };
+  meta.linkedinUrl = url || undefined;
   mkdirSync(PROFILE_DIR, { recursive: true });
   writeFileSync(join(PROFILE_DIR, PROFILE_META), JSON.stringify(meta, null, 2));
   return json(res, profileResponse());

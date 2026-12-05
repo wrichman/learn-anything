@@ -32,6 +32,12 @@ watch(
   { immediate: true },
 );
 
+const TABS = [
+  { id: 'topics', label: 'sidebar.topics' },
+  { id: 'exercises', label: 'sidebar.exercises' },
+  { id: 'quizzes', label: 'sidebar.quizzes' },
+] as const;
+
 function switchTab(tab: 'topics' | 'exercises' | 'quizzes') {
   tabMode.value = tab;
 }
@@ -57,45 +63,27 @@ function onQuizBatchSelected(batch: { items: QueueItem[]; mode: 'sequential' | '
 </script>
 
 <template>
-  <div class="px-6 pt-3">
-    <div class="flex gap-6">
-      <button
-        class="pb-2 text-xs font-medium transition-colors cursor-pointer border-b-2 -mb-px"
-        :class="
-          tabMode === 'topics'
-            ? 'border-brand-2 text-brand-2'
-            : 'border-transparent text-text-2 hover:text-text-1'
-        "
-        @click="switchTab('topics')"
-      >
-        {{ t('sidebar.topics') }}
-      </button>
-      <button
-        class="pb-2 text-xs font-medium transition-colors cursor-pointer border-b-2 -mb-px"
-        :class="
-          tabMode === 'exercises'
-            ? 'border-brand-2 text-brand-2'
-            : 'border-transparent text-text-2 hover:text-text-1'
-        "
-        @click="switchTab('exercises')"
-      >
-        {{ t('sidebar.exercises') }}
-      </button>
-      <button
-        class="pb-2 text-xs font-medium transition-colors cursor-pointer border-b-2 -mb-px"
-        :class="
-          tabMode === 'quizzes'
-            ? 'border-brand-2 text-brand-2'
-            : 'border-transparent text-text-2 hover:text-text-1'
-        "
-        @click="switchTab('quizzes')"
-      >
-        {{ t('sidebar.quizzes') }}
-      </button>
-    </div>
+  <div
+    class="grid grid-cols-3 gap-0.5 rounded-lg bg-(--color-bg-soft) p-0.5 ring-1 ring-(--color-divider) ring-inset"
+    role="tablist"
+  >
+    <button
+      v-for="tab in TABS"
+      :key="tab.id"
+      type="button"
+      role="tab"
+      :aria-selected="tabMode === tab.id"
+      class="h-8 rounded-md text-sm font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-brand-3"
+      :class="
+        tabMode === tab.id
+          ? 'bg-(--color-bg) text-(--color-nav-fg-active) shadow-xs ring-1 ring-(--color-divider)'
+          : 'text-text-3 hover:text-(--color-nav-fg)'
+      "
+      @click="switchTab(tab.id)"
+    >
+      {{ t(tab.label) }}
+    </button>
   </div>
-
-  <div class="mx-6 border-t border-(--color-divider)" />
 
   <SidebarTopicTree
     v-if="tabMode === 'topics' && topicSlug"

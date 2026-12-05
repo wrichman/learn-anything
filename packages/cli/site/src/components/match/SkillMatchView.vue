@@ -108,7 +108,7 @@ function counts(domain: Domain) {
 
   <div v-else>
     <!-- Watch-page header: video, title, channel row, description -->
-    <div class="-mx-6 bg-black lg:-mx-10">
+    <div class="-mx-6 -mt-10 bg-black lg:-mx-10">
       <CourseVideo
         theater
         :video="company?.courseVideo"
@@ -117,16 +117,30 @@ function counts(domain: Domain) {
       />
     </div>
 
-    <div class="mx-auto max-w-4xl">
-      <h1 class="!m-0 !mt-4 !border-0 !p-0 text-xl font-bold leading-snug text-text-1 sm:text-2xl">
-        {{ state.topic }} · {{ t('match.title') }}
-        <CertifiedCheck
-          v-if="courseCert(state.slug).certified"
-          :size="20"
-          :label="t('certify.courseCertified')"
-          class="align-[-3px]"
-        />
-      </h1>
+    <div class="mx-auto max-w-6xl">
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+        <h1 class="!m-0 !border-0 !p-0 text-xl font-bold leading-snug text-text-1 sm:text-2xl">
+          {{ state.topic }} · {{ t('match.title') }}
+          <CertifiedCheck
+            v-if="courseCert(state.slug).certified"
+            :size="20"
+            :label="t('certify.courseCertified')"
+            class="align-[-3px]"
+          />
+        </h1>
+        <!-- Ratings: Already have n | Partial n | Gap n -->
+        <div class="flex shrink-0 items-center gap-2 text-sm">
+          <template v-for="(r, i) in ['green', 'yellow', 'red'] as const" :key="r">
+            <span v-if="i > 0" class="text-(--color-nav-icon) select-none" aria-hidden="true"
+              >|</span
+            >
+            <span class="inline-flex items-center gap-1">
+              <MatchBadge :rating="r" size="sm" />
+              <span class="font-medium tabular-nums text-text-1">{{ totals[r] }}</span>
+            </span>
+          </template>
+        </div>
+      </div>
 
       <div class="mt-3 flex flex-wrap items-center gap-3">
         <CompanyLogo :company="company" :name="state.topic" size="lg" />
@@ -142,19 +156,7 @@ function counts(domain: Domain) {
         >
           {{ t('match.update') }}
         </router-link>
-        <CourseCertification :topic="state.slug" align="start" class="ml-1" />
-
-        <!-- Ratings, as YouTube's pill action group -->
-        <div class="ml-auto flex flex-wrap items-center gap-2">
-          <span
-            v-for="r in ['green', 'yellow', 'red'] as const"
-            :key="r"
-            class="inline-flex items-center gap-1.5 rounded-full bg-(--color-bg-soft) py-0.5 pl-0.5 pr-3 text-sm font-medium text-text-1"
-          >
-            <MatchBadge :rating="r" size="sm" />
-            <span class="tabular-nums">{{ totals[r] }}</span>
-          </span>
-        </div>
+        <CourseCertification :topic="state.slug" inline class="ml-1" />
       </div>
 
       <!-- Description box -->
@@ -168,7 +170,9 @@ function counts(domain: Domain) {
           {{ t('video.complete').replace('{n}', String(Math.round(progress * 100))) }} ·
           {{ t('video.matched') }} {{ matchedOn }}
         </p>
-        <p v-if="match.summary" class="mt-2 whitespace-pre-line text-text-1">{{ match.summary }}</p>
+        <p v-if="match.summary" class="mt-2 max-w-[75ch] whitespace-pre-line text-text-1">
+          {{ match.summary }}
+        </p>
 
         <!-- Start here, as hashtag links -->
         <p v-if="startHere && startHere.concepts.length > 0" class="mt-3">

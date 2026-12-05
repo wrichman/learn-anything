@@ -1,6 +1,6 @@
 import { ref } from 'vue';
 
-export type ProfileKind = 'resume' | 'linkedin';
+export type ProfileKind = 'resume' | 'linkedin' | 'avatar';
 
 export interface ProfileFile {
   kind: ProfileKind;
@@ -14,6 +14,8 @@ const MAX_BYTES = 10 * 1024 * 1024;
 
 const files = ref<ProfileFile[]>([]);
 const linkedinUrl = ref<string | null>(null);
+const name = ref<string | null>(null);
+const email = ref<string | null>(null);
 const error = ref<string | null>(null);
 const busy = ref<ProfileKind | null>(null);
 
@@ -24,11 +26,15 @@ async function readFiles(res: Response): Promise<void> {
   const body = (await res.json().catch(() => ({}))) as {
     files?: ProfileFile[];
     linkedinUrl?: string | null;
+    name?: string | null;
+    email?: string | null;
     error?: string;
   };
   if (!res.ok) throw new Error(body.error || `Request failed (${res.status})`);
   files.value = body.files ?? [];
   linkedinUrl.value = body.linkedinUrl ?? null;
+  name.value = body.name ?? null;
+  email.value = body.email ?? null;
 }
 
 async function refresh(): Promise<void> {
@@ -44,9 +50,15 @@ function extOf(name: string): string {
   return i >= 0 ? name.slice(i).toLowerCase() : '';
 }
 
+export const AVATAR_ACCEPT = '.png,.jpg,.jpeg,.webp';
+
 async function upload(kind: ProfileKind, body: Blob, ext: string): Promise<boolean> {
   error.value = null;
-  if (!PROFILE_ACCEPT.split(',').includes(ext)) {
+  if (
+    kind === 'avatar'
+      ? !AVATAR_ACCEPT.split(',').includes(ext)
+      : !PROFILE_ACCEPT.split(',').includes(ext)
+  ) {
     error.value = 'Use a PDF, Word (.docx), .txt or .md file.';
     return false;
   }
@@ -74,6 +86,8 @@ export function useProfile() {
   return {
     files,
     linkedinUrl,
+    name,
+    email,
     error,
     busy,
     refresh,
@@ -98,6 +112,23 @@ export function useProfile() {
         return false;
       } finally {
         busy.value = null;
+      }
+    },
+    /** Save the name and email shown on the sidebar account card. */
+    async saveAccount(account: { name: string; email: string }): Promise<boolean> {
+      error.value = null;
+      try {
+        await readFiles(
+          await fetch('/api/profile/meta', {
+            method: 'PUT',
+            headers: { ...WRITE_HEADERS, 'Content-Type': 'application/json' },
+            body: JSON.stringify(account),
+          }),
+        );
+        return true;
+      } catch (e) {
+        error.value = e instanceof Error ? e.message : 'Could not save.';
+        return false;
       }
     },
     async remove(kind: ProfileKind): Promise<void> {

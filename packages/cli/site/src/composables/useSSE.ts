@@ -6,6 +6,11 @@
 /*  after an error.  Uses exponential backoff for retries.              */
 /* ------------------------------------------------------------------ */
 
+import { ref } from 'vue';
+
+/** True while the live-reload connection to the local server is open. */
+export const liveConnected = ref(false);
+
 export function createSSEListener(url: string, onReload: () => void): () => void {
   let src: EventSource | null = null;
   let stopped = false;
@@ -23,6 +28,7 @@ export function createSSEListener(url: string, onReload: () => void): () => void
       }
     });
     src.addEventListener('open', () => {
+      liveConnected.value = true;
       retryDelay = 1000;
       if (reconnecting) {
         reconnecting = false;
@@ -30,6 +36,7 @@ export function createSSEListener(url: string, onReload: () => void): () => void
       }
     });
     src.onerror = () => {
+      liveConnected.value = false;
       reconnecting = true;
       src?.close();
       src = null;
@@ -43,6 +50,7 @@ export function createSSEListener(url: string, onReload: () => void): () => void
   connect();
   return () => {
     stopped = true;
+    liveConnected.value = false;
     src?.close();
   };
 }

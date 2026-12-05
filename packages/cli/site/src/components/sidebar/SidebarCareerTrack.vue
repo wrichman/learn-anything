@@ -69,9 +69,9 @@ function openOnboarding() {
 </script>
 
 <template>
-  <section v-if="company" :class="lockedTopic ? '' : 'mt-6'">
+  <section v-if="company">
     <div class="mb-2 flex items-center justify-between">
-      <p class="text-xs font-semibold text-text-2 uppercase tracking-wide">
+      <p class="text-sm font-semibold text-(--color-nav-fg)">
         {{ t('career.track') }}
       </p>
       <button

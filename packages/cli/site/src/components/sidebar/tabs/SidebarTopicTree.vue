@@ -210,19 +210,12 @@ const DOT: Record<Concept['status'], string> = {
 </script>
 
 <template>
-  <nav class="flex-1 overflow-y-auto px-6 py-3" :aria-label="t('sidebar.topics')">
-    <button
-      class="w-full text-left text-sm font-semibold text-brand-2 hover:text-brand-1 transition-colors cursor-pointer mb-3"
-      @click="$emit('knowledge-map')"
-    >
-      {{ state?.topic || topicSlug }}
-    </button>
-
+  <nav class="px-1 pt-3" :aria-label="t('sidebar.topics')">
     <ul v-if="state && state.domains.length > 0" class="space-y-0.5">
       <li v-for="d in state.domains" :key="d.slug">
         <div
           class="group flex items-center rounded-md transition-colors"
-          :class="activeDomain === d.slug ? 'bg-(--color-bg-soft)' : ''"
+          :class="activeDomain === d.slug ? 'bg-(--color-nav-active)' : ''"
         >
           <button
             type="button"

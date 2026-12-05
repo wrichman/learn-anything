@@ -1,9 +1,9 @@
 /* ================================================================== */
-/*  Learn Anything — "The Annotated Notebook" Design Tokens             */
+/*  Promoted — Untitled UI design tokens                               */
 /*  Tailwind v4 @theme configuration                                    */
 /* ================================================================== */
 
-@import "tailwindcss";
+@import 'tailwindcss';
 
 /* ------------------------------------------------------------------ */
 /*  Tailwind class sources                                             */
@@ -24,11 +24,12 @@
 
 @theme {
   /* --- Typography --- */
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system,
-    "PingFang SC", "Noto Sans SC", "Microsoft YaHei",
-    sans-serif;
-  --font-mono: ui-monospace, "Cascadia Code", "Fira Code", "JetBrains Mono",
-    "SF Mono", "Menlo", "Monaco", "Consolas", monospace;
+  --font-sans:
+    'Inter', ui-sans-serif, system-ui, -apple-system, 'PingFang SC', 'Noto Sans SC',
+    'Microsoft YaHei', sans-serif;
+  --font-mono:
+    ui-monospace, 'Cascadia Code', 'Fira Code', 'JetBrains Mono', 'SF Mono', 'Menlo', 'Monaco',
+    'Consolas', monospace;
 
   /* --- Font sizes (VitePress scale) --- */
   --text-xs: 0.75rem;
@@ -52,29 +53,36 @@
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
 
-  /* --- Text hierarchy — VitePress style --- */
-  --color-text-1: #3c3c43;
-  --color-text-2: #67676c;
-  --color-text-3: #929295;
-  --color-text-1-rgb: 60 60 67;
+  /* --- Text hierarchy — Untitled UI gray --- */
+  --color-text-1: #181d27; /* gray-900, primary */
+  --color-text-2: #535862; /* gray-600, tertiary */
+  --color-text-3: #717680; /* gray-500, quaternary (4.8:1 on white) */
+  --color-text-1-rgb: 24 29 39;
 
-  /* --- Background hierarchy — VitePress style --- */
+  /* --- Backgrounds — Untitled UI --- */
   --color-bg: #ffffff;
-  --color-bg-alt: #f6f6f7;
-  --color-bg-soft: #f6f6f7;
+  --color-bg-alt: #fafafa; /* gray-50 */
+  --color-bg-soft: #fafafa;
   --color-bg-elv: #ffffff;
 
-  /* --- Borders / dividers — VitePress style --- */
-  --color-border: #c2c2c4;
-  --color-divider: #e2e2e3;
-  --color-gutter: #e2e2e3;
+  /* --- Borders / dividers --- */
+  --color-border: #d5d7da; /* gray-300, controls */
+  --color-divider: #e9eaeb; /* gray-200, hairlines */
+  --color-gutter: #e9eaeb;
 
-  /* --- Accent: the red pen (replaces VitePress indigo) --- */
-  --color-brand-1: #cc4428;
-  --color-brand-2: #d94e34;
-  --color-brand-2-rgb: 217 78 52;
-  --color-brand-3: #e0604a;
-  --color-brand-soft: rgba(217 78 52 / 0.14);
+  /* --- Sidebar navigation (Untitled UI) --- */
+  --color-nav-fg: #414651; /* gray-700 */
+  --color-nav-fg-active: #252b37; /* gray-800 */
+  --color-nav-icon: #a4a7ae; /* gray-400 */
+  --color-nav-icon-hover: #717680; /* gray-500 */
+  --color-nav-active: #fafafa; /* gray-50 */
+
+  /* --- Accent: Untitled UI brand purple --- */
+  --color-brand-1: #6941c6; /* brand-700, text on light */
+  --color-brand-2: #7f56d9; /* brand-600, fills and rings */
+  --color-brand-2-rgb: 127 86 217;
+  --color-brand-3: #9e77ed; /* brand-500 */
+  --color-brand-soft: rgba(127 86 217 / 0.1);
 
   /* --- Status colors --- */
   --color-mastered: #18794e;
@@ -87,7 +95,7 @@
   --career-bonus: #e8b93b;
 
   /* --- "You are here" line on career tracks (calendar now-line red) --- */
-  --now-line: #ea4335;
+  --now-line: #d92d20; /* error-600, white text 4.8:1 */
 
   /* --- Skill match ratings --- */
   --match-green: #18794e;
@@ -112,25 +120,31 @@
 /* ------------------------------------------------------------------ */
 
 .dark {
-  --color-text-1: #dfdfd6;
-  --color-text-2: #98989f;
-  --color-text-3: #6a6a71;
-  --color-text-1-rgb: 223 223 214;
+  --color-text-1: #f7f7f7; /* gray-50 */
+  --color-text-2: #94979c; /* gray-400 */
+  --color-text-3: #85888e; /* gray-500 (5.6:1 on gray-950) */
+  --color-text-1-rgb: 247 247 247;
 
-  --color-bg: #1b1b1f;
-  --color-bg-alt: #161618;
-  --color-bg-soft: #202127;
-  --color-bg-elv: #202127;
+  --color-bg: #0c0e12; /* gray-950 */
+  --color-bg-alt: #13161b; /* gray-900 */
+  --color-bg-soft: #13161b;
+  --color-bg-elv: #13161b;
 
-  --color-border: #3c3f44;
-  --color-divider: #2e2e32;
+  --color-border: #373a41; /* gray-700 */
+  --color-divider: #22262f; /* gray-800 */
   --color-gutter: #000000;
 
-  --color-brand-1: #f0705a;
-  --color-brand-2: #e85d44;
-  --color-brand-2-rgb: 232 93 68;
-  --color-brand-3: #d94e34;
-  --color-brand-soft: rgba(232 93 68 / 0.16);
+  --color-nav-fg: #cecfd2; /* gray-300 */
+  --color-nav-fg-active: #f7f7f7;
+  --color-nav-icon: #85888e;
+  --color-nav-icon-hover: #cecfd2;
+  --color-nav-active: #22262f; /* gray-800 */
+
+  --color-brand-1: #b692f6; /* brand-300, text on dark */
+  --color-brand-2: #9e77ed; /* brand-500 */
+  --color-brand-2-rgb: 158 119 237;
+  --color-brand-3: #7f56d9;
+  --color-brand-soft: rgba(158 119 237 / 0.16);
 
   --color-mastered: #3dd68c;
   --color-mastered-rgb: 61 214 140;
@@ -380,7 +394,7 @@ a:not([class]):hover {
   transition: border-color 0.5s;
 }
 
-.prose-content blockquote>p {
+.prose-content blockquote > p {
   margin: 0;
   font-size: 16px;
 }
@@ -401,12 +415,12 @@ a:not([class]):hover {
   list-style: decimal;
 }
 
-.prose-content li+li {
+.prose-content li + li {
   margin-top: 8px;
 }
 
-.prose-content li>ol,
-.prose-content li>ul {
+.prose-content li > ol,
+.prose-content li > ul {
   margin: 8px 0 0;
 }
 
@@ -457,31 +471,33 @@ a:not([class]):hover {
 
 /* ---- Inline code ---- */
 
-.prose-content :not(pre, h1, h2, h3, h4, h5, h6)>code {
+.prose-content :not(pre, h1, h2, h3, h4, h5, h6) > code {
   font-size: 0.875em;
   color: var(--color-accent);
 }
 
-.prose-content :not(pre)>code {
+.prose-content :not(pre) > code {
   border-radius: 4px;
   padding: 3px 6px;
   background-color: var(--color-code-bg);
   font-family: var(--font-mono);
-  transition: color 0.25s, background-color 0.5s;
+  transition:
+    color 0.25s,
+    background-color 0.5s;
 }
 
-.prose-content a>code {
+.prose-content a > code {
   color: var(--color-accent);
 }
 
-.prose-content a:hover>code {
+.prose-content a:hover > code {
   color: var(--color-ink);
 }
 
-.prose-content h1>code,
-.prose-content h2>code,
-.prose-content h3>code,
-.prose-content h4>code {
+.prose-content h1 > code,
+.prose-content h2 > code,
+.prose-content h3 > code,
+.prose-content h4 > code {
   font-size: 0.9em;
 }
 
@@ -497,7 +513,6 @@ a:not([class]):hover {
 }
 
 @media (min-width: 640px) {
-
   .prose-content div[class*='language-'],
   .prose-content pre:has(code) {
     border-radius: 8px;
@@ -525,7 +540,7 @@ a:not([class]):hover {
 }
 
 .prose-content [class*='language-'] code,
-.prose-content pre:has(code)>code {
+.prose-content pre:has(code) > code {
   display: block;
   padding: 0 24px;
   width: fit-content;
@@ -540,11 +555,11 @@ a:not([class]):hover {
 
 /* ---- First / last child spacing ---- */
 
-.prose-content>*:first-child {
+.prose-content > *:first-child {
   margin-top: 0;
 }
 
-.prose-content>*:last-child {
+.prose-content > *:last-child {
   margin-bottom: 0;
 }
 
@@ -552,7 +567,6 @@ a:not([class]):hover {
 /*  Reduced motion                                                    */
 /* ------------------------------------------------------------------ */
 @media (prefers-reduced-motion: reduce) {
-
   *,
   *::before,
   *::after {

@@ -97,7 +97,7 @@ onUnmounted(() => {
       @quiz-batch-selected="onQuizBatchSelected"
     />
 
-    <main class="flex-1 min-w-0 lg:pl-68">
+    <main class="flex-1 min-w-0 lg:pl-74">
       <div class="px-6 py-10 lg:px-10">
         <router-view />
       </div>
