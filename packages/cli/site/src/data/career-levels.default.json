@@ -4,16 +4,159 @@
   "defaultLocation": "",
   "companies": [
     {
+      "slug": "microsoft",
+      "name": "Microsoft",
+      "color": "blue",
+      "levels": [
+        {
+          "code": "59",
+          "title": "SDE",
+          "span": 1.1
+        },
+        {
+          "code": "60",
+          "title": "",
+          "span": 1.1
+        },
+        {
+          "code": "61",
+          "title": "SDE II",
+          "span": 1.6
+        },
+        {
+          "code": "62",
+          "title": "",
+          "span": 1.1
+        },
+        {
+          "code": "63",
+          "title": "Senior SDE",
+          "span": 1.6
+        },
+        {
+          "code": "64",
+          "title": "",
+          "span": 1.1
+        },
+        {
+          "code": "65",
+          "title": "Principal SDE",
+          "span": 1.6
+        },
+        {
+          "code": "66",
+          "title": "",
+          "span": 0.8
+        },
+        {
+          "code": "67",
+          "title": "",
+          "span": 0.8
+        },
+        {
+          "code": "68",
+          "title": "Partner",
+          "span": 0.9
+        },
+        {
+          "code": "69",
+          "title": "",
+          "span": 0.45
+        },
+        {
+          "code": "70",
+          "title": "Distinguished Engineer",
+          "span": 0.9
+        },
+        {
+          "code": "80",
+          "title": "Technical Fellow",
+          "span": 0.9
+        }
+      ]
+    },
+    {
       "slug": "amazon",
       "name": "Amazon",
       "color": "orange",
       "levels": [
-        { "code": "L4", "title": "SDE I", "span": 3 },
-        { "code": "L5", "title": "SDE II", "span": 3 },
-        { "code": "L6", "title": "SDE III", "span": 3.8 },
-        { "code": "L7", "title": "Principal SDE", "span": 1.6 },
-        { "code": "L8", "title": "Senior Principal SDE", "span": 1.4 },
-        { "code": "L10", "title": "Distinguished Engineer", "span": 1 }
+        {
+          "code": "L4",
+          "title": "SDE I",
+          "span": 3
+        },
+        {
+          "code": "L5",
+          "title": "SDE II",
+          "span": 3
+        },
+        {
+          "code": "L6",
+          "title": "SDE III",
+          "span": 3.8
+        },
+        {
+          "code": "L7",
+          "title": "Principal SDE",
+          "span": 1.6
+        },
+        {
+          "code": "L8",
+          "title": "Senior Principal SDE",
+          "span": 1.4
+        },
+        {
+          "code": "L10",
+          "title": "Distinguished Engineer",
+          "span": 1
+        }
+      ]
+    },
+    {
+      "slug": "google",
+      "name": "Google",
+      "color": "red",
+      "levels": [
+        {
+          "code": "L3",
+          "title": "Software Engineer II",
+          "span": 3
+        },
+        {
+          "code": "L4",
+          "title": "Software Engineer III",
+          "span": 3
+        },
+        {
+          "code": "L5",
+          "title": "Senior Software Engineer",
+          "span": 3.8
+        },
+        {
+          "code": "L6",
+          "title": "Staff Software Engineer",
+          "span": 1.6
+        },
+        {
+          "code": "L7",
+          "title": "Senior Staff Software Engineer",
+          "span": 1.4
+        },
+        {
+          "code": "L8",
+          "title": "Principal Engineer",
+          "span": 1
+        },
+        {
+          "code": "L9",
+          "title": "Distinguished Engineer",
+          "span": 0.8
+        },
+        {
+          "code": "L10",
+          "title": "Google Fellow",
+          "span": 0.6
+        }
       ]
     },
     {
@@ -21,33 +164,41 @@
       "name": "Shopify",
       "color": "green",
       "levels": [
-        { "code": "L4", "title": "", "span": 2 },
-        { "code": "L5", "title": "Software Developer", "span": 2.85 },
-        { "code": "L6", "title": "Senior Software Developer", "span": 2.3 },
-        { "code": "L7", "title": "Staff Software Developer", "span": 1.9 },
-        { "code": "L8", "title": "Senior Staff Software Developer", "span": 2.05 },
-        { "code": "L9", "title": "Principal Developer", "span": 1.5 },
-        { "code": "L10", "title": "Distinguished Engineer", "span": 1.1 }
-      ]
-    },
-    {
-      "slug": "microsoft",
-      "name": "Microsoft",
-      "color": "blue",
-      "levels": [
-        { "code": "59", "title": "SDE", "span": 1.1 },
-        { "code": "60", "title": "", "span": 1.1 },
-        { "code": "61", "title": "SDE II", "span": 1.6 },
-        { "code": "62", "title": "", "span": 1.1 },
-        { "code": "63", "title": "Senior SDE", "span": 1.6 },
-        { "code": "64", "title": "", "span": 1.1 },
-        { "code": "65", "title": "Principal SDE", "span": 1.6 },
-        { "code": "66", "title": "", "span": 0.8 },
-        { "code": "67", "title": "", "span": 0.8 },
-        { "code": "68", "title": "Partner", "span": 0.9 },
-        { "code": "69", "title": "", "span": 0.45 },
-        { "code": "70", "title": "Distinguished Engineer", "span": 0.9 },
-        { "code": "80", "title": "Technical Fellow", "span": 0.9 }
+        {
+          "code": "L4",
+          "title": "",
+          "span": 2
+        },
+        {
+          "code": "L5",
+          "title": "Software Developer",
+          "span": 2.85
+        },
+        {
+          "code": "L6",
+          "title": "Senior Software Developer",
+          "span": 2.3
+        },
+        {
+          "code": "L7",
+          "title": "Staff Software Developer",
+          "span": 1.9
+        },
+        {
+          "code": "L8",
+          "title": "Senior Staff Software Developer",
+          "span": 2.05
+        },
+        {
+          "code": "L9",
+          "title": "Principal Developer",
+          "span": 1.5
+        },
+        {
+          "code": "L10",
+          "title": "Distinguished Engineer",
+          "span": 1.1
+        }
       ]
     }
   ]
