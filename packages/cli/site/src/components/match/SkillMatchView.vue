@@ -1,8 +1,10 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, watch } from 'vue';
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
 import { useI18n } from '@/composables/useI18n';
 import type { Domain, MatchV1, StateV1 } from '@/composables/useTopicData';
-import { domainCounts, ratingOf, nextGaps } from './matchUtils';
+import { baseRatingOf, domainCounts, ratingOf, nextGaps, targetGapProgress } from './matchUtils';
+import { improvedByLearning } from './gapProgress';
+import GapProgressBar from './GapProgressBar.vue';
 import MatchBadge from './MatchBadge.vue';
 import LessonPanel from './LessonPanel.vue';
 import CourseVideo from './CourseVideo.vue';
@@ -22,7 +24,7 @@ const { t } = useI18n();
 const totals = computed(() => {
   const all = props.state.domains.flatMap((d) => d.concepts);
   const out = { green: 0, yellow: 0, red: 0, none: 0 };
-  for (const c of all) out[ratingOf(props.match, c.slug)]++;
+  for (const c of all) out[ratingOf(props.match, c)]++;
   return out;
 });
 
@@ -86,6 +88,34 @@ const courseOpen = ref(false);
 function counts(domain: Domain) {
   return domainCounts(props.match, domain);
 }
+
+/** Gaps toward the target level that learning has closed. */
+const gapProgress = computed(() =>
+  props.match ? targetGapProgress(props.state, props.match) : null,
+);
+
+/**
+ * Lessons whose rating just went up while the page was open (the /learn
+ * commands write state.json, and the page reloads it). They glow for a moment.
+ */
+const justImproved = ref(new Set<string>());
+let glowTimer: ReturnType<typeof setTimeout> | undefined;
+const RANK = { none: 0, red: 1, yellow: 2, green: 3 } as const;
+watch(
+  () =>
+    Object.fromEntries(
+      props.state.domains.flatMap((d) => d.concepts.map((c) => [c.slug, ratingOf(props.match, c)])),
+    ) as Record<string, keyof typeof RANK>,
+  (now, before) => {
+    if (!before) return;
+    const up = Object.keys(now).filter((k) => before[k] && RANK[now[k]] > RANK[before[k]]);
+    if (up.length === 0) return;
+    justImproved.value = new Set(up);
+    clearTimeout(glowTimer);
+    glowTimer = setTimeout(() => (justImproved.value = new Set()), 2600);
+  },
+);
+onBeforeUnmount(() => clearTimeout(glowTimer));
 </script>
 
 <template>
@@ -170,6 +200,12 @@ function counts(domain: Domain) {
           {{ t('video.complete').replace('{n}', String(Math.round(progress * 100))) }} ·
           {{ t('video.matched') }} {{ matchedOn }}
         </p>
+        <GapProgressBar
+          v-if="gapProgress && gapProgress.gaps > 0"
+          :progress="gapProgress"
+          :target="match.targetLevel"
+          class="mt-3 max-w-[75ch]"
+        />
         <p v-if="match.summary" class="mt-2 max-w-[75ch] whitespace-pre-line text-text-1">
           {{ match.summary }}
         </p>
@@ -311,7 +347,18 @@ function counts(domain: Domain) {
                 :label="t('certify.learners')"
                 class="hidden shrink-0 self-center sm:inline-flex"
               />
-              <MatchBadge :rating="ratingOf(match, c.slug)" />
+              <span
+                v-if="improvedByLearning(baseRatingOf(match, c.slug), c)"
+                class="mt-1 shrink-0 text-[11px] text-text-3 whitespace-nowrap"
+                :title="t('progress.wasTitle')"
+              >
+                {{ t('progress.was') }}
+                {{ t(`match.${baseRatingOf(match, c.slug)}` as 'match.red') }} →
+              </span>
+              <MatchBadge
+                :rating="ratingOf(match, c)"
+                :class="justImproved.has(c.slug) ? 'gap-glow' : ''"
+              />
               <button
                 type="button"
                 class="inline-flex shrink-0 items-center gap-1 rounded-full bg-neutral-950 px-3 py-1 text-xs font-medium text-white transition-colors hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 cursor-pointer"
@@ -319,7 +366,7 @@ function counts(domain: Domain) {
                 :aria-controls="`lesson-panel-${c.slug}`"
                 @click="toggle(c.slug)"
               >
-                {{ ratingOf(match, c.slug) === 'green' ? t('lesson.review') : t('match.learn') }}
+                {{ ratingOf(match, c) === 'green' ? t('lesson.review') : t('match.learn') }}
                 <svg
                   class="h-3.5 w-3.5 transition-transform duration-200"
                   :class="open === c.slug ? 'rotate-180' : ''"
@@ -340,7 +387,7 @@ function counts(domain: Domain) {
               :id="`lesson-panel-${c.slug}`"
               :topic-slug="state.slug"
               :concept="c"
-              :rating="ratingOf(match, c.slug)"
+              :rating="baseRatingOf(match, c.slug)"
               :evidence="match.concepts[c.slug]?.evidence"
             />
           </li>
@@ -349,3 +396,31 @@ function counts(domain: Domain) {
     </div>
   </div>
 </template>
+
+<style scoped>
+/* A lesson's badge glows briefly when learning lifts its rating. */
+.gap-glow {
+  animation: gap-glow 2.4s ease-out;
+}
+@keyframes gap-glow {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 var(--match-green);
+  }
+  15% {
+    transform: scale(1.18);
+  }
+  40% {
+    transform: scale(1);
+    box-shadow: 0 0 0 8px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gap-glow {
+    animation: none;
+  }
+}
+</style>
