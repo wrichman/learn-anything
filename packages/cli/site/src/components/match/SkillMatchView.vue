@@ -398,12 +398,12 @@ onBeforeUnmount(() => clearTimeout(glowTimer));
               :evidence="match.concepts[c.slug]?.evidence"
             />
             <GapMentorMatches
-              v-if="ratingOf(match, c.slug) === 'red' || ratingOf(match, c.slug) === 'yellow'"
+              v-if="ratingOf(match, c) === 'red' || ratingOf(match, c) === 'yellow'"
               class="px-4 pb-4"
               :skill="{
                 slug: c.slug,
                 name: c.name,
-                rating: ratingOf(match, c.slug) as 'red' | 'yellow',
+                rating: ratingOf(match, c) as 'red' | 'yellow',
               }"
               :target="mentorTarget"
             />
