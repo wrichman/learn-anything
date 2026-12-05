@@ -8,6 +8,7 @@ import {
   catalog,
   requiredSkills,
   searchFields,
+  targetCompanies,
   useTargetGaps,
   type CatalogField,
   type SkillGap,
@@ -34,11 +35,9 @@ const company = ref<string>(gaps.value?.target.company ?? current.value?.company
 const field = ref<string>(gaps.value?.target.field ?? 'software-engineering');
 const level = ref<string>(gaps.value?.target.level ?? '');
 
-const companies = computed(() =>
-  career.value.companies.filter((c) => catalog.companyBands[c.slug]),
-);
+const companies = computed(() => targetCompanies(career.value.companies));
 const ladder = computed<CareerCompany | null>(
-  () => career.value.companies.find((c) => c.slug === company.value) ?? null,
+  () => companies.value.find((c) => c.slug === company.value) ?? null,
 );
 const fieldInfo = computed<CatalogField | null>(
   () => catalog.fields.find((f) => f.slug === field.value) ?? null,
@@ -195,7 +194,7 @@ const openCount = computed(() => (gaps.value ? gaps.value.counts.red + gaps.valu
 const currentLabel = computed(() => {
   const c = current.value;
   if (!c) return null;
-  const co = career.value.companies.find((x) => x.slug === c.company);
+  const co = companies.value.find((x) => x.slug === c.company);
   const l = co?.levels.find((x) => x.code === c.level);
   return `${co?.name ?? c.company} ${l?.title ?? ''} (${c.level})`.replace(/\s+/g, ' ');
 });

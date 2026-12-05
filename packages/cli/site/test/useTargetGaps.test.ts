@@ -6,8 +6,10 @@ import {
   rateSkill,
   requiredSkills,
   searchFields,
+  targetCompanies,
 } from '@/composables/useTargetGaps';
 import careerLevels from '@/data/career-levels.default.json';
+import type { CareerCompany } from '@/composables/useCareerLevels';
 
 const TARGET = {
   company: 'microsoft',
@@ -21,6 +23,21 @@ describe('target skills catalog', () => {
     for (const c of careerLevels.companies) {
       for (const l of c.levels) expect(bandOf(c.slug, l.code), `${c.slug} ${l.code}`).toBeTruthy();
     }
+  });
+
+  it('adds Google from the fallback ladder and rates its targets', () => {
+    const companies = targetCompanies(careerLevels.companies as CareerCompany[]);
+    const google = companies.find((c) => c.slug === 'google');
+    expect(google?.levels.map((l) => l.code)).toContain('L5');
+    for (const l of google!.levels) expect(bandOf('google', l.code)).toBeTruthy();
+    const senior = requiredSkills('google', 'software-engineering', 'L5').map((s) => s.slug);
+    expect(senior).toContain('system-design');
+    expect(senior).toContain('large-scale-systems');
+    // A ladder from career-levels.json wins over the fallback.
+    const fromCareer = { slug: 'google', name: 'Google (project)', levels: [] };
+    expect(targetCompanies([fromCareer]).find((c) => c.slug === 'google')?.name).toBe(
+      'Google (project)',
+    );
   });
 
   it('uses unique skill slugs within each field', () => {

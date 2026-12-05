@@ -1,5 +1,6 @@
 import { computed, ref, type Ref } from 'vue';
 import catalogJson from '@/data/target-skills.default.json';
+import type { CareerCompany } from './useCareerLevels';
 import type { MatchRating } from './topicDataTypes';
 
 /* ------------------------------------------------------------------ */
@@ -44,9 +45,20 @@ export interface TargetSkillsCatalog {
   /** Extra skills one company asks for on top of the field's. */
   companySkills: Record<string, CatalogSkill[]>;
   trending: TrendingTarget[];
+  /** Ladders for companies that career-levels.json doesn't list (yet). */
+  fallbackLadders?: Record<string, CareerCompany>;
 }
 
 export const catalog = catalogJson as unknown as TargetSkillsCatalog;
+
+/** career-levels companies we have skills for, plus fallback ladders for any it lacks. */
+export function targetCompanies(fromCareer: CareerCompany[]): CareerCompany[] {
+  const known = fromCareer.filter((c) => catalog.companyBands[c.slug]);
+  const extra = Object.values(catalog.fallbackLadders ?? {}).filter(
+    (f) => !known.some((c) => c.slug === f.slug),
+  );
+  return [...known, ...extra];
+}
 
 const BAND_ORDER: Band[] = ['entry', 'mid', 'senior', 'staff', 'principal'];
 

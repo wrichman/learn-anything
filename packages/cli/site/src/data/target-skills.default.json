@@ -1,12 +1,27 @@
 {
-  "$comment": "Required skills for a target role, used by the Target & gaps page. A skill applies from its 'band' upward. Each company maps its level codes (from career-levels) onto the shared bands. 'keywords' drive the quick resume check when no /learn:match result exists. Skill slugs are the join key for mentor courses: keep them stable.",
+  "$comment": "Required skills for a target role, used by the Target & gaps page. A skill applies from its 'band' upward. Each company maps its level codes (from career-levels) onto the shared bands. 'keywords' drive the quick resume check when no /learn:match result exists. Skill slugs are the join key for mentor courses: keep them stable. 'fallbackLadders' supplies a company's levels when career-levels.json doesn't have that company.",
   "version": 1,
   "bands": [
-    { "slug": "entry", "name": "Entry" },
-    { "slug": "mid", "name": "Mid" },
-    { "slug": "senior", "name": "Senior" },
-    { "slug": "staff", "name": "Staff" },
-    { "slug": "principal", "name": "Principal" }
+    {
+      "slug": "entry",
+      "name": "Entry"
+    },
+    {
+      "slug": "mid",
+      "name": "Mid"
+    },
+    {
+      "slug": "senior",
+      "name": "Senior"
+    },
+    {
+      "slug": "staff",
+      "name": "Staff"
+    },
+    {
+      "slug": "principal",
+      "name": "Principal"
+    }
   ],
   "companyBands": {
     "microsoft": {
@@ -38,6 +53,16 @@
       "L6": "senior",
       "L7": "staff",
       "L8": "staff",
+      "L9": "principal",
+      "L10": "principal"
+    },
+    "google": {
+      "L3": "entry",
+      "L4": "mid",
+      "L5": "senior",
+      "L6": "staff",
+      "L7": "staff",
+      "L8": "principal",
       "L9": "principal",
       "L10": "principal"
     }
@@ -565,6 +590,41 @@
         "importance": "core",
         "keywords": ["gsd", "autonomous", "self-directed", "owned", "shipped"]
       }
+    ],
+    "google": [
+      {
+        "slug": "code-readability",
+        "name": "Code readability & style (Readability)",
+        "category": "Coding",
+        "band": "entry",
+        "importance": "core",
+        "keywords": ["readability", "style guide", "code quality", "clean code", "linting"]
+      },
+      {
+        "slug": "googleyness",
+        "name": "Googleyness & collaboration",
+        "category": "Culture",
+        "band": "entry",
+        "importance": "nice",
+        "keywords": ["collaborat", "teamwork", "ambiguity", "humble", "feedback"]
+      },
+      {
+        "slug": "large-scale-systems",
+        "name": "Large-scale systems (Borg, Spanner-style)",
+        "category": "Design",
+        "band": "mid",
+        "importance": "core",
+        "keywords": [
+          "large-scale",
+          "large scale",
+          "billion",
+          "million",
+          "distributed",
+          "kubernetes",
+          "bigtable",
+          "spanner"
+        ]
+      }
     ]
   },
   "trending": [
@@ -593,6 +653,18 @@
       "label": "Amazon SDE III"
     },
     {
+      "company": "google",
+      "field": "software-engineering",
+      "level": "L4",
+      "label": "Google SWE III"
+    },
+    {
+      "company": "google",
+      "field": "software-engineering",
+      "level": "L5",
+      "label": "Google Senior SWE"
+    },
+    {
       "company": "shopify",
       "field": "software-engineering",
       "level": "L6",
@@ -610,5 +682,46 @@
       "level": "L5",
       "label": "Amazon Applied Scientist II"
     }
-  ]
+  ],
+  "fallbackLadders": {
+    "google": {
+      "slug": "google",
+      "name": "Google",
+      "color": "red",
+      "levels": [
+        {
+          "code": "L3",
+          "title": "Software Engineer II"
+        },
+        {
+          "code": "L4",
+          "title": "Software Engineer III"
+        },
+        {
+          "code": "L5",
+          "title": "Senior Software Engineer"
+        },
+        {
+          "code": "L6",
+          "title": "Staff Software Engineer"
+        },
+        {
+          "code": "L7",
+          "title": "Senior Staff Software Engineer"
+        },
+        {
+          "code": "L8",
+          "title": "Principal Engineer"
+        },
+        {
+          "code": "L9",
+          "title": "Distinguished Engineer"
+        },
+        {
+          "code": "L10",
+          "title": "Google Fellow"
+        }
+      ]
+    }
+  }
 }
