@@ -10,6 +10,10 @@ import CompanyLogo from '@/components/career/CompanyLogo.vue';
 import CourseCommands from './CourseCommands.vue';
 import { useCareerLevels } from '@/composables/useCareerLevels';
 import { useLessonFocus } from '@/composables/useLessonFocus';
+import { useCertifications } from '@/composables/useCertifications';
+import CertifiedCheck from '@/components/certify/CertifiedCheck.vue';
+import AvatarGroup from '@/components/certify/AvatarGroup.vue';
+import CourseCertification from '@/components/certify/CourseCertification.vue';
 
 const props = defineProps<{ state: StateV1; match: MatchV1 | null }>();
 
@@ -23,6 +27,7 @@ const totals = computed(() => {
 });
 
 const { data: careerData } = useCareerLevels();
+const { course: courseCert, lesson: lessonCert } = useCertifications();
 /** The career ladder that links to this course (for its name and intro video). */
 const company = computed(
   () => careerData.value?.companies.find((c) => c.courseTopic === props.state.slug) ?? null,
@@ -115,6 +120,12 @@ function counts(domain: Domain) {
     <div class="mx-auto max-w-4xl">
       <h1 class="!m-0 !mt-4 !border-0 !p-0 text-xl font-bold leading-snug text-text-1 sm:text-2xl">
         {{ state.topic }} · {{ t('match.title') }}
+        <CertifiedCheck
+          v-if="courseCert(state.slug).certified"
+          :size="20"
+          :label="t('certify.courseCertified')"
+          class="align-[-3px]"
+        />
       </h1>
 
       <div class="mt-3 flex flex-wrap items-center gap-3">
@@ -131,6 +142,7 @@ function counts(domain: Domain) {
         >
           {{ t('match.update') }}
         </router-link>
+        <CourseCertification :topic="state.slug" align="start" class="ml-1" />
 
         <!-- Ratings, as YouTube's pill action group -->
         <div class="ml-auto flex flex-wrap items-center gap-2">
@@ -274,11 +286,27 @@ function counts(domain: Domain) {
           <li v-for="c in d.concepts" :id="`lesson-${c.slug}`" :key="c.slug" class="scroll-mt-6">
             <div class="flex items-start gap-3 px-4 py-3.5">
               <div class="min-w-0 flex-1">
-                <p class="text-sm font-medium text-text-1">{{ c.name }}</p>
+                <p class="text-sm font-medium text-text-1">
+                  {{ c.name }}
+                  <CertifiedCheck
+                    v-if="lessonCert(state.slug, c.slug).certified"
+                    :size="14"
+                    :label="t('certify.lessonCertified')"
+                    class="ml-0.5 align-[-2px]"
+                  />
+                </p>
                 <p v-if="match.concepts[c.slug]?.evidence" class="mt-0.5 text-xs text-text-2">
                   {{ match.concepts[c.slug]?.evidence }}
                 </p>
               </div>
+              <AvatarGroup
+                v-if="lessonCert(state.slug, c.slug).learners.length > 0"
+                :people="lessonCert(state.slug, c.slug).learners"
+                :max="3"
+                size="xs"
+                :label="t('certify.learners')"
+                class="hidden shrink-0 self-center sm:inline-flex"
+              />
               <MatchBadge :rating="ratingOf(match, c.slug)" />
               <button
                 type="button"

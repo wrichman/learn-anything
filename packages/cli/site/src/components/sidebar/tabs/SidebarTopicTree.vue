@@ -13,6 +13,8 @@ import type { ViewMode } from '@/composables/useViewMode';
 import { useLessonFocus } from '@/composables/useLessonFocus';
 import { lessonFiles } from '@/components/match/lessonFiles';
 import { headingSlug } from '@/utils/slug';
+import { useCertifications } from '@/composables/useCertifications';
+import CertifiedCheck from '@/components/certify/CertifiedCheck.vue';
 
 /**
  * Course outline with scroll-spy: every domain and concept by name.
@@ -32,6 +34,7 @@ const emit = defineEmits<{
 }>();
 
 const { t } = useI18n();
+const { lesson: lessonCert } = useCertifications();
 const viewMode = inject<Ref<ViewMode>>('viewMode', ref<ViewMode>('map'));
 const setViewMode = inject<(m: ViewMode) => void>('setViewMode', () => {});
 const { request: focusLesson } = useLessonFocus();
@@ -279,6 +282,11 @@ const DOT: Record<Concept['status'], string> = {
             >
               <span class="h-1.5 w-1.5 shrink-0 rounded-full" :class="DOT[c.status]" />
               <span class="truncate">{{ c.name }}</span>
+              <CertifiedCheck
+                v-if="lessonCert(topicSlug, c.slug).certified"
+                :size="12"
+                :label="t('certify.lessonCertified')"
+              />
             </button>
           </li>
         </ul>

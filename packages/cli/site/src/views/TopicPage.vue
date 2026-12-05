@@ -4,9 +4,9 @@ import { useI18n } from '@/composables/useI18n';
 import { loadTopic, loadKnowledgeMap, loadMatch, getDataVersion } from '@/composables/useTopicData';
 import ContentViewer from '@/components/content/ContentViewer.vue';
 import TocLayout from '@/components/content/TocLayout.vue';
-import ViewModeToggle from '@/components/content/ViewModeToggle.vue';
 import TopicProgressView from '@/components/stats/TopicProgressView.vue';
 import SkillMatchView from '@/components/match/SkillMatchView.vue';
+import CourseCertification from '@/components/certify/CourseCertification.vue';
 import type { SelectedFilePayload } from '@/composables/useTopicData';
 import type { ViewMode } from '@/composables/useViewMode';
 import { renderMarkdown } from '@/utils/markdown';
@@ -56,8 +56,9 @@ const showKnowledgeMap = computed(() => !selectedFile.value);
          The Progress view is width-constrained to the prose reading measure. -->
     <template v-if="showKnowledgeMap">
       <div :class="viewMode === 'progress' ? 'max-w-4xl mx-auto' : ''">
-        <div class="flex justify-end mb-6">
-          <ViewModeToggle />
+        <!-- Views switch from the sidebar; Skill match starts with its video at the top -->
+        <div v-if="viewMode !== 'match'" class="mb-6 flex flex-wrap items-center gap-4">
+          <CourseCertification :topic="slug" align="start" />
         </div>
         <TocLayout v-if="viewMode === 'map'" :html="knowledgeMapHtml" />
         <TopicProgressView v-else-if="viewMode === 'progress'" :state="state" />
