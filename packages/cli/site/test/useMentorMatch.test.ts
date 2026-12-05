@@ -134,3 +134,18 @@ describe('resolveGaps', () => {
     expect(r.list.target).toMatchObject({ company: 'microsoft', level: '63' });
   });
 });
+
+describe('seeded Google mentors', () => {
+  it('cover the Google-only L5 skills with Google mentors at L5 or above', () => {
+    const skills = ['code-readability', 'large-scale-systems', 'googleyness'].map((s) => gap(s));
+    const out = matchMentorLessons(
+      skills,
+      { company: 'google', level: 'L5' },
+      defaultCatalog as MentorCatalog,
+    );
+    for (const g of out) {
+      expect(g.matches.length, g.skill.slug).toBeGreaterThan(0);
+      expect(g.matches[0]!.mentor.company).toBe('google');
+    }
+  });
+});

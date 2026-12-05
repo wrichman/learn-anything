@@ -450,6 +450,115 @@
       ]
     },
     {
+      "id": "nadia-castellanos-sample",
+      "name": "Nadia Castellanos-Weir",
+      "company": "google",
+      "companyName": "Google",
+      "level": "L6",
+      "title": "Staff Software Engineer",
+      "field": "software-engineering",
+      "focus": "Large-scale systems",
+      "team": "Cloud Spanner",
+      "years": 10,
+      "bio": "Tech lead for a globally replicated database. Sits on promotion committees for L4 to L5 and L5 to L6.",
+      "bookingUrl": "https://example.com/book/nadia-castellanos-sample",
+      "courses": [
+        {
+          "id": "l5-systems",
+          "title": "Large-scale systems for the L5 bar",
+          "summary": "Designing, documenting and reviewing systems that run across many data centers.",
+          "skills": [
+            "large-scale-systems",
+            "distributed-systems",
+            "technical-design-docs",
+            "system-design",
+            "performance-scalability",
+            "cross-team-collaboration"
+          ],
+          "lessons": [
+            {
+              "id": "planet-scale",
+              "title": "Designing for planet scale: sharding and replication",
+              "minutes": 24,
+              "skills": ["large-scale-systems", "distributed-systems"]
+            },
+            {
+              "id": "design-doc",
+              "title": "Writing a design doc your committee will remember",
+              "minutes": 16,
+              "skills": ["technical-design-docs", "system-design"]
+            },
+            {
+              "id": "capacity",
+              "title": "Capacity planning and load testing",
+              "minutes": 18,
+              "skills": ["large-scale-systems", "performance-scalability"]
+            },
+            {
+              "id": "cross-org",
+              "title": "Landing a change across three teams",
+              "minutes": 14,
+              "skills": ["cross-team-collaboration"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "theo-mwangi-sample",
+      "name": "Theo Mwangi-Lund",
+      "company": "google",
+      "companyName": "Google",
+      "level": "L5",
+      "title": "Senior Software Engineer",
+      "field": "software-engineering",
+      "focus": "Code health",
+      "team": "Android Developer Tools",
+      "years": 6,
+      "bio": "Readability reviewer for two languages. Reached L5 by leading the team's code health work.",
+      "bookingUrl": "https://example.com/book/theo-mwangi-sample",
+      "courses": [
+        {
+          "id": "readable-code",
+          "title": "Readability and code health",
+          "summary": "Getting readability, reviewing well and being a good teammate.",
+          "skills": [
+            "code-readability",
+            "code-review",
+            "mentoring",
+            "googleyness",
+            "cross-team-collaboration"
+          ],
+          "lessons": [
+            {
+              "id": "readability",
+              "title": "Earning readability: style guides in practice",
+              "minutes": 17,
+              "skills": ["code-readability"]
+            },
+            {
+              "id": "review-l5",
+              "title": "Code review at L5: from nits to design feedback",
+              "minutes": 13,
+              "skills": ["code-review", "code-readability", "mentoring"]
+            },
+            {
+              "id": "googleyness",
+              "title": "Googleyness: collaboration and handling ambiguity",
+              "minutes": 11,
+              "skills": ["googleyness", "cross-team-collaboration"]
+            },
+            {
+              "id": "mentor-interns",
+              "title": "Hosting an intern and mentoring new hires",
+              "minutes": 12,
+              "skills": ["mentoring", "googleyness"]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "sam-oyelaran-sample",
       "name": "Sam Oyelaran-Price",
       "company": "microsoft",
