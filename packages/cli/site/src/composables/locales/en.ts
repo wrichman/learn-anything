@@ -173,6 +173,29 @@ const en = {
   'onboarding.linkedinDetails': 'Profile details',
   'onboarding.edit': 'Edit',
   'onboarding.save': 'Save',
+  'lesson.review': 'Review',
+  'lesson.covers': 'What this lesson covers',
+  'lesson.why': "Why it's on your plan",
+  'lesson.plan.red': 'Your plan · close the gap',
+  'lesson.plan.yellow': "Your plan · fill in what's missing",
+  'lesson.plan.green': 'Your plan · confirm and move on',
+  'lesson.learnTitle': 'Learn it',
+  'lesson.refreshTitle': 'Quick refresh',
+  'lesson.learnBody':
+    'Your AI tutor explains the core ideas, checks your understanding with a question or two, and lets you choose how deep to go.',
+  'lesson.practiceTitle': 'Practise it',
+  'lesson.practiceBody':
+    'Hands-on exercises with feedback, from guided to challenge. Coding topics get real files to edit; others become a scenario discussion.',
+  'lesson.quizTitle': 'Quiz yourself',
+  'lesson.confirmTitle': 'Confirm with a quiz',
+  'lesson.quizBody':
+    'A short adaptive quiz, graded with explanations. Results update your mastery and feed spaced-repetition reviews.',
+  'lesson.optional': 'optional',
+  'lesson.readNotes': 'Read lesson notes',
+  'lesson.hideNotes': 'Hide notes',
+  'lesson.startQuiz': 'Start quiz',
+  'lesson.loading': 'Loading…',
+  'lesson.runHint': 'Run commands in Claude Code; this page updates when they finish.',
 };
 
 export type I18nKey = keyof typeof en;

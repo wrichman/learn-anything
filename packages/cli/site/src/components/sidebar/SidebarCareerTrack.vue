@@ -8,6 +8,13 @@ import LevelTrack from '@/components/career/LevelTrack.vue';
 
 const STORAGE_KEY = 'learn-anything-career-track';
 
+const props = defineProps<{
+  /** Inside a course: show only the track whose company teaches this topic, without the picker. */
+  lockedTopic?: string;
+  /** Pixels per span unit for the track. */
+  unit?: number;
+}>();
+
 const emit = defineEmits<{ navigated: [] }>();
 
 const router = useRouter();
@@ -33,7 +40,11 @@ const companySlug = computed<string>({
   },
 });
 
-const company = computed(() => data.value.companies.find((c) => c.slug === companySlug.value));
+const company = computed(() =>
+  props.lockedTopic
+    ? data.value.companies.find((c) => c.courseTopic === props.lockedTopic)
+    : data.value.companies.find((c) => c.slug === companySlug.value),
+);
 
 function onLevelClick(level: CareerLevel) {
   const c = company.value;
@@ -56,7 +67,7 @@ function openOnboarding() {
 </script>
 
 <template>
-  <section v-if="company" class="mt-6">
+  <section v-if="company" :class="lockedTopic ? '' : 'mt-6'">
     <div class="mb-2 flex items-center justify-between">
       <p class="text-xs font-semibold text-text-2 uppercase tracking-wide">
         {{ t('career.track') }}
@@ -70,7 +81,9 @@ function openOnboarding() {
       </button>
     </div>
 
+    <p v-if="lockedTopic" class="mb-3 text-sm font-medium text-text-1">{{ company.name }}</p>
     <select
+      v-else
       v-model="companySlug"
       class="mb-3 w-full rounded-md border border-(--color-divider) bg-(--color-bg) px-2 py-1.5 text-sm text-text-1 cursor-pointer"
       :aria-label="t('career.companies')"
@@ -82,7 +95,7 @@ function openOnboarding() {
       :company="company"
       :currency="data.currency"
       :default-location="data.defaultLocation"
-      :unit="24"
+      :unit="unit ?? 24"
       compact
       @level-click="onLevelClick"
     />

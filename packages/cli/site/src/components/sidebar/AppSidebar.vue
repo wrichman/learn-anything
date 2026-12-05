@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import type { SelectedFilePayload } from '@/composables/useTopicData';
 import SearchTrigger from './SearchTrigger.vue';
 import SidebarMobileToggle from './SidebarMobileToggle.vue';
 import SidebarDashboard from './SidebarDashboard.vue';
 import SidebarTabs from './tabs/SidebarTabs.vue';
 import SidebarFooter from './footer/SidebarFooter.vue';
+import SidebarCareerTrack from './SidebarCareerTrack.vue';
+import { useCareerLevels } from '@/composables/useCareerLevels';
 import { OmitQuizSourceType } from '@/composables/topicDataTypes';
 
 const props = defineProps<{
@@ -30,6 +32,12 @@ const emit = defineEmits<{
 }>();
 
 const mobileOpen = ref(false);
+
+/** Course topics that belong to a career track show that track under the course tree. */
+const { data: career } = useCareerLevels();
+const isCareerCourse = computed(
+  () => !!props.topicSlug && career.value.companies.some((c) => c.courseTopic === props.topicSlug),
+);
 
 function onMobileClose() {
   mobileOpen.value = false;
@@ -102,6 +110,13 @@ function onQuizBatchSelected(batch: {
       @quiz-selected="onQuizSelected"
       @quiz-batch-selected="onQuizBatchSelected"
     />
+
+    <div
+      v-if="context === 'topic' && isCareerCourse"
+      class="max-h-[48%] shrink-0 overflow-y-auto border-t border-(--color-divider) px-6 py-4"
+    >
+      <SidebarCareerTrack :locked-topic="topicSlug" :unit="20" @navigated="onMobileClose" />
+    </div>
 
     <SidebarFooter />
   </aside>

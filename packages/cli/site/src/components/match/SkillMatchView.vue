@@ -1,8 +1,10 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, nextTick, ref } from 'vue';
 import { useI18n } from '@/composables/useI18n';
 import type { Domain, MatchRating, MatchV1, StateV1 } from '@/composables/useTopicData';
 import { domainCounts, ratingOf, nextGaps } from './matchUtils';
+import MatchBadge from './MatchBadge.vue';
+import LessonPanel from './LessonPanel.vue';
 
 const props = defineProps<{ state: StateV1; match: MatchV1 | null }>();
 
@@ -26,16 +28,17 @@ const startHere = computed(() => (props.match ? nextGaps(props.state, props.matc
 
 const onboardingLink = computed(() => `/onboarding?topic=${encodeURIComponent(props.state.slug)}`);
 
-const copied = ref<string | null>(null);
-async function copyCommand(name: string) {
-  const cmd = `/learn:explain ${name}`;
-  try {
-    await navigator.clipboard.writeText(cmd);
-    copied.value = name;
-    setTimeout(() => (copied.value = null), 1500);
-  } catch {
-    copied.value = null;
-  }
+/** One lesson open at a time, expanded in place. */
+const open = ref<string | null>(null);
+
+function toggle(slug: string) {
+  open.value = open.value === slug ? null : slug;
+}
+
+async function openLesson(slug: string) {
+  open.value = slug;
+  await nextTick();
+  document.getElementById(`lesson-${slug}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function counts(domain: Domain) {
@@ -106,10 +109,9 @@ function counts(domain: Domain) {
             <button
               type="button"
               class="rounded-md border border-(--color-divider) bg-(--color-bg) px-2.5 py-1 text-sm text-text-1 hover:border-brand-2 cursor-pointer"
-              :title="t('match.copyCommand')"
-              @click="copyCommand(c.name)"
+              @click="openLesson(c.slug)"
             >
-              {{ copied === c.name ? t('match.copied') : c.name }}
+              {{ c.name }}
             </button>
           </li>
         </ul>
@@ -141,39 +143,54 @@ function counts(domain: Domain) {
         />
       </div>
 
-      <ul class="mt-3 divide-y divide-(--color-divider) rounded-lg border border-(--color-divider)">
-        <li v-for="c in d.concepts" :key="c.slug" class="flex items-start gap-3 px-4 py-3">
-          <span
-            class="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full"
-            :style="{
-              background:
-                ratingOf(match, c.slug) === 'none'
-                  ? 'var(--color-divider)'
-                  : `var(--match-${ratingOf(match, c.slug)})`,
-            }"
-            :aria-label="t(RATING_LABEL[ratingOf(match, c.slug)])"
-            role="img"
-          />
-          <div class="min-w-0 flex-1">
-            <div class="flex flex-wrap items-baseline justify-between gap-x-3">
-              <span class="text-sm font-medium text-text-1">{{ c.name }}</span>
-              <span class="text-xs text-text-3">{{
-                t(RATING_LABEL[ratingOf(match, c.slug)])
-              }}</span>
+      <ul
+        class="mt-3 divide-y divide-(--color-divider) overflow-hidden rounded-xl border border-(--color-divider)"
+      >
+        <li v-for="c in d.concepts" :id="`lesson-${c.slug}`" :key="c.slug" class="scroll-mt-6">
+          <div class="flex items-start gap-3 px-4 py-3.5">
+            <div class="min-w-0 flex-1">
+              <p class="text-sm font-medium text-text-1">{{ c.name }}</p>
+              <p v-if="match.concepts[c.slug]?.evidence" class="mt-0.5 text-xs text-text-2">
+                {{ match.concepts[c.slug]?.evidence }}
+              </p>
             </div>
-            <p v-if="match.concepts[c.slug]?.evidence" class="mt-0.5 text-xs text-text-2">
-              {{ match.concepts[c.slug]?.evidence }}
-            </p>
+            <MatchBadge :rating="ratingOf(match, c.slug)" />
+            <button
+              type="button"
+              class="inline-flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer"
+              :class="
+                open === c.slug
+                  ? 'bg-(--color-brand-soft) text-brand-1'
+                  : 'text-brand-1 hover:bg-(--color-brand-soft)'
+              "
+              :aria-expanded="open === c.slug"
+              :aria-controls="`lesson-panel-${c.slug}`"
+              @click="toggle(c.slug)"
+            >
+              {{ ratingOf(match, c.slug) === 'green' ? t('lesson.review') : t('match.learn') }}
+              <svg
+                class="h-3.5 w-3.5 transition-transform duration-200"
+                :class="open === c.slug ? 'rotate-180' : ''"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
           </div>
-          <button
-            v-if="ratingOf(match, c.slug) !== 'green'"
-            type="button"
-            class="shrink-0 rounded-md px-2 py-1 text-xs text-brand-1 hover:bg-(--color-brand-soft) cursor-pointer"
-            :title="t('match.copyCommand')"
-            @click="copyCommand(c.name)"
-          >
-            {{ copied === c.name ? t('match.copied') : t('match.learn') }}
-          </button>
+          <LessonPanel
+            v-if="open === c.slug"
+            :id="`lesson-panel-${c.slug}`"
+            :topic-slug="state.slug"
+            :concept="c"
+            :rating="ratingOf(match, c.slug)"
+            :evidence="match.concepts[c.slug]?.evidence"
+          />
         </li>
       </ul>
     </section>

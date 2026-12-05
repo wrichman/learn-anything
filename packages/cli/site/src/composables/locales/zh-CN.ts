@@ -169,6 +169,27 @@ const zhCN: Record<I18nKey, string> = {
   'onboarding.linkedinDetails': '资料内容',
   'onboarding.edit': '编辑',
   'onboarding.save': '保存',
+  'lesson.review': '复习',
+  'lesson.covers': '本课内容',
+  'lesson.why': '为什么在你的计划中',
+  'lesson.plan.red': '你的计划 · 弥补差距',
+  'lesson.plan.yellow': '你的计划 · 补全缺失部分',
+  'lesson.plan.green': '你的计划 · 确认后继续',
+  'lesson.learnTitle': '学习',
+  'lesson.refreshTitle': '快速回顾',
+  'lesson.learnBody': 'AI 导师讲解核心概念，用一两个问题检查理解，并由你决定深入程度。',
+  'lesson.practiceTitle': '练习',
+  'lesson.practiceBody':
+    '带反馈的动手练习，从引导到挑战。编程主题会生成可编辑的真实文件，其他主题则进行情景讨论。',
+  'lesson.quizTitle': '小测验',
+  'lesson.confirmTitle': '用测验确认',
+  'lesson.quizBody': '简短的自适应测验，附带评分和解析。结果会更新你的掌握度，并用于间隔复习。',
+  'lesson.optional': '可选',
+  'lesson.readNotes': '阅读课程笔记',
+  'lesson.hideNotes': '隐藏笔记',
+  'lesson.startQuiz': '开始测验',
+  'lesson.loading': '加载中…',
+  'lesson.runHint': '在 Claude Code 中运行命令；完成后本页会自动更新。',
 };
 
 export default zhCN;

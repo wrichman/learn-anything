@@ -94,6 +94,11 @@
   --match-yellow: #b7791f;
   --match-red: #c53030;
 
+  /* Badge fills: dark enough for white text in light and dark mode (WCAG AA). */
+  --match-green-badge: #15803d;
+  --match-yellow-badge: #a16207;
+  --match-red-badge: #c53030;
+
   /* --- Code --- */
   --color-code-bg: var(--color-bg-alt);
 

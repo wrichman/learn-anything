@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, onUnmounted } from 'vue';
+import { computed, nextTick, onMounted, onUnmounted, provide } from 'vue';
 import { useRoute } from 'vue-router';
 import AppSidebar from './components/sidebar/AppSidebar.vue';
 import LoadingOverlay from './components/LoadingOverlay.vue';
@@ -53,6 +53,12 @@ const { searchOpen, onSearchSelect } = useSearchLauncher({
 
 const { quizOpen, quizDeck, quizQueue, quizSessionKey, onQuizSelected, onQuizBatchSelected } =
   useQuizLauncher(currentTopicSlug);
+
+/* Lesson panels (Skill match view) open quizzes and exercise files in place. */
+provide('openQuiz', onQuizSelected);
+provide('openTopicFile', (path: string, sourceTab: 'topics' | 'exercises') => {
+  selectFile(path, /\.md$/i.test(path) ? 'markdown' : 'code', sourceTab);
+});
 
 /* ------------------------------------------------------------------ */
 /*  SSE reload                                                          */
