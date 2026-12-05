@@ -86,6 +86,9 @@
   --career-stock: #3b7be8;
   --career-bonus: #e8b93b;
 
+  /* --- "You are here" line on career tracks (calendar now-line red) --- */
+  --now-line: #ea4335;
+
   /* --- Skill match ratings --- */
   --match-green: #18794e;
   --match-yellow: #b7791f;

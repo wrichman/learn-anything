@@ -61,6 +61,50 @@ function gapInfo(level: CareerLevel) {
   return gapsByLevel.value.get(level.code) ?? null;
 }
 
+/**
+ * "You are here", like the current-time line in a calendar day view: a red line
+ * inside the learner's current level, placed by how much of the NEXT promotion's
+ * lessons they already have (green = 1, yellow = ½). Null without a match.
+ */
+const youAreHere = computed(() => {
+  void getDataVersion();
+  const topic = props.company.courseTopic;
+  const match = topic ? loadMatch(topic) : null;
+  if (!match?.currentLevel) return null;
+  const levels = props.company.levels;
+  const index = levels.findIndex((l) => l.code === match.currentLevel);
+  if (index < 0) return null;
+
+  let fraction = 0.5;
+  const next = levels[index + 1];
+  const domain = topic
+    ? loadTopic(topic)?.domains.find((d) => d.slug === next?.courseDomain)
+    : null;
+  if (domain && domain.concepts.length > 0) {
+    const c = domainCounts(match, domain);
+    fraction = (c.green + c.yellow / 2) / domain.concepts.length;
+  }
+  const targetIndex = match.targetLevel
+    ? levels.findIndex((l) => l.code === match.targetLevel)
+    : -1;
+  return {
+    index,
+    targetIndex,
+    /** Keep the line off the block edges so it stays visible. */
+    fraction: Math.min(0.85, Math.max(0.15, fraction)),
+    percent: Math.round(fraction * 100),
+    next: next?.code ?? null,
+  };
+});
+
+const youAreHereTitle = computed(() => {
+  const y = youAreHere.value;
+  if (!y) return '';
+  return y.next
+    ? t('career.youTitle').replace('{percent}', String(y.percent)).replace('{next}', y.next)
+    : t('career.you');
+});
+
 const emit = defineEmits<{ 'level-click': [level: CareerLevel, index: number] }>();
 
 const HUES: Record<TrackColor, [number, number]> = {
@@ -173,13 +217,41 @@ const activeLevel = computed(() =>
       class="relative flex w-full flex-col items-center justify-center rounded-lg text-center transition-[filter,box-shadow] duration-150 cursor-pointer hover:brightness-95 focus-visible:outline-2 focus-visible:outline-brand-2 dark:hover:brightness-125"
       :class="[compact ? 'px-2' : 'px-3', active === i && pinned ? 'ring-2 ring-brand-2' : '']"
       :style="blockStyle(level, i)"
-      :aria-label="`${company.name} ${level.code}${level.title ? `, ${level.title}` : ''}`"
+      :aria-label="`${company.name} ${level.code}${level.title ? `, ${level.title}` : ''}${youAreHere?.index === i ? `, ${youAreHereTitle}` : ''}`"
       @mouseenter="show(i, $event.currentTarget as HTMLElement)"
       @mouseleave="scheduleHide"
       @focus="show(i, $event.currentTarget as HTMLElement)"
       @blur="scheduleHide"
       @click="onClick(level, i, $event.currentTarget as HTMLElement)"
     >
+      <!-- Goal level: dashed outline -->
+      <span
+        v-if="youAreHere && youAreHere.targetIndex === i"
+        class="pointer-events-none absolute inset-0 rounded-lg border-2 border-dashed border-(--now-line)"
+        aria-hidden="true"
+      />
+      <span
+        v-if="youAreHere && youAreHere.targetIndex === i && !compact"
+        class="absolute left-2 top-1.5 rounded bg-(--now-line) px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white"
+      >
+        {{ t('career.goal') }}
+      </span>
+
+      <!-- You are here: calendar-style now line -->
+      <span
+        v-if="youAreHere && youAreHere.index === i"
+        class="pointer-events-none absolute -left-1 right-0 z-10 flex items-center"
+        :style="{ top: `${youAreHere.fraction * 100}%` }"
+        :title="youAreHereTitle"
+      >
+        <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-(--now-line) shadow-sm" />
+        <span
+          class="-ml-0.5 shrink-0 rounded-full bg-(--now-line) px-1.5 text-[10px] font-semibold leading-4 text-white"
+        >
+          {{ t('career.you') }}
+        </span>
+        <span class="h-0.5 flex-1 bg-(--now-line)" />
+      </span>
       <template v-if="level.title">
         <span
           class="text-text-1 leading-tight"

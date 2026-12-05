@@ -13,6 +13,7 @@ export const PROFILE_ACCEPT = '.pdf,.docx,.txt,.md';
 const MAX_BYTES = 10 * 1024 * 1024;
 
 const files = ref<ProfileFile[]>([]);
+const linkedinUrl = ref<string | null>(null);
 const error = ref<string | null>(null);
 const busy = ref<ProfileKind | null>(null);
 
@@ -20,9 +21,14 @@ const busy = ref<ProfileKind | null>(null);
 const WRITE_HEADERS = { 'X-Learn-Anything': '1' };
 
 async function readFiles(res: Response): Promise<void> {
-  const body = (await res.json().catch(() => ({}))) as { files?: ProfileFile[]; error?: string };
+  const body = (await res.json().catch(() => ({}))) as {
+    files?: ProfileFile[];
+    linkedinUrl?: string | null;
+    error?: string;
+  };
   if (!res.ok) throw new Error(body.error || `Request failed (${res.status})`);
   files.value = body.files ?? [];
+  linkedinUrl.value = body.linkedinUrl ?? null;
 }
 
 async function refresh(): Promise<void> {
@@ -67,12 +73,33 @@ async function upload(kind: ProfileKind, body: Blob, ext: string): Promise<boole
 export function useProfile() {
   return {
     files,
+    linkedinUrl,
     error,
     busy,
     refresh,
     uploadFile: (kind: ProfileKind, file: File) => upload(kind, file, extOf(file.name)),
     uploadText: (kind: ProfileKind, text: string) =>
       upload(kind, new Blob([text], { type: 'text/plain' }), '.txt'),
+    /** Save (or clear, with null) the LinkedIn profile link. */
+    async saveLinkedinUrl(url: string | null): Promise<boolean> {
+      error.value = null;
+      busy.value = 'linkedin';
+      try {
+        await readFiles(
+          await fetch('/api/profile/meta', {
+            method: 'PUT',
+            headers: { ...WRITE_HEADERS, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ linkedinUrl: url }),
+          }),
+        );
+        return true;
+      } catch (e) {
+        error.value = e instanceof Error ? e.message : 'Could not save the link.';
+        return false;
+      } finally {
+        busy.value = null;
+      }
+    },
     async remove(kind: ProfileKind): Promise<void> {
       error.value = null;
       busy.value = kind;

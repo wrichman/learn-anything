@@ -136,11 +136,10 @@ const zhCN: Record<I18nKey, string> = {
   'onboarding.resumeDrop': '将简历拖到这里或点击选择',
   'onboarding.fileTypes': 'PDF、Word (.docx)、.txt 或 .md · 最大 10 MB',
   'onboarding.linkedinTitle': '添加领英资料',
-  'onboarding.linkedinBody':
-    '可选，但领英常包含简历里没有的项目和技能。领英需要登录，无法读取资料链接，请导出或粘贴。',
+  'onboarding.linkedinBody': '常包含简历里没有的项目和技能。',
   'onboarding.linkedinPdf': '上传 PDF',
   'onboarding.linkedinPaste': '粘贴文本',
-  'onboarding.linkedinPdfHowTo': '在你的领英资料页点击“更多”（或“资源”）→“存为 PDF”。',
+  'onboarding.linkedinPdfHowTo': '在资料页：更多 → 存为 PDF',
   'onboarding.linkedinDrop': '将领英 PDF 拖到这里或点击选择',
   'onboarding.pastePlaceholder': '粘贴你的简介、工作经历和技能部分…',
   'onboarding.pasteTooShort': '内容太短，无法匹配。请粘贴简介、工作经历和技能部分。',
@@ -159,6 +158,17 @@ const zhCN: Record<I18nKey, string> = {
   'onboarding.seePlan': '查看我的学习计划',
   'onboarding.privacy':
     '你的文件只保存在本机的 .learn/profile/ 中。请勿将它们或 match.json 提交到公开仓库。',
+  'career.you': '你',
+  'career.goal': '目标',
+  'career.youTitle': '你在这里：距 {next} 已完成 {percent}%',
+  'onboarding.added': '已添加',
+  'onboarding.required': '必填',
+  'onboarding.optional': '可选',
+  'onboarding.linkedinUrl': '资料链接',
+  'onboarding.linkedinUrlNote': '仅作参考保存。领英需要登录，请在下方添加资料内容以便匹配。',
+  'onboarding.linkedinDetails': '资料内容',
+  'onboarding.edit': '编辑',
+  'onboarding.save': '保存',
 };
 
 export default zhCN;

@@ -26,7 +26,7 @@ The profile files and \`match.json\` contain personal information.
 ### Step 1: Find the profile
 
 1. If the user named a file, use it.
-2. Otherwise list \`.learn/profile/\` (files are named \`resume.<ext>\` and \`linkedin.<ext>\`, uploaded from the dashboard's Skill match page). Use every file there.
+2. Otherwise list \`.learn/profile/\` (files are named \`resume.<ext>\` and \`linkedin.<ext>\`, uploaded from the dashboard's Skill match page). Use every file there. \`profile.json\` may hold \`linkedinUrl\`: record it in \`sources\`, but do not try to open it.
 3. If there is nothing, ask the user to upload a resume or LinkedIn export on the dashboard's **Skill match** page (\`npx learn-anything-cli serve\`, then open /onboarding), or to give you a file path. Stop until they do.
 
 Reading files:

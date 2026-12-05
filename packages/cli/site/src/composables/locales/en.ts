@@ -137,12 +137,10 @@ const en = {
   'onboarding.resumeDrop': 'Drop your resume here or click to choose',
   'onboarding.fileTypes': 'PDF, Word (.docx), .txt or .md · up to 10 MB',
   'onboarding.linkedinTitle': 'Add your LinkedIn profile',
-  'onboarding.linkedinBody':
-    "Optional, but it often lists projects and skills a resume leaves out. LinkedIn requires sign-in, so a profile link can't be read: export or paste it instead.",
+  'onboarding.linkedinBody': 'Often lists projects and skills a resume leaves out.',
   'onboarding.linkedinPdf': 'Upload PDF',
   'onboarding.linkedinPaste': 'Paste text',
-  'onboarding.linkedinPdfHowTo':
-    'On your LinkedIn profile, click More (or Resources) → Save to PDF.',
+  'onboarding.linkedinPdfHowTo': 'On your profile: More → Save to PDF',
   'onboarding.linkedinDrop': 'Drop your LinkedIn PDF here or click to choose',
   'onboarding.pastePlaceholder': 'Paste your About, Experience and Skills sections…',
   'onboarding.pasteTooShort':
@@ -163,6 +161,18 @@ const en = {
   'onboarding.seePlan': 'See my lesson plan',
   'onboarding.privacy':
     "Your files stay on this computer in .learn/profile/. Don't commit them, or match.json, to a public repository.",
+  'career.you': 'You',
+  'career.goal': 'Goal',
+  'career.youTitle': 'You are here: {percent}% of the way to {next}',
+  'onboarding.added': 'Added',
+  'onboarding.required': 'Needed',
+  'onboarding.optional': 'Optional',
+  'onboarding.linkedinUrl': 'Profile link',
+  'onboarding.linkedinUrlNote':
+    'Saved for reference. LinkedIn needs sign-in, so add your profile below for it to be matched.',
+  'onboarding.linkedinDetails': 'Profile details',
+  'onboarding.edit': 'Edit',
+  'onboarding.save': 'Save',
 };
 
 export type I18nKey = keyof typeof en;

@@ -193,6 +193,32 @@ function isTrustedWrite(req) {
   return true;
 }
 
+const PROFILE_META = 'profile.json';
+
+/** { linkedinUrl } — a LinkedIn link can't be read (sign-in), but is kept for reference. */
+function readProfileMeta() {
+  const meta = safeReadJson(join(PROFILE_DIR, PROFILE_META));
+  return meta && typeof meta === 'object' ? meta : {};
+}
+
+function isLinkedinUrl(value) {
+  try {
+    const u = new URL(value);
+    return (
+      u.protocol === 'https:' &&
+      (u.hostname === 'linkedin.com' || u.hostname.endsWith('.linkedin.com')) &&
+      u.pathname.startsWith('/in/')
+    );
+  } catch {
+    return false;
+  }
+}
+
+function profileResponse() {
+  const meta = readProfileMeta();
+  return { files: listProfileFiles(), linkedinUrl: meta.linkedinUrl || null };
+}
+
 function listProfileFiles() {
   if (!existsSync(PROFILE_DIR)) return [];
   return readdirSync(PROFILE_DIR, { withFileTypes: true })
@@ -239,7 +265,7 @@ function readBody(req, limit) {
  */
 async function handleProfile(req, res, url) {
   if (req.method === 'GET') {
-    return json(res, { files: listProfileFiles() });
+    return json(res, profileResponse());
   }
   if (req.method !== 'POST' && req.method !== 'DELETE') {
     return json(res, { error: 'Method not allowed' }, 405);
@@ -253,7 +279,7 @@ async function handleProfile(req, res, url) {
   }
   if (req.method === 'DELETE') {
     removeProfileKind(kind);
-    return json(res, { files: listProfileFiles() });
+    return json(res, profileResponse());
   }
   const ext = (url.searchParams.get('ext') || '').toLowerCase();
   if (!PROFILE_EXTS.has(ext)) {
@@ -271,7 +297,57 @@ async function handleProfile(req, res, url) {
   mkdirSync(PROFILE_DIR, { recursive: true });
   removeProfileKind(kind);
   writeFileSync(join(PROFILE_DIR, `${kind}${ext}`), body);
-  return json(res, { files: listProfileFiles() });
+  return json(res, profileResponse());
+}
+
+const PROFILE_TYPES = {
+  '.pdf': 'application/pdf',
+  '.txt': 'text/plain; charset=utf-8',
+  '.md': 'text/plain; charset=utf-8',
+  '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+};
+
+/** GET /api/profile/file?kind=resume — preview for the onboarding page, this machine only. */
+function serveProfileFile(req, res, url) {
+  const remote = req.socket.remoteAddress || '';
+  if (!['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(remote)) {
+    return json(res, { error: 'Forbidden' }, 403);
+  }
+  const kind = url.searchParams.get('kind') || '';
+  const file = listProfileFiles().find((f) => f.kind === kind);
+  if (!file) return json(res, { error: 'Not found' }, 404);
+  const ext = extname(file.name).toLowerCase();
+  res.writeHead(200, {
+    'Content-Type': PROFILE_TYPES[ext] || 'application/octet-stream',
+    'Content-Disposition': 'inline',
+    'Cache-Control': 'no-store',
+    'X-Content-Type-Options': 'nosniff',
+  });
+  res.end(readFileSync(join(PROFILE_DIR, file.name)));
+}
+
+/** PUT /api/profile/meta  { linkedinUrl: string | null } */
+async function handleProfileMeta(req, res) {
+  if (req.method !== 'PUT') return json(res, { error: 'Method not allowed' }, 405);
+  if (!isTrustedWrite(req)) return json(res, { error: 'Forbidden' }, 403);
+  let body;
+  try {
+    body = JSON.parse((await readBody(req, 16 * 1024)).toString('utf-8'));
+  } catch {
+    return json(res, { error: 'Invalid JSON' }, 400);
+  }
+  const url = typeof body?.linkedinUrl === 'string' ? body.linkedinUrl.trim() : null;
+  if (url && !isLinkedinUrl(url)) {
+    return json(
+      res,
+      { error: 'Use a LinkedIn profile link like https://www.linkedin.com/in/your-name/' },
+      400,
+    );
+  }
+  const meta = { ...readProfileMeta(), linkedinUrl: url || undefined };
+  mkdirSync(PROFILE_DIR, { recursive: true });
+  writeFileSync(join(PROFILE_DIR, PROFILE_META), JSON.stringify(meta, null, 2));
+  return json(res, profileResponse());
 }
 
 /* ------------------------------------------------------------------ */
@@ -630,6 +706,15 @@ function handler(req, res) {
       return json(res, { error: 'No career-levels.json' }, 404);
     }
     return json(res, data);
+  }
+
+  if (pathname === '/api/profile/file') {
+    return serveProfileFile(req, res, url);
+  }
+
+  if (pathname === '/api/profile/meta') {
+    handleProfileMeta(req, res).catch(() => json(res, { error: 'Save failed' }, 500));
+    return;
   }
 
   if (pathname === '/api/profile') {
