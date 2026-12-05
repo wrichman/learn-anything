@@ -60,9 +60,20 @@ const router = createRouter({
       props: true,
     },
     {
+      path: '/courses/go-smtp/:courseId?/:exerciseId?',
+      name: 'smtp-courses',
+      component: () => import('@/views/SmtpCourses.vue'),
+    },
+    {
       path: '/mentors',
       name: 'mentors',
       component: () => import('@/views/Mentors.vue'),
+    },
+    {
+      path: '/mentors/:mentorId/:courseId/:lessonId',
+      name: 'mentor-lesson',
+      component: () => import('@/views/MentorLesson.vue'),
+      props: true,
     },
   ],
   scrollBehavior(to) {

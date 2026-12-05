@@ -1,23 +1,10 @@
 <script setup lang="ts">
-import { ref } from 'vue';
 import { useI18n } from '@/composables/useI18n';
-import { initials, lessonCommand, type LessonMatch } from '@/composables/useMentorMatch';
+import { initials, type LessonMatch } from '@/composables/useMentorMatch';
 
 const props = defineProps<{ match: LessonMatch }>();
 
 const { t } = useI18n();
-
-/** Lessons run through /learn:explain, like the course's own lessons. */
-const copied = ref(false);
-async function start() {
-  try {
-    await navigator.clipboard.writeText(lessonCommand(props.match));
-    copied.value = true;
-    setTimeout(() => (copied.value = false), 1500);
-  } catch {
-    /* clipboard blocked: the command is still shown in the title */
-  }
-}
 
 /** Stable avatar colour per mentor. */
 const COLORS = ['#2b6cb0', '#2f855a', '#b7791f', '#6b46c1', '#c53030', '#2c7a7b', '#b83280'];
@@ -63,14 +50,12 @@ function colorFor(id: string): string {
     </div>
 
     <div class="mt-auto flex items-center gap-2 pt-4">
-      <button
-        type="button"
+      <RouterLink
+        :to="{ name: 'mentor-lesson', params: { mentorId: match.mentor.id, courseId: match.course.id, lessonId: match.lesson.id } }"
         class="rounded-full bg-neutral-950 px-3 py-1 text-xs font-medium text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 cursor-pointer"
-        :title="lessonCommand(match)"
-        @click="start"
       >
-        {{ copied ? t('match.copied') : t('mentors.startLesson') }}
-      </button>
+        {{ t('mentors.startLesson') }}
+      </RouterLink>
       <a
         v-if="match.mentor.bookingUrl"
         :href="match.mentor.bookingUrl"

@@ -59,6 +59,13 @@ const targetLabel = computed(() => target.value.title || target.value.level || '
       {{ t('mentors.demoNote') }}
     </p>
 
+    <RouterLink
+      :to="{ name: 'smtp-courses' }"
+      class="mt-5 inline-flex rounded-lg border border-(--color-divider) px-4 py-2 text-sm font-medium text-text-1 hover:bg-(--color-bg-soft)"
+    >
+      {{ t('mentors.smtpCourses') }} →
+    </RouterLink>
+
     <section v-for="g in matches" :key="g.skill.slug" class="mt-8">
       <div class="flex items-center gap-2">
         <MatchBadge :rating="g.skill.rating" size="sm" />

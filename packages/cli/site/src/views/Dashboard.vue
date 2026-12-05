@@ -10,6 +10,7 @@ import ReviewPanel from '@/components/review/ReviewPanel.vue';
 import { useReviewItems } from '@/components/review/useReview';
 import TopicPoster from '@/components/dashboard/TopicPoster.vue';
 import { useCareerLevels } from '@/composables/useCareerLevels';
+import { smtpCourses } from '@/data/smtpCourses';
 
 const router = useRouter();
 const { t } = useI18n();
@@ -48,20 +49,28 @@ function goToTopic(slug: string) {
       <p class="mt-1 text-base text-text-2">{{ t('dashboard.subtitle') }}</p>
     </header>
 
-    <!-- Empty state -->
-    <div
-      v-if="topics.length === 0"
-      class="flex flex-col items-center justify-center rounded-xl border border-dashed border-(--color-border) py-24 text-center"
-    >
-      <p class="mb-2 text-sm font-semibold text-text-1">
-        {{ t('dashboard.noTopics') }}
-      </p>
-      <p class="max-w-md text-sm text-text-2">
-        {{ t('dashboard.startLearning') }}
-      </p>
-    </div>
+    <section class="mt-8 mb-10" aria-labelledby="dashboard-courses">
+      <h2 id="dashboard-courses" class="text-xl font-semibold text-text-1">{{ t('dashboard.practiceCourses') }}</h2>
+      <div class="mt-4 grid max-w-3xl gap-4 sm:grid-cols-2">
+        <article
+          v-for="course in smtpCourses"
+          :key="course.id"
+          class="flex flex-col rounded-xl border border-(--color-divider) bg-(--color-bg-soft) p-5"
+        >
+          <h3 class="text-base font-semibold text-text-1">{{ course.title }}</h3>
+          <p class="mt-2 mb-4 text-sm text-text-2">{{ course.description }}</p>
+          <RouterLink
+            :to="{ name: 'smtp-courses', params: { courseId: course.id, exerciseId: course.exercises[0]?.id } }"
+            :aria-label="t('dashboard.startCourseNamed').replace('{course}', course.title)"
+            class="mt-auto inline-flex self-start rounded-lg bg-neutral-950 px-4 py-2 text-sm font-medium text-white dark:bg-white dark:text-neutral-950"
+          >
+            {{ t('dashboard.startCourse') }} →
+          </RouterLink>
+        </article>
+      </div>
+    </section>
 
-    <template v-else>
+    <template v-if="topics.length > 0">
       <!-- Courses: one row, like a streaming shelf -->
       <section class="mb-10" :aria-label="t('dashboard.courses')">
         <div class="mb-4 flex items-baseline gap-2">
