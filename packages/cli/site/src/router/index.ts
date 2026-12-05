@@ -19,6 +19,11 @@ const router = createRouter({
       component: () => import('@/views/Onboarding.vue'),
     },
     {
+      path: '/level',
+      name: 'level',
+      component: () => import('@/views/YourLevel.vue'),
+    },
+    {
       path: '/topics/:slug',
       name: 'topic',
       component: () => import('@/views/TopicPage.vue'),
