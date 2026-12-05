@@ -1,7 +1,7 @@
 import type { I18nKey } from './en';
 
 const zhCN: Record<I18nKey, string> = {
-  'brand.slogan': '用最少的步数攀上职业阶梯',
+  'brand.slogan': '几个月内登上你的职业阶梯',
   'brand.tagline': '用几个月而不是几年，登上职业的顶峰',
   'nav.home': '首页',
   'nav.career': '职级对比',

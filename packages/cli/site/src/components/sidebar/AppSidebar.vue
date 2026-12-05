@@ -145,7 +145,12 @@ function onQuizBatchSelected(batch: {
       >
         <PromotedLogo />
       </button>
-      <p class="mt-2 text-xs leading-snug text-text-3 text-pretty">{{ t('brand.slogan') }}</p>
+      <!-- Slogan: hangs under the wordmark, aligned with "Promoted" -->
+      <p
+        class="mt-1.5 pr-2 pl-[42px] text-[13px] leading-5 font-semibold text-balance tracking-[-0.01em] text-[#0a0d12] dark:text-white"
+      >
+        {{ t('brand.slogan') }}
+      </p>
     </div>
 
     <!-- Search -->
