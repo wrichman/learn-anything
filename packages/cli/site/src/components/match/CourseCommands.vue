@@ -87,7 +87,7 @@ const pct = computed(() =>
 </script>
 
 <template>
-  <section class="overflow-hidden rounded-2xl border border-(--color-divider) bg-(--color-bg)">
+  <section class="border-t border-(--color-divider) bg-(--color-bg)">
     <!-- Tabs -->
     <div class="flex items-center gap-1 border-b border-(--color-divider) px-3 pt-3" role="tablist">
       <button

@@ -1,6 +1,7 @@
 import type { I18nKey } from './en';
 
 const zhCN: Record<I18nKey, string> = {
+  'brand.tagline': '用几个月而不是几年，登上职业的顶峰',
   'dashboard.title': '学习仪表盘',
   'dashboard.noTopics': '暂无学习主题',
   'dashboard.startLearning': '运行 `learn-anything init` 开始你的第一个学习主题',
@@ -214,6 +215,13 @@ const zhCN: Record<I18nKey, string> = {
   'video.complete': '已完成 {n}%',
   'video.matched': '匹配于',
   'video.chapters': '章节',
+  'course.title': '课程工具',
+  'course.subtitle': '复习计划、状态热力图和知识地图',
+  'certify.certifiedBy': '认证导师',
+  'certify.notCertified': '尚未经导师认证',
+  'certify.learners': '名学员已获认证',
+  'certify.courseCertified': '课程已由导师认证',
+  'certify.lessonCertified': '课时已由导师认证',
 };
 
 export default zhCN;

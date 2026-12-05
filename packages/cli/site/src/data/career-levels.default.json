@@ -8,12 +8,76 @@
       "name": "Amazon",
       "color": "orange",
       "levels": [
-        { "code": "L4", "title": "SDE I", "span": 3 },
-        { "code": "L5", "title": "SDE II", "span": 3 },
-        { "code": "L6", "title": "SDE III", "span": 3.8 },
-        { "code": "L7", "title": "Principal SDE", "span": 1.6 },
-        { "code": "L8", "title": "Senior Principal SDE", "span": 1.4 },
-        { "code": "L10", "title": "Distinguished Engineer", "span": 1 }
+        {
+          "code": "L4",
+          "title": "SDE I",
+          "span": 3,
+          "comp": {
+            "salary": 145000,
+            "stock": 40000,
+            "bonus": 15000,
+            "location": "Seattle, WA",
+            "note": "Estimate for illustration, not from any survey or offer. Stock is the yearly vesting value."
+          }
+        },
+        {
+          "code": "L5",
+          "title": "SDE II",
+          "span": 3,
+          "comp": {
+            "salary": 180000,
+            "stock": 110000,
+            "bonus": 15000,
+            "location": "Seattle, WA",
+            "note": "Estimate for illustration, not from any survey or offer. Stock is the yearly vesting value."
+          }
+        },
+        {
+          "code": "L6",
+          "title": "SDE III",
+          "span": 3.8,
+          "comp": {
+            "salary": 205000,
+            "stock": 190000,
+            "bonus": 20000,
+            "location": "Seattle, WA",
+            "note": "Estimate for illustration, not from any survey or offer. Stock is the yearly vesting value."
+          }
+        },
+        {
+          "code": "L7",
+          "title": "Principal SDE",
+          "span": 1.6,
+          "comp": {
+            "salary": 230000,
+            "stock": 400000,
+            "bonus": 20000,
+            "location": "Seattle, WA",
+            "note": "Estimate for illustration, not from any survey or offer. Stock is the yearly vesting value."
+          }
+        },
+        {
+          "code": "L8",
+          "title": "Senior Principal SDE",
+          "span": 1.4,
+          "comp": {
+            "salary": 260000,
+            "stock": 750000,
+            "location": "Seattle, WA",
+            "note": "Estimate for illustration, not from any survey or offer. Stock is the yearly vesting value."
+          }
+        },
+        {
+          "code": "L10",
+          "title": "Distinguished Engineer",
+          "span": 1,
+          "comp": {
+            "salary": 300000,
+            "stock": 1600000,
+            "location": "Seattle, WA",
+            "note": "Estimate for illustration, not from any survey or offer. Stock is the yearly vesting value."
+          }
+        }
       ]
     },
     {
@@ -21,13 +85,83 @@
       "name": "Shopify",
       "color": "green",
       "levels": [
-        { "code": "L4", "title": "", "span": 2 },
-        { "code": "L5", "title": "Software Developer", "span": 2.85 },
-        { "code": "L6", "title": "Senior Software Developer", "span": 2.3 },
-        { "code": "L7", "title": "Staff Software Developer", "span": 1.9 },
-        { "code": "L8", "title": "Senior Staff Software Developer", "span": 2.05 },
-        { "code": "L9", "title": "Principal Developer", "span": 1.5 },
-        { "code": "L10", "title": "Distinguished Engineer", "span": 1.1 }
+        {
+          "code": "L4",
+          "title": "",
+          "span": 2,
+          "comp": {
+            "salary": 125000,
+            "stock": 25000,
+            "location": "US remote, major-market band",
+            "note": "Estimate for illustration, not from any survey or offer. Stock is the yearly vesting value."
+          }
+        },
+        {
+          "code": "L5",
+          "title": "Software Developer",
+          "span": 2.85,
+          "comp": {
+            "salary": 155000,
+            "stock": 45000,
+            "location": "US remote, major-market band",
+            "note": "Estimate for illustration, not from any survey or offer. Stock is the yearly vesting value."
+          }
+        },
+        {
+          "code": "L6",
+          "title": "Senior Software Developer",
+          "span": 2.3,
+          "comp": {
+            "salary": 195000,
+            "stock": 85000,
+            "location": "US remote, major-market band",
+            "note": "Estimate for illustration, not from any survey or offer. Stock is the yearly vesting value."
+          }
+        },
+        {
+          "code": "L7",
+          "title": "Staff Software Developer",
+          "span": 1.9,
+          "comp": {
+            "salary": 235000,
+            "stock": 145000,
+            "location": "US remote, major-market band",
+            "note": "Estimate for illustration, not from any survey or offer. Stock is the yearly vesting value."
+          }
+        },
+        {
+          "code": "L8",
+          "title": "Senior Staff Software Developer",
+          "span": 2.05,
+          "comp": {
+            "salary": 270000,
+            "stock": 230000,
+            "location": "US remote, major-market band",
+            "note": "Estimate for illustration, not from any survey or offer. Stock is the yearly vesting value."
+          }
+        },
+        {
+          "code": "L9",
+          "title": "Principal Developer",
+          "span": 1.5,
+          "comp": {
+            "salary": 310000,
+            "stock": 340000,
+            "location": "US remote, major-market band",
+            "note": "Estimate for illustration, not from any survey or offer. Stock is the yearly vesting value."
+          }
+        },
+        {
+          "code": "L10",
+          "title": "Distinguished Engineer",
+          "span": 1.1,
+          "comp": {
+            "salary": 360000,
+            "stock": 540000,
+            "location": "US remote, major-market band",
+            "note": "Estimate for illustration, not from any survey or offer. Stock is the yearly vesting value."
+          }
+        }
       ]
     },
     {
@@ -35,19 +169,162 @@
       "name": "Microsoft",
       "color": "blue",
       "levels": [
-        { "code": "59", "title": "SDE", "span": 1.1 },
-        { "code": "60", "title": "", "span": 1.1 },
-        { "code": "61", "title": "SDE II", "span": 1.6 },
-        { "code": "62", "title": "", "span": 1.1 },
-        { "code": "63", "title": "Senior SDE", "span": 1.6 },
-        { "code": "64", "title": "", "span": 1.1 },
-        { "code": "65", "title": "Principal SDE", "span": 1.6 },
-        { "code": "66", "title": "", "span": 0.8 },
-        { "code": "67", "title": "", "span": 0.8 },
-        { "code": "68", "title": "Partner", "span": 0.9 },
-        { "code": "69", "title": "", "span": 0.45 },
-        { "code": "70", "title": "Distinguished Engineer", "span": 0.9 },
-        { "code": "80", "title": "Technical Fellow", "span": 0.9 }
+        {
+          "code": "59",
+          "title": "SDE",
+          "span": 1.1,
+          "comp": {
+            "salary": 125000,
+            "stock": 20000,
+            "bonus": 10000,
+            "location": "Redmond, WA (Seattle area)",
+            "note": "Estimate for illustration, not from any survey or offer. Stock is the yearly vesting value."
+          }
+        },
+        {
+          "code": "60",
+          "title": "",
+          "span": 1.1,
+          "comp": {
+            "salary": 135000,
+            "stock": 25000,
+            "bonus": 12000,
+            "location": "Redmond, WA (Seattle area)",
+            "note": "Estimate for illustration, not from any survey or offer. Stock is the yearly vesting value."
+          }
+        },
+        {
+          "code": "61",
+          "title": "SDE II",
+          "span": 1.6,
+          "comp": {
+            "salary": 150000,
+            "stock": 35000,
+            "bonus": 15000,
+            "location": "Redmond, WA (Seattle area)",
+            "note": "Estimate for illustration, not from any survey or offer. Stock is the yearly vesting value."
+          }
+        },
+        {
+          "code": "62",
+          "title": "",
+          "span": 1.1,
+          "comp": {
+            "salary": 160000,
+            "stock": 45000,
+            "bonus": 18000,
+            "location": "Redmond, WA (Seattle area)",
+            "note": "Estimate for illustration, not from any survey or offer. Stock is the yearly vesting value."
+          }
+        },
+        {
+          "code": "63",
+          "title": "Senior SDE",
+          "span": 1.6,
+          "comp": {
+            "salary": 180000,
+            "stock": 60000,
+            "bonus": 25000,
+            "location": "Redmond, WA (Seattle area)",
+            "note": "Estimate for illustration, not from any survey or offer. Stock is the yearly vesting value."
+          }
+        },
+        {
+          "code": "64",
+          "title": "",
+          "span": 1.1,
+          "comp": {
+            "salary": 195000,
+            "stock": 80000,
+            "bonus": 30000,
+            "location": "Redmond, WA (Seattle area)",
+            "note": "Estimate for illustration, not from any survey or offer. Stock is the yearly vesting value."
+          }
+        },
+        {
+          "code": "65",
+          "title": "Principal SDE",
+          "span": 1.6,
+          "comp": {
+            "salary": 215000,
+            "stock": 110000,
+            "bonus": 40000,
+            "location": "Redmond, WA (Seattle area)",
+            "note": "Estimate for illustration, not from any survey or offer. Stock is the yearly vesting value."
+          }
+        },
+        {
+          "code": "66",
+          "title": "",
+          "span": 0.8,
+          "comp": {
+            "salary": 230000,
+            "stock": 150000,
+            "bonus": 50000,
+            "location": "Redmond, WA (Seattle area)",
+            "note": "Estimate for illustration, not from any survey or offer. Stock is the yearly vesting value."
+          }
+        },
+        {
+          "code": "67",
+          "title": "",
+          "span": 0.8,
+          "comp": {
+            "salary": 245000,
+            "stock": 200000,
+            "bonus": 60000,
+            "location": "Redmond, WA (Seattle area)",
+            "note": "Estimate for illustration, not from any survey or offer. Stock is the yearly vesting value."
+          }
+        },
+        {
+          "code": "68",
+          "title": "Partner",
+          "span": 0.9,
+          "comp": {
+            "salary": 265000,
+            "stock": 300000,
+            "bonus": 75000,
+            "location": "Redmond, WA (Seattle area)",
+            "note": "Estimate for illustration, not from any survey or offer. Stock is the yearly vesting value."
+          }
+        },
+        {
+          "code": "69",
+          "title": "",
+          "span": 0.45,
+          "comp": {
+            "salary": 285000,
+            "stock": 400000,
+            "bonus": 90000,
+            "location": "Redmond, WA (Seattle area)",
+            "note": "Estimate for illustration, not from any survey or offer. Stock is the yearly vesting value."
+          }
+        },
+        {
+          "code": "70",
+          "title": "Distinguished Engineer",
+          "span": 0.9,
+          "comp": {
+            "salary": 310000,
+            "stock": 600000,
+            "bonus": 120000,
+            "location": "Redmond, WA (Seattle area)",
+            "note": "Estimate for illustration, not from any survey or offer. Stock is the yearly vesting value."
+          }
+        },
+        {
+          "code": "80",
+          "title": "Technical Fellow",
+          "span": 0.9,
+          "comp": {
+            "salary": 400000,
+            "stock": 2000000,
+            "bonus": 250000,
+            "location": "Redmond, WA (Seattle area)",
+            "note": "Estimate for illustration, not from any survey or offer. Stock is the yearly vesting value."
+          }
+        }
       ]
     }
   ]

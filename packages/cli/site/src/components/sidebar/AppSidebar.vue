@@ -7,6 +7,7 @@ import SidebarDashboard from './SidebarDashboard.vue';
 import SidebarTabs from './tabs/SidebarTabs.vue';
 import SidebarFooter from './footer/SidebarFooter.vue';
 import SidebarCareerTrack from './SidebarCareerTrack.vue';
+import PromotedLogo from '@/components/brand/PromotedLogo.vue';
 import { useCareerLevels } from '@/composables/useCareerLevels';
 import { OmitQuizSourceType } from '@/composables/topicDataTypes';
 
@@ -80,10 +81,11 @@ function onQuizBatchSelected(batch: {
   >
     <div class="px-6 pt-6 pb-4">
       <button
-        class="text-base font-semibold text-text-1 hover:text-brand-2 transition-colors cursor-pointer"
+        class="-mx-1 rounded-md px-1 py-0.5 cursor-pointer transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-brand-2"
+        aria-label="Promoted, home"
         @click="emit('back-to-dashboard')"
       >
-        Learn Anything
+        <PromotedLogo />
       </button>
     </div>
 

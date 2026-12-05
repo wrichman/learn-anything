@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import CompanyLogo from '@/components/career/CompanyLogo.vue';
+import CompanySelect from '@/components/career/CompanySelect.vue';
 import { computed, onMounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useI18n } from '@/composables/useI18n';
@@ -23,6 +25,19 @@ const courseTopics = computed(
 );
 
 /** Career courses first, then other topics. */
+/** Track picker: career-track topics show their company's logo. */
+const trackOptions = computed(() =>
+  topics.value.map((tp) => {
+    const co = career.value.companies.find((c) => c.courseTopic === tp.slug) ?? null;
+    return {
+      value: tp.slug,
+      label: tp.name,
+      hint: co ? `${co.name} · ${t('career.track')}` : undefined,
+      company: co,
+    };
+  }),
+);
+
 const topics = computed(() => {
   void getDataVersion();
   return [...listAllTopics()].sort(
@@ -330,13 +345,13 @@ function openPlan() {
           <label class="block text-xs font-medium text-text-2" for="track">
             {{ t('onboarding.track') }}
           </label>
-          <select
+          <CompanySelect
             id="track"
             v-model="topic"
-            class="mt-1.5 mb-4 w-full rounded-xl border border-(--color-divider) bg-(--color-bg) px-3 py-2.5 text-sm text-text-1 cursor-pointer"
-          >
-            <option v-for="tp in topics" :key="tp.slug" :value="tp.slug">{{ tp.name }}</option>
-          </select>
+            class="mt-1.5 mb-4"
+            :label="t('onboarding.track')"
+            :options="trackOptions"
+          />
 
           <div
             class="flex items-center justify-between gap-3 rounded-xl border border-(--color-divider) bg-(--color-bg) px-4 py-3"
@@ -398,6 +413,7 @@ function openPlan() {
         <!-- Live track preview with the you-are-here line -->
         <aside v-if="company" class="min-w-0">
           <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-text-2">
+            <CompanyLogo :company="company" size="xs" class="mr-1 align-[-3px]" />
             {{ company.name }} · {{ t('career.track') }}
           </p>
           <LevelTrack

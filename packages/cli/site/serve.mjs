@@ -716,6 +716,15 @@ function handler(req, res) {
     return json(res, data);
   }
 
+  // Certifications: <.learn>/certifications.json (404 → the site uses its bundled demo data)
+  if (pathname === '/api/certifications') {
+    const data = safeReadJson(join(dirname(resolve(TOPICS_DIR)), 'certifications.json'));
+    if (!data) {
+      return json(res, { error: 'No certifications.json' }, 404);
+    }
+    return json(res, data);
+  }
+
   if (pathname === '/api/profile/file') {
     return serveProfileFile(req, res, url);
   }

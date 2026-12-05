@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import CompanyLogo from '@/components/career/CompanyLogo.vue';
+import CompanySelect from '@/components/career/CompanySelect.vue';
 import { computed, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { useI18n } from '@/composables/useI18n';
@@ -81,15 +83,18 @@ function openOnboarding() {
       </button>
     </div>
 
-    <p v-if="lockedTopic" class="mb-3 text-sm font-medium text-text-1">{{ company.name }}</p>
-    <select
+    <p v-if="lockedTopic" class="mb-3 flex items-center gap-2 text-sm font-medium text-text-1">
+      <CompanyLogo :company="company" size="sm" />
+      {{ company.name }}
+    </p>
+    <CompanySelect
       v-else
       v-model="companySlug"
-      class="mb-3 w-full rounded-md border border-(--color-divider) bg-(--color-bg) px-2 py-1.5 text-sm text-text-1 cursor-pointer"
-      :aria-label="t('career.companies')"
-    >
-      <option v-for="c in data.companies" :key="c.slug" :value="c.slug">{{ c.name }}</option>
-    </select>
+      class="mb-3"
+      size="sm"
+      :label="t('career.companies')"
+      :options="data.companies.map((c) => ({ value: c.slug, label: c.name, company: c }))"
+    />
 
     <LevelTrack
       :company="company"

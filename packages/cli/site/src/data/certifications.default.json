@@ -1,0 +1,970 @@
+{
+  "$comment": "Who certified each course and lesson. Mentors in 'certifiedBy' sign off on content; 'learners' finished it and a mentor ('verifiedBy') checked their work. Demo data: fictional people with stock avatars from untitledui.com.",
+  "people": [
+    {
+      "id": "olivia-rhye",
+      "name": "Olivia Rhye",
+      "avatar": "https://www.untitledui.com/images/avatars/olivia-rhye?fm=webp&q=80",
+      "role": "mentor",
+      "headline": "Principal Engineer"
+    },
+    {
+      "id": "phoenix-baker",
+      "name": "Phoenix Baker",
+      "avatar": "https://www.untitledui.com/images/avatars/phoenix-baker?fm=webp&q=80",
+      "role": "mentor",
+      "headline": "Staff Engineer"
+    },
+    {
+      "id": "lana-steiner",
+      "name": "Lana Steiner",
+      "avatar": "https://www.untitledui.com/images/avatars/lana-steiner?fm=webp&q=80",
+      "role": "mentor",
+      "headline": "Engineering Manager"
+    },
+    {
+      "id": "orlando-diggs",
+      "name": "Orlando Diggs",
+      "avatar": "https://www.untitledui.com/images/avatars/orlando-diggs?fm=webp&q=80",
+      "role": "mentor",
+      "headline": "Senior Principal Engineer"
+    },
+    {
+      "id": "kate-morrison",
+      "name": "Kate Morrison",
+      "avatar": "https://www.untitledui.com/images/avatars/kate-morrison?fm=webp&q=80",
+      "role": "mentor",
+      "headline": "Staff Engineer"
+    },
+    {
+      "id": "demi-wilkinson",
+      "name": "Demi Wilkinson",
+      "avatar": "https://www.untitledui.com/images/avatars/demi-wilkinson?fm=webp&q=80",
+      "role": "learner"
+    },
+    {
+      "id": "candice-wu",
+      "name": "Candice Wu",
+      "avatar": "https://www.untitledui.com/images/avatars/candice-wu?fm=webp&q=80",
+      "role": "learner"
+    },
+    {
+      "id": "natali-craig",
+      "name": "Natali Craig",
+      "avatar": "https://www.untitledui.com/images/avatars/natali-craig?fm=webp&q=80",
+      "role": "learner"
+    },
+    {
+      "id": "drew-cano",
+      "name": "Drew Cano",
+      "avatar": "https://www.untitledui.com/images/avatars/drew-cano?fm=webp&q=80",
+      "role": "learner"
+    },
+    {
+      "id": "andi-lane",
+      "name": "Andi Lane",
+      "avatar": "https://www.untitledui.com/images/avatars/andi-lane?fm=webp&q=80",
+      "role": "learner"
+    },
+    {
+      "id": "koray-okumus",
+      "name": "Koray Okumus",
+      "avatar": "https://www.untitledui.com/images/avatars/koray-okumus?fm=webp&q=80",
+      "role": "learner"
+    },
+    {
+      "id": "ava-wright",
+      "name": "Ava Wright",
+      "avatar": "https://www.untitledui.com/images/avatars/ava-wright?fm=webp&q=80",
+      "role": "learner"
+    },
+    {
+      "id": "eve-leroy",
+      "name": "Eve Leroy",
+      "avatar": "https://www.untitledui.com/images/avatars/eve-leroy?fm=webp&q=80",
+      "role": "learner"
+    },
+    {
+      "id": "zahir-mays",
+      "name": "Zahir Mays",
+      "avatar": "https://www.untitledui.com/images/avatars/zahir-mays?fm=webp&q=80",
+      "role": "learner"
+    },
+    {
+      "id": "joshua-wilson",
+      "name": "Joshua Wilson",
+      "avatar": "https://www.untitledui.com/images/avatars/joshua-wilson?fm=webp&q=80",
+      "role": "learner"
+    },
+    {
+      "id": "rene-wells",
+      "name": "Rene Wells",
+      "avatar": "https://www.untitledui.com/images/avatars/rene-wells?fm=webp&q=80",
+      "role": "learner"
+    },
+    {
+      "id": "lori-bryson",
+      "name": "Lori Bryson",
+      "avatar": "https://www.untitledui.com/images/avatars/lori-bryson?fm=webp&q=80",
+      "role": "learner"
+    },
+    {
+      "id": "sophia-perez",
+      "name": "Sophia Perez",
+      "avatar": "https://www.untitledui.com/images/avatars/sophia-perez?fm=webp&q=80",
+      "role": "learner"
+    },
+    {
+      "id": "mollie-hall",
+      "name": "Mollie Hall",
+      "avatar": "https://www.untitledui.com/images/avatars/mollie-hall?fm=webp&q=80",
+      "role": "learner"
+    },
+    {
+      "id": "loki-bright",
+      "name": "Loki Bright",
+      "avatar": "https://www.untitledui.com/images/avatars/loki-bright?fm=webp&q=80",
+      "role": "learner"
+    },
+    {
+      "id": "anaiah-whitten",
+      "name": "Anaiah Whitten",
+      "avatar": "https://www.untitledui.com/images/avatars/anaiah-whitten?fm=webp&q=80",
+      "role": "learner"
+    },
+    {
+      "id": "zahra-christensen",
+      "name": "Zahra Christensen",
+      "avatar": "https://www.untitledui.com/images/avatars/zahra-christensen?fm=webp&q=80",
+      "role": "learner"
+    },
+    {
+      "id": "nikolas-gibbons",
+      "name": "Nikolas Gibbons",
+      "avatar": "https://www.untitledui.com/images/avatars/nikolas-gibbons?fm=webp&q=80",
+      "role": "learner"
+    },
+    {
+      "id": "amelie-laurent",
+      "name": "Amelie Laurent",
+      "avatar": "https://www.untitledui.com/images/avatars/amelie-laurent?fm=webp&q=80",
+      "role": "learner"
+    },
+    {
+      "id": "sienna-hewitt",
+      "name": "Sienna Hewitt",
+      "avatar": "https://www.untitledui.com/images/avatars/sienna-hewitt?fm=webp&q=80",
+      "role": "learner"
+    }
+  ],
+  "courses": [
+    {
+      "topic": "microsoft-principal-engineer",
+      "certifiedBy": [
+        {
+          "person": "olivia-rhye",
+          "date": "2026-11-10"
+        },
+        {
+          "person": "orlando-diggs",
+          "date": "2026-11-11"
+        },
+        {
+          "person": "lana-steiner",
+          "date": "2026-11-12"
+        }
+      ],
+      "learners": [
+        {
+          "person": "demi-wilkinson",
+          "date": "2026-11-12",
+          "verifiedBy": "olivia-rhye"
+        },
+        {
+          "person": "candice-wu",
+          "date": "2026-11-13",
+          "verifiedBy": "orlando-diggs"
+        },
+        {
+          "person": "natali-craig",
+          "date": "2026-11-14",
+          "verifiedBy": "lana-steiner"
+        },
+        {
+          "person": "drew-cano",
+          "date": "2026-11-15",
+          "verifiedBy": "olivia-rhye"
+        },
+        {
+          "person": "andi-lane",
+          "date": "2026-11-16",
+          "verifiedBy": "orlando-diggs"
+        },
+        {
+          "person": "koray-okumus",
+          "date": "2026-11-17",
+          "verifiedBy": "lana-steiner"
+        },
+        {
+          "person": "ava-wright",
+          "date": "2026-11-18",
+          "verifiedBy": "olivia-rhye"
+        },
+        {
+          "person": "eve-leroy",
+          "date": "2026-11-19",
+          "verifiedBy": "orlando-diggs"
+        },
+        {
+          "person": "zahir-mays",
+          "date": "2026-11-20",
+          "verifiedBy": "lana-steiner"
+        },
+        {
+          "person": "joshua-wilson",
+          "date": "2026-11-21",
+          "verifiedBy": "olivia-rhye"
+        },
+        {
+          "person": "rene-wells",
+          "date": "2026-11-22",
+          "verifiedBy": "orlando-diggs"
+        },
+        {
+          "person": "lori-bryson",
+          "date": "2026-11-23",
+          "verifiedBy": "lana-steiner"
+        },
+        {
+          "person": "sophia-perez",
+          "date": "2026-11-24",
+          "verifiedBy": "olivia-rhye"
+        }
+      ],
+      "lessons": {
+        "navigating-debugging-a-large-codebase": {
+          "certifiedBy": [
+            {
+              "person": "orlando-diggs",
+              "date": "2026-11-08"
+            },
+            {
+              "person": "olivia-rhye",
+              "date": "2026-11-08"
+            }
+          ],
+          "learners": [
+            {
+              "person": "candice-wu",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            },
+            {
+              "person": "natali-craig",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            },
+            {
+              "person": "nikolas-gibbons",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            },
+            {
+              "person": "drew-cano",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            },
+            {
+              "person": "lori-bryson",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            },
+            {
+              "person": "joshua-wilson",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            },
+            {
+              "person": "demi-wilkinson",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            },
+            {
+              "person": "zahir-mays",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            }
+          ]
+        },
+        "writing-tested-reviewable-code": {
+          "certifiedBy": [
+            {
+              "person": "olivia-rhye",
+              "date": "2026-11-08"
+            },
+            {
+              "person": "lana-steiner",
+              "date": "2026-11-08"
+            }
+          ],
+          "learners": [
+            {
+              "person": "mollie-hall",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            },
+            {
+              "person": "sienna-hewitt",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            },
+            {
+              "person": "natali-craig",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            }
+          ]
+        },
+        "build-ci-engineering-systems": {
+          "certifiedBy": [
+            {
+              "person": "olivia-rhye",
+              "date": "2026-11-08"
+            },
+            {
+              "person": "lana-steiner",
+              "date": "2026-11-08"
+            }
+          ],
+          "learners": [
+            {
+              "person": "candice-wu",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            },
+            {
+              "person": "amelie-laurent",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            },
+            {
+              "person": "drew-cano",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            },
+            {
+              "person": "eve-leroy",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            },
+            {
+              "person": "sienna-hewitt",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            },
+            {
+              "person": "joshua-wilson",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            },
+            {
+              "person": "loki-bright",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            },
+            {
+              "person": "ava-wright",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            }
+          ]
+        },
+        "estimating-unblocking-small-tasks": {
+          "certifiedBy": [
+            {
+              "person": "olivia-rhye",
+              "date": "2026-11-08"
+            },
+            {
+              "person": "lana-steiner",
+              "date": "2026-11-08"
+            }
+          ],
+          "learners": [
+            {
+              "person": "nikolas-gibbons",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            },
+            {
+              "person": "andi-lane",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            }
+          ]
+        },
+        "end-to-end-feature-ownership": {
+          "certifiedBy": [
+            {
+              "person": "orlando-diggs",
+              "date": "2026-11-08"
+            },
+            {
+              "person": "lana-steiner",
+              "date": "2026-11-08"
+            }
+          ],
+          "learners": [
+            {
+              "person": "nikolas-gibbons",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            },
+            {
+              "person": "drew-cano",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            },
+            {
+              "person": "joshua-wilson",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            },
+            {
+              "person": "koray-okumus",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            }
+          ]
+        },
+        "design-docs-for-features": {
+          "certifiedBy": [
+            {
+              "person": "olivia-rhye",
+              "date": "2026-11-08"
+            },
+            {
+              "person": "lana-steiner",
+              "date": "2026-11-08"
+            }
+          ],
+          "learners": [
+            {
+              "person": "drew-cano",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            },
+            {
+              "person": "nikolas-gibbons",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            },
+            {
+              "person": "natali-craig",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            },
+            {
+              "person": "candice-wu",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            },
+            {
+              "person": "ava-wright",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            },
+            {
+              "person": "eve-leroy",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            },
+            {
+              "person": "rene-wells",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            }
+          ]
+        },
+        "on-call-incident-basics": {
+          "certifiedBy": [
+            {
+              "person": "lana-steiner",
+              "date": "2026-11-08"
+            },
+            {
+              "person": "orlando-diggs",
+              "date": "2026-11-08"
+            }
+          ],
+          "learners": [
+            {
+              "person": "loki-bright",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            },
+            {
+              "person": "amelie-laurent",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            },
+            {
+              "person": "sienna-hewitt",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            },
+            {
+              "person": "lori-bryson",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            },
+            {
+              "person": "joshua-wilson",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            },
+            {
+              "person": "drew-cano",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            },
+            {
+              "person": "sophia-perez",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            }
+          ]
+        },
+        "testing-strategy-quality": {
+          "certifiedBy": [
+            {
+              "person": "olivia-rhye",
+              "date": "2026-11-08"
+            },
+            {
+              "person": "lana-steiner",
+              "date": "2026-11-08"
+            }
+          ],
+          "learners": [
+            {
+              "person": "amelie-laurent",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            },
+            {
+              "person": "joshua-wilson",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            },
+            {
+              "person": "zahra-christensen",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            }
+          ]
+        },
+        "operational-excellence-telemetry-slos": {
+          "certifiedBy": [
+            {
+              "person": "orlando-diggs",
+              "date": "2026-11-08"
+            },
+            {
+              "person": "lana-steiner",
+              "date": "2026-11-08"
+            }
+          ],
+          "learners": [
+            {
+              "person": "joshua-wilson",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            },
+            {
+              "person": "natali-craig",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            },
+            {
+              "person": "drew-cano",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            },
+            {
+              "person": "zahra-christensen",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            },
+            {
+              "person": "mollie-hall",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            },
+            {
+              "person": "amelie-laurent",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            },
+            {
+              "person": "sophia-perez",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            },
+            {
+              "person": "koray-okumus",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            },
+            {
+              "person": "loki-bright",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            }
+          ]
+        },
+        "performance-reliability": {
+          "certifiedBy": [
+            {
+              "person": "orlando-diggs",
+              "date": "2026-11-08"
+            },
+            {
+              "person": "lana-steiner",
+              "date": "2026-11-08"
+            }
+          ],
+          "learners": [
+            {
+              "person": "natali-craig",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            },
+            {
+              "person": "nikolas-gibbons",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            }
+          ]
+        },
+        "code-review-mentoring-juniors": {
+          "certifiedBy": [
+            {
+              "person": "lana-steiner",
+              "date": "2026-11-08"
+            },
+            {
+              "person": "orlando-diggs",
+              "date": "2026-11-08"
+            }
+          ],
+          "learners": [
+            {
+              "person": "lori-bryson",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            },
+            {
+              "person": "anaiah-whitten",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            },
+            {
+              "person": "loki-bright",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            },
+            {
+              "person": "natali-craig",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            },
+            {
+              "person": "zahra-christensen",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            },
+            {
+              "person": "andi-lane",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            },
+            {
+              "person": "eve-leroy",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            }
+          ]
+        },
+        "managing-cross-team-dependencies": {
+          "certifiedBy": [
+            {
+              "person": "lana-steiner",
+              "date": "2026-11-08"
+            },
+            {
+              "person": "olivia-rhye",
+              "date": "2026-11-08"
+            }
+          ],
+          "learners": [
+            {
+              "person": "joshua-wilson",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            },
+            {
+              "person": "amelie-laurent",
+              "date": "2026-11-20",
+              "verifiedBy": "olivia-rhye"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "topic": "amazon-principal-engineer",
+      "certifiedBy": [
+        {
+          "person": "phoenix-baker",
+          "date": "2026-11-10"
+        },
+        {
+          "person": "kate-morrison",
+          "date": "2026-11-11"
+        }
+      ],
+      "learners": [
+        {
+          "person": "demi-wilkinson",
+          "date": "2026-11-12",
+          "verifiedBy": "phoenix-baker"
+        },
+        {
+          "person": "candice-wu",
+          "date": "2026-11-13",
+          "verifiedBy": "kate-morrison"
+        },
+        {
+          "person": "natali-craig",
+          "date": "2026-11-14",
+          "verifiedBy": "phoenix-baker"
+        },
+        {
+          "person": "drew-cano",
+          "date": "2026-11-15",
+          "verifiedBy": "kate-morrison"
+        },
+        {
+          "person": "andi-lane",
+          "date": "2026-11-16",
+          "verifiedBy": "phoenix-baker"
+        },
+        {
+          "person": "koray-okumus",
+          "date": "2026-11-17",
+          "verifiedBy": "kate-morrison"
+        },
+        {
+          "person": "ava-wright",
+          "date": "2026-11-18",
+          "verifiedBy": "phoenix-baker"
+        }
+      ],
+      "lessons": {
+        "operational-ownership-on-call": {
+          "certifiedBy": [
+            {
+              "person": "kate-morrison",
+              "date": "2026-11-08"
+            },
+            {
+              "person": "phoenix-baker",
+              "date": "2026-11-08"
+            }
+          ],
+          "learners": [
+            {
+              "person": "lori-bryson",
+              "date": "2026-11-20",
+              "verifiedBy": "phoenix-baker"
+            },
+            {
+              "person": "demi-wilkinson",
+              "date": "2026-11-20",
+              "verifiedBy": "phoenix-baker"
+            },
+            {
+              "person": "loki-bright",
+              "date": "2026-11-20",
+              "verifiedBy": "phoenix-baker"
+            },
+            {
+              "person": "sienna-hewitt",
+              "date": "2026-11-20",
+              "verifiedBy": "phoenix-baker"
+            },
+            {
+              "person": "koray-okumus",
+              "date": "2026-11-20",
+              "verifiedBy": "phoenix-baker"
+            },
+            {
+              "person": "joshua-wilson",
+              "date": "2026-11-20",
+              "verifiedBy": "phoenix-baker"
+            },
+            {
+              "person": "candice-wu",
+              "date": "2026-11-20",
+              "verifiedBy": "phoenix-baker"
+            },
+            {
+              "person": "eve-leroy",
+              "date": "2026-11-20",
+              "verifiedBy": "phoenix-baker"
+            }
+          ]
+        },
+        "feature-design-docs": {
+          "certifiedBy": [
+            {
+              "person": "phoenix-baker",
+              "date": "2026-11-08"
+            },
+            {
+              "person": "kate-morrison",
+              "date": "2026-11-08"
+            }
+          ],
+          "learners": [
+            {
+              "person": "andi-lane",
+              "date": "2026-11-20",
+              "verifiedBy": "phoenix-baker"
+            },
+            {
+              "person": "eve-leroy",
+              "date": "2026-11-20",
+              "verifiedBy": "phoenix-baker"
+            },
+            {
+              "person": "sophia-perez",
+              "date": "2026-11-20",
+              "verifiedBy": "phoenix-baker"
+            },
+            {
+              "person": "nikolas-gibbons",
+              "date": "2026-11-20",
+              "verifiedBy": "phoenix-baker"
+            },
+            {
+              "person": "anaiah-whitten",
+              "date": "2026-11-20",
+              "verifiedBy": "phoenix-baker"
+            },
+            {
+              "person": "candice-wu",
+              "date": "2026-11-20",
+              "verifiedBy": "phoenix-baker"
+            }
+          ]
+        },
+        "working-backwards-from-the-customer": {
+          "certifiedBy": [
+            {
+              "person": "phoenix-baker",
+              "date": "2026-11-08"
+            },
+            {
+              "person": "kate-morrison",
+              "date": "2026-11-08"
+            }
+          ],
+          "learners": [
+            {
+              "person": "nikolas-gibbons",
+              "date": "2026-11-20",
+              "verifiedBy": "phoenix-baker"
+            },
+            {
+              "person": "zahir-mays",
+              "date": "2026-11-20",
+              "verifiedBy": "phoenix-baker"
+            },
+            {
+              "person": "andi-lane",
+              "date": "2026-11-20",
+              "verifiedBy": "phoenix-baker"
+            },
+            {
+              "person": "mollie-hall",
+              "date": "2026-11-20",
+              "verifiedBy": "phoenix-baker"
+            },
+            {
+              "person": "amelie-laurent",
+              "date": "2026-11-20",
+              "verifiedBy": "phoenix-baker"
+            },
+            {
+              "person": "lori-bryson",
+              "date": "2026-11-20",
+              "verifiedBy": "phoenix-baker"
+            },
+            {
+              "person": "ava-wright",
+              "date": "2026-11-20",
+              "verifiedBy": "phoenix-baker"
+            },
+            {
+              "person": "koray-okumus",
+              "date": "2026-11-20",
+              "verifiedBy": "phoenix-baker"
+            }
+          ]
+        },
+        "delivering-results-with-ownership": {
+          "certifiedBy": [
+            {
+              "person": "kate-morrison",
+              "date": "2026-11-08"
+            },
+            {
+              "person": "phoenix-baker",
+              "date": "2026-11-08"
+            }
+          ],
+          "learners": [
+            {
+              "person": "natali-craig",
+              "date": "2026-11-20",
+              "verifiedBy": "phoenix-baker"
+            },
+            {
+              "person": "koray-okumus",
+              "date": "2026-11-20",
+              "verifiedBy": "phoenix-baker"
+            },
+            {
+              "person": "andi-lane",
+              "date": "2026-11-20",
+              "verifiedBy": "phoenix-baker"
+            },
+            {
+              "person": "eve-leroy",
+              "date": "2026-11-20",
+              "verifiedBy": "phoenix-baker"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "topic": "shopify-principal-engineer",
+      "certifiedBy": [],
+      "learners": [],
+      "lessons": {}
+    }
+  ]
+}

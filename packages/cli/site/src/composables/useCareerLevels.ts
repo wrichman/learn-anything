@@ -11,6 +11,8 @@ export interface LevelComp {
   stock?: number;
   bonus?: number;
   location?: string;
+  /** Where the figures come from, e.g. "Estimate", shown under the breakdown. */
+  note?: string;
 }
 
 export interface CareerLevel {
@@ -29,6 +31,10 @@ export interface CareerCompany {
   color?: TrackColor;
   /** Slug of a Learn Anything topic that teaches this ladder (one domain per promotion). */
   courseTopic?: string;
+  /** Website used to fetch the logo (favicon); defaults to `<slug>.com`. */
+  domain?: string;
+  /** Logo image URL; overrides the favicon. */
+  logo?: string;
   /** Intro video shown at the top of the course's Skill match page (a YouTube link). */
   courseVideo?: CourseVideo;
   levels: CareerLevel[];

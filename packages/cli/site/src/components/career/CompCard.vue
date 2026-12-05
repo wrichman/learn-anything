@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import CompanyLogo from './CompanyLogo.vue';
 import { computed } from 'vue';
 import { useI18n } from '@/composables/useI18n';
 import {
@@ -38,7 +39,10 @@ const partsSum = computed(() => parts.value.reduce((a, p) => a + p.value, 0));
   <div
     class="w-72 rounded-xl border border-(--color-divider) bg-(--color-bg-elv) p-4 shadow-lg text-left"
   >
-    <p class="text-xs text-text-3">{{ company.name }}</p>
+    <p class="flex items-center gap-1.5 text-xs text-text-3">
+      <CompanyLogo :company="company" size="xs" />
+      {{ company.name }}
+    </p>
     <p class="text-base font-semibold text-text-1 leading-snug">
       {{ level.code
       }}<span v-if="level.title" class="font-normal text-text-2"> · {{ level.title }}</span>
@@ -81,6 +85,7 @@ const partsSum = computed(() => parts.value.reduce((a, p) => a + p.value, 0));
     </p>
 
     <p v-if="location" class="mt-3 text-xs text-text-3">{{ location }}</p>
+    <p v-if="comp?.note" class="mt-1 text-xs leading-snug text-text-3">{{ comp.note }}</p>
     <p
       v-if="company.courseTopic && level.courseDomain"
       class="mt-3 border-t border-(--color-divider) pt-3 text-xs text-brand-1"

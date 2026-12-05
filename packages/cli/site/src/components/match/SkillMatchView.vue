@@ -1,13 +1,15 @@
 <script setup lang="ts">
-import { computed, nextTick, ref } from 'vue';
+import { computed, nextTick, ref, watch } from 'vue';
 import { useI18n } from '@/composables/useI18n';
 import type { Domain, MatchV1, StateV1 } from '@/composables/useTopicData';
 import { domainCounts, ratingOf, nextGaps } from './matchUtils';
 import MatchBadge from './MatchBadge.vue';
 import LessonPanel from './LessonPanel.vue';
 import CourseVideo from './CourseVideo.vue';
+import CompanyLogo from '@/components/career/CompanyLogo.vue';
 import CourseCommands from './CourseCommands.vue';
 import { useCareerLevels } from '@/composables/useCareerLevels';
+import { useLessonFocus } from '@/composables/useLessonFocus';
 
 const props = defineProps<{ state: StateV1; match: MatchV1 | null }>();
 
@@ -63,6 +65,19 @@ async function openLesson(slug: string) {
   document.getElementById(`lesson-${slug}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+/* Lessons opened from the sidebar outline. */
+const { focus } = useLessonFocus();
+watch(
+  focus,
+  (f) => {
+    if (f && f.topic === props.state.slug) void openLesson(f.concept);
+  },
+  { immediate: true },
+);
+
+/** Course-wide commands (review, status, knowledge map) start collapsed. */
+const courseOpen = ref(false);
+
 function counts(domain: Domain) {
   return domainCounts(props.match, domain);
 }
@@ -88,188 +103,217 @@ function counts(domain: Domain) {
 
   <div v-else>
     <!-- Watch-page header: video, title, channel row, description -->
-    <CourseVideo :video="company?.courseVideo" :fallback-title="state.topic" :progress="progress" />
-
-    <h1 class="!m-0 !mt-4 !border-0 !p-0 text-xl font-bold leading-snug text-text-1 sm:text-2xl">
-      {{ state.topic }} · {{ t('match.title') }}
-    </h1>
-
-    <div class="mt-3 flex flex-wrap items-center gap-3">
-      <span
-        class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#2b6cb0] text-base font-semibold text-white"
-        aria-hidden="true"
-      >
-        {{ (company?.name ?? state.topic).charAt(0) }}
-      </span>
-      <div class="min-w-0">
-        <p class="text-sm font-semibold text-text-1">{{ company?.name ?? state.topic }}</p>
-        <p class="text-xs text-text-3">
-          {{ t('video.channelLine').replace('{n}', String(lessonCount)) }}
-        </p>
-      </div>
-      <router-link
-        :to="onboardingLink"
-        class="ml-1 rounded-full bg-neutral-950 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200"
-      >
-        {{ t('match.update') }}
-      </router-link>
-
-      <!-- Ratings, as YouTube's pill action group -->
-      <div class="ml-auto flex flex-wrap items-center gap-2">
-        <span
-          v-for="r in ['green', 'yellow', 'red'] as const"
-          :key="r"
-          class="inline-flex items-center gap-1.5 rounded-full bg-(--color-bg-soft) py-0.5 pl-0.5 pr-3 text-sm font-medium text-text-1"
-        >
-          <MatchBadge :rating="r" size="sm" />
-          <span class="tabular-nums">{{ totals[r] }}</span>
-        </span>
-      </div>
+    <div class="-mx-6 bg-black lg:-mx-10">
+      <CourseVideo
+        theater
+        :video="company?.courseVideo"
+        :fallback-title="state.topic"
+        :progress="progress"
+      />
     </div>
 
-    <!-- Description box -->
-    <div class="mt-4 rounded-xl bg-(--color-bg-soft) p-4 text-sm text-text-1">
-      <p class="font-semibold">
-        <template v-if="match.currentLevel">
-          {{ t('match.currentLevel') }} {{ match.currentLevel }}
-          <template v-if="match.targetLevel"> → {{ match.targetLevel }}</template>
-          ·
-        </template>
-        {{ t('video.complete').replace('{n}', String(Math.round(progress * 100))) }} ·
-        {{ t('video.matched') }} {{ matchedOn }}
-      </p>
-      <p v-if="match.summary" class="mt-2 whitespace-pre-line text-text-1">{{ match.summary }}</p>
+    <div class="mx-auto max-w-4xl">
+      <h1 class="!m-0 !mt-4 !border-0 !p-0 text-xl font-bold leading-snug text-text-1 sm:text-2xl">
+        {{ state.topic }} · {{ t('match.title') }}
+      </h1>
 
-      <!-- Start here, as hashtag links -->
-      <p v-if="startHere && startHere.concepts.length > 0" class="mt-3">
-        <span class="text-text-2">{{ t('match.startHere') }} · {{ startHere.domain.name }}:</span>
-        <button
-          v-for="c in startHere.concepts"
-          :key="c.slug"
-          type="button"
-          class="ml-2 font-medium text-[#065fd4] hover:underline dark:text-[#3ea6ff] cursor-pointer"
-          @click="openLesson(c.slug)"
+      <div class="mt-3 flex flex-wrap items-center gap-3">
+        <CompanyLogo :company="company" :name="state.topic" size="lg" />
+        <div class="min-w-0">
+          <p class="text-sm font-semibold text-text-1">{{ company?.name ?? state.topic }}</p>
+          <p class="text-xs text-text-3">
+            {{ t('video.channelLine').replace('{n}', String(lessonCount)) }}
+          </p>
+        </div>
+        <router-link
+          :to="onboardingLink"
+          class="ml-1 rounded-full bg-neutral-950 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200"
         >
-          #{{ c.name.replace(/[^\p{L}\p{N}]+/gu, '') }}
-        </button>
-      </p>
+          {{ t('match.update') }}
+        </router-link>
 
-      <!-- Chapters: one per promotion -->
-      <p class="mt-5 font-semibold">{{ t('video.chapters') }}</p>
-      <ul class="mt-2 grid gap-2 sm:grid-cols-2">
-        <li v-for="d in state.domains" :key="d.slug">
-          <button
-            type="button"
-            class="flex w-full items-center gap-3 rounded-lg bg-(--color-bg) p-2 text-left hover:ring-1 hover:ring-(--color-divider) cursor-pointer"
-            @click="openChapter(d.slug)"
+        <!-- Ratings, as YouTube's pill action group -->
+        <div class="ml-auto flex flex-wrap items-center gap-2">
+          <span
+            v-for="r in ['green', 'yellow', 'red'] as const"
+            :key="r"
+            class="inline-flex items-center gap-1.5 rounded-full bg-(--color-bg-soft) py-0.5 pl-0.5 pr-3 text-sm font-medium text-text-1"
           >
-            <span
-              class="flex h-12 w-20 shrink-0 flex-col items-center justify-center rounded-md bg-neutral-900 text-xs font-semibold text-white"
-            >
-              {{ d.name.split(':')[0] }}
-              <span class="mt-1 flex h-1 w-14 overflow-hidden rounded-full bg-white/20">
-                <span
-                  v-for="r in ['green', 'yellow', 'red'] as const"
-                  :key="r"
-                  :style="{
-                    width: `${(counts(d)[r] / Math.max(d.concepts.length, 1)) * 100}%`,
-                    background: `var(--match-${r}-badge)`,
-                  }"
-                />
-              </span>
-            </span>
-            <span class="min-w-0">
-              <span class="block truncate text-sm font-medium text-text-1">
-                {{ d.name.split(':').slice(1).join(':').trim() || d.name }}
-              </span>
-              <span class="block text-xs tabular-nums text-text-3">
-                {{ counts(d).red }} {{ t('match.gapsShort') }} · {{ counts(d).yellow }}
-                {{ t('match.partialShort') }} · {{ counts(d).green }} {{ t('match.haveShort') }}
-              </span>
-            </span>
+            <MatchBadge :rating="r" size="sm" />
+            <span class="tabular-nums">{{ totals[r] }}</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Description box -->
+      <div class="mt-4 rounded-xl bg-(--color-bg-soft) p-4 text-sm text-text-1">
+        <p class="font-semibold">
+          <template v-if="match.currentLevel">
+            {{ t('match.currentLevel') }} {{ match.currentLevel }}
+            <template v-if="match.targetLevel"> → {{ match.targetLevel }}</template>
+            ·
+          </template>
+          {{ t('video.complete').replace('{n}', String(Math.round(progress * 100))) }} ·
+          {{ t('video.matched') }} {{ matchedOn }}
+        </p>
+        <p v-if="match.summary" class="mt-2 whitespace-pre-line text-text-1">{{ match.summary }}</p>
+
+        <!-- Start here, as hashtag links -->
+        <p v-if="startHere && startHere.concepts.length > 0" class="mt-3">
+          <span class="text-text-2">{{ t('match.startHere') }} · {{ startHere.domain.name }}:</span>
+          <button
+            v-for="c in startHere.concepts"
+            :key="c.slug"
+            type="button"
+            class="ml-2 font-medium text-[#065fd4] hover:underline dark:text-[#3ea6ff] cursor-pointer"
+            @click="openLesson(c.slug)"
+          >
+            #{{ c.name.replace(/[^\p{L}\p{N}]+/gu, '') }}
           </button>
-        </li>
-      </ul>
-    </div>
+        </p>
 
-    <!-- Course-wide commands: review, status, topic -->
-    <CourseCommands :topic-slug="state.slug" class="mt-6" />
-
-    <!-- Promotions / domains -->
-    <section
-      v-for="d in state.domains"
-      :id="`chapter-${d.slug}`"
-      :key="d.slug"
-      class="mt-8 scroll-mt-6"
-    >
-      <div class="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 class="!m-0 !border-0 !p-0 text-base font-semibold text-text-1">{{ d.name }}</h3>
-        <span class="text-xs text-text-3 tabular-nums">
-          {{ counts(d).red }} {{ t('match.gapsShort') }} · {{ counts(d).yellow }}
-          {{ t('match.partialShort') }} · {{ counts(d).green }} {{ t('match.haveShort') }}
-        </span>
-      </div>
-
-      <!-- Coverage bar -->
-      <div
-        class="mt-2 flex h-1.5 overflow-hidden rounded-full bg-(--color-divider)"
-        aria-hidden="true"
-      >
-        <span
-          v-for="r in ['green', 'yellow', 'red'] as const"
-          :key="r"
-          :style="{
-            width: `${(counts(d)[r] / Math.max(d.concepts.length, 1)) * 100}%`,
-            background: `var(--match-${r})`,
-          }"
-        />
-      </div>
-
-      <ul
-        class="mt-3 divide-y divide-(--color-divider) overflow-hidden rounded-xl border border-(--color-divider)"
-      >
-        <li v-for="c in d.concepts" :id="`lesson-${c.slug}`" :key="c.slug" class="scroll-mt-6">
-          <div class="flex items-start gap-3 px-4 py-3.5">
-            <div class="min-w-0 flex-1">
-              <p class="text-sm font-medium text-text-1">{{ c.name }}</p>
-              <p v-if="match.concepts[c.slug]?.evidence" class="mt-0.5 text-xs text-text-2">
-                {{ match.concepts[c.slug]?.evidence }}
-              </p>
-            </div>
-            <MatchBadge :rating="ratingOf(match, c.slug)" />
+        <!-- Chapters: one per promotion -->
+        <p class="mt-5 font-semibold">{{ t('video.chapters') }}</p>
+        <ul class="mt-2 grid gap-2 sm:grid-cols-2">
+          <li v-for="d in state.domains" :key="d.slug">
             <button
               type="button"
-              class="inline-flex shrink-0 items-center gap-1 rounded-full bg-neutral-950 px-3 py-1 text-xs font-medium text-white transition-colors hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 cursor-pointer"
-              :aria-expanded="open === c.slug"
-              :aria-controls="`lesson-panel-${c.slug}`"
-              @click="toggle(c.slug)"
+              class="flex w-full items-center gap-3 rounded-lg bg-(--color-bg) p-2 text-left hover:ring-1 hover:ring-(--color-divider) cursor-pointer"
+              @click="openChapter(d.slug)"
             >
-              {{ ratingOf(match, c.slug) === 'green' ? t('lesson.review') : t('match.learn') }}
-              <svg
-                class="h-3.5 w-3.5 transition-transform duration-200"
-                :class="open === c.slug ? 'rotate-180' : ''"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
+              <span
+                class="flex h-12 w-20 shrink-0 flex-col items-center justify-center rounded-md bg-neutral-900 text-xs font-semibold text-white"
               >
-                <path d="M6 9l6 6 6-6" />
-              </svg>
+                {{ d.name.split(':')[0] }}
+                <span class="mt-1 flex h-1 w-14 overflow-hidden rounded-full bg-white/20">
+                  <span
+                    v-for="r in ['green', 'yellow', 'red'] as const"
+                    :key="r"
+                    :style="{
+                      width: `${(counts(d)[r] / Math.max(d.concepts.length, 1)) * 100}%`,
+                      background: `var(--match-${r}-badge)`,
+                    }"
+                  />
+                </span>
+              </span>
+              <span class="min-w-0">
+                <span class="block truncate text-sm font-medium text-text-1">
+                  {{ d.name.split(':').slice(1).join(':').trim() || d.name }}
+                </span>
+                <span class="block text-xs tabular-nums text-text-3">
+                  {{ counts(d).red }} {{ t('match.gapsShort') }} · {{ counts(d).yellow }}
+                  {{ t('match.partialShort') }} · {{ counts(d).green }} {{ t('match.haveShort') }}
+                </span>
+              </span>
             </button>
-          </div>
-          <LessonPanel
-            v-if="open === c.slug"
-            :id="`lesson-panel-${c.slug}`"
-            :topic-slug="state.slug"
-            :concept="c"
-            :rating="ratingOf(match, c.slug)"
-            :evidence="match.concepts[c.slug]?.evidence"
+          </li>
+        </ul>
+      </div>
+
+      <!-- Course-wide commands: review, status, topic (collapsed by default) -->
+      <div class="mt-6 overflow-hidden rounded-2xl border border-(--color-divider)">
+        <button
+          type="button"
+          class="flex w-full items-center gap-3 px-5 py-4 text-left hover:bg-(--color-bg-soft) cursor-pointer"
+          :aria-expanded="courseOpen"
+          aria-controls="course-commands"
+          @click="courseOpen = !courseOpen"
+        >
+          <span class="min-w-0 flex-1">
+            <span class="block text-sm font-semibold text-text-1">{{ t('course.title') }}</span>
+            <span class="block text-xs text-text-3">{{ t('course.subtitle') }}</span>
+          </span>
+          <svg
+            class="h-4 w-4 shrink-0 text-text-2 transition-transform duration-200"
+            :class="courseOpen ? 'rotate-180' : ''"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            aria-hidden="true"
+          >
+            <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <CourseCommands v-if="courseOpen" id="course-commands" :topic-slug="state.slug" />
+      </div>
+
+      <!-- Promotions / domains -->
+      <section
+        v-for="d in state.domains"
+        :id="`chapter-${d.slug}`"
+        :key="d.slug"
+        class="mt-8 scroll-mt-6"
+      >
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h3 class="!m-0 !border-0 !p-0 text-base font-semibold text-text-1">{{ d.name }}</h3>
+          <span class="text-xs text-text-3 tabular-nums">
+            {{ counts(d).red }} {{ t('match.gapsShort') }} · {{ counts(d).yellow }}
+            {{ t('match.partialShort') }} · {{ counts(d).green }} {{ t('match.haveShort') }}
+          </span>
+        </div>
+
+        <!-- Coverage bar -->
+        <div
+          class="mt-2 flex h-1.5 overflow-hidden rounded-full bg-(--color-divider)"
+          aria-hidden="true"
+        >
+          <span
+            v-for="r in ['green', 'yellow', 'red'] as const"
+            :key="r"
+            :style="{
+              width: `${(counts(d)[r] / Math.max(d.concepts.length, 1)) * 100}%`,
+              background: `var(--match-${r})`,
+            }"
           />
-        </li>
-      </ul>
-    </section>
+        </div>
+
+        <ul
+          class="mt-3 divide-y divide-(--color-divider) overflow-hidden rounded-xl border border-(--color-divider)"
+        >
+          <li v-for="c in d.concepts" :id="`lesson-${c.slug}`" :key="c.slug" class="scroll-mt-6">
+            <div class="flex items-start gap-3 px-4 py-3.5">
+              <div class="min-w-0 flex-1">
+                <p class="text-sm font-medium text-text-1">{{ c.name }}</p>
+                <p v-if="match.concepts[c.slug]?.evidence" class="mt-0.5 text-xs text-text-2">
+                  {{ match.concepts[c.slug]?.evidence }}
+                </p>
+              </div>
+              <MatchBadge :rating="ratingOf(match, c.slug)" />
+              <button
+                type="button"
+                class="inline-flex shrink-0 items-center gap-1 rounded-full bg-neutral-950 px-3 py-1 text-xs font-medium text-white transition-colors hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 cursor-pointer"
+                :aria-expanded="open === c.slug"
+                :aria-controls="`lesson-panel-${c.slug}`"
+                @click="toggle(c.slug)"
+              >
+                {{ ratingOf(match, c.slug) === 'green' ? t('lesson.review') : t('match.learn') }}
+                <svg
+                  class="h-3.5 w-3.5 transition-transform duration-200"
+                  :class="open === c.slug ? 'rotate-180' : ''"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </button>
+            </div>
+            <LessonPanel
+              v-if="open === c.slug"
+              :id="`lesson-panel-${c.slug}`"
+              :topic-slug="state.slug"
+              :concept="c"
+              :rating="ratingOf(match, c.slug)"
+              :evidence="match.concepts[c.slug]?.evidence"
+            />
+          </li>
+        </ul>
+      </section>
+    </div>
   </div>
 </template>

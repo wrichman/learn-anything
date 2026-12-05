@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import CompanyLogo from '@/components/career/CompanyLogo.vue';
 import { computed, ref, watch } from 'vue';
 import { useI18n } from '@/composables/useI18n';
 import {
@@ -8,6 +9,7 @@ import {
 } from '@/composables/useCareerLevels';
 import { useCourseNavigation } from '@/composables/useCourseNavigation';
 import LevelTrack from '@/components/career/LevelTrack.vue';
+import CourseCertification from '@/components/certify/CourseCertification.vue';
 
 const { t } = useI18n();
 const { data, source } = useCareerLevels();
@@ -46,7 +48,7 @@ function onLevelClick(company: CareerCompany, level: CareerLevel) {
       <span class="w-1 h-6 rounded-full bg-brand-2 shrink-0" />
       <h1>{{ t('career.title') }}</h1>
     </div>
-    <p class="text-sm text-text-3 mb-6 max-w-2xl">{{ t('career.subtitle') }}</p>
+    <p class="text-sm text-text-3 mb-6">{{ t('career.subtitle') }}</p>
 
     <!-- Company chips -->
     <div class="flex flex-wrap gap-2 mb-8" role="group" :aria-label="t('career.companies')">
@@ -54,7 +56,7 @@ function onLevelClick(company: CareerCompany, level: CareerLevel) {
         v-for="c in data.companies"
         :key="c.slug"
         type="button"
-        class="rounded-full border px-4 py-1.5 text-sm transition-colors cursor-pointer"
+        class="inline-flex items-center gap-2 rounded-full border py-1.5 pl-1.5 pr-4 text-sm transition-colors cursor-pointer"
         :class="
           selected.includes(c.slug)
             ? 'border-brand-2 bg-(--color-brand-soft) text-text-1 font-medium'
@@ -63,6 +65,7 @@ function onLevelClick(company: CareerCompany, level: CareerLevel) {
         :aria-pressed="selected.includes(c.slug)"
         @click="toggle(c.slug)"
       >
+        <CompanyLogo :company="c" size="sm" />
         {{ c.name }}
       </button>
     </div>
@@ -78,7 +81,8 @@ function onLevelClick(company: CareerCompany, level: CareerLevel) {
       :style="{ gridTemplateColumns: `repeat(${columns.length}, minmax(180px, 1fr))` }"
     >
       <section v-for="c in columns" :key="c.slug" class="min-w-0">
-        <header class="mb-3 flex items-center justify-center gap-2">
+        <header class="mb-2 flex items-center justify-center gap-2">
+          <CompanyLogo :company="c" size="md" />
           <h2 class="!m-0 !border-0 !p-0 text-base font-semibold text-text-1">{{ c.name }}</h2>
           <button
             type="button"
@@ -89,6 +93,7 @@ function onLevelClick(company: CareerCompany, level: CareerLevel) {
             ✕
           </button>
         </header>
+        <CourseCertification :topic="c.courseTopic" class="mb-4 min-h-[4.5rem]" />
         <LevelTrack
           :company="c"
           :currency="data.currency"

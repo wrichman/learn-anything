@@ -14,6 +14,8 @@ const props = defineProps<{
   fallbackTitle: string;
   /** 0–1 */
   progress: number;
+  /** Full-bleed theater layout: square corners, height capped to the viewport. */
+  theater?: boolean;
 }>();
 
 const { t } = useI18n();
@@ -44,7 +46,10 @@ const pct = computed(() => Math.round(Math.min(1, Math.max(0, props.progress)) *
 </script>
 
 <template>
-  <div class="relative aspect-video w-full overflow-hidden rounded-2xl bg-black shadow-sm">
+  <div
+    class="relative mx-auto aspect-video w-full overflow-hidden bg-black"
+    :class="theater ? 'max-w-[calc(78vh*16/9)]' : 'rounded-2xl shadow-sm'"
+  >
     <iframe
       v-if="playing && embed"
       :src="embed"

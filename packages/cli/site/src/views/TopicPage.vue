@@ -55,7 +55,7 @@ const showKnowledgeMap = computed(() => !selectedFile.value);
     <!-- Topic overview: toggle between Knowledge Map (markdown) and Progress (data).
          The Progress view is width-constrained to the prose reading measure. -->
     <template v-if="showKnowledgeMap">
-      <div :class="viewMode !== 'map' ? 'max-w-4xl mx-auto' : ''">
+      <div :class="viewMode === 'progress' ? 'max-w-4xl mx-auto' : ''">
         <div class="flex justify-end mb-6">
           <ViewModeToggle />
         </div>

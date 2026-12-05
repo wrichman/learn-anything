@@ -8,12 +8,16 @@ import StatsHero from '@/components/stats/StatsHero.vue';
 import StatsSummary from '@/components/stats/StatsSummary.vue';
 import ReviewPanel from '@/components/review/ReviewPanel.vue';
 import { useReviewItems } from '@/components/review/useReview';
+import { useCertifications } from '@/composables/useCertifications';
+import AvatarGroup from '@/components/certify/AvatarGroup.vue';
+import CertifiedCheck from '@/components/certify/CertifiedCheck.vue';
 
 const router = useRouter();
 const { t } = useI18n();
 const topics = computed(() => listAllTopics());
 const reviewItems = useReviewItems(8);
 const stats = useDashboardStats();
+const { course: courseCert } = useCertifications();
 
 function goToTopic(slug: string) {
   router.push(`/topics/${slug}`);
@@ -29,6 +33,7 @@ function goToTopic(slug: string) {
         {{ t('dashboard.title') }}
       </h1>
     </div>
+    <p class="text-base text-text-2 mb-2">{{ t('brand.tagline') }}</p>
     <p v-if="topics.length > 0" class="text-sm text-text-3 mb-10">
       {{ topics.length }} {{ topics.length === 1 ? 'topic' : 'topics' }}
     </p>
@@ -59,7 +64,17 @@ function goToTopic(slug: string) {
           >
             <!-- Title -->
             <h3 class="text-base font-semibold text-text-1 leading-snug mb-3">
-              {{ topic.name }}
+              <template v-if="courseCert(topic.slug).certified">
+                {{ topic.name.split(' ').slice(0, -1).join(' ') }}
+                <span class="whitespace-nowrap"
+                  >{{ topic.name.split(' ').slice(-1)[0] }}
+                  <CertifiedCheck
+                    :size="16"
+                    :label="t('certify.courseCertified')"
+                    class="align-[-2px]"
+                /></span>
+              </template>
+              <template v-else>{{ topic.name }}</template>
             </h3>
 
             <!-- Stats -->
@@ -79,6 +94,25 @@ function goToTopic(slug: string) {
               </div>
               <span class="text-xs font-semibold tabular-nums text-mastered">
                 {{ topic.percentage }}%
+              </span>
+            </div>
+
+            <!-- Certified learners -->
+            <div
+              v-if="courseCert(topic.slug).learners.length > 0"
+              class="mt-4 flex items-center gap-2 text-xs text-text-3"
+            >
+              <AvatarGroup
+                :people="courseCert(topic.slug).learners"
+                :max="5"
+                size="xs"
+                :label="t('certify.learners')"
+              />
+              <span>
+                <span class="font-semibold tabular-nums text-text-2">{{
+                  courseCert(topic.slug).learners.length
+                }}</span>
+                {{ t('certify.learners') }}
               </span>
             </div>
           </button>

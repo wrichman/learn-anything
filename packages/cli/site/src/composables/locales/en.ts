@@ -1,4 +1,5 @@
 const en = {
+  'brand.tagline': 'Climb to the top of your career in months, not years',
   'dashboard.title': 'Learning Dashboard',
   'dashboard.noTopics': 'No topics yet',
   'dashboard.startLearning': 'Run `learn-anything init` to start your first topic',
@@ -221,6 +222,13 @@ const en = {
   'video.complete': '{n}% complete',
   'video.matched': 'Matched',
   'video.chapters': 'Chapters',
+  'course.title': 'Course tools',
+  'course.subtitle': 'Review plan, status heatmap and knowledge map',
+  'certify.certifiedBy': 'Certified by',
+  'certify.notCertified': 'Not yet certified by a mentor',
+  'certify.learners': 'learners certified',
+  'certify.courseCertified': 'Course certified by mentors',
+  'certify.lessonCertified': 'Lesson certified by mentors',
 };
 
 export type I18nKey = keyof typeof en;
