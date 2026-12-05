@@ -15,7 +15,7 @@ const id = useId();
 </script>
 
 <template>
-  <span class="inline-flex items-center gap-2.5">
+  <span class="inline-flex items-start gap-2.5">
     <span
       class="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-linear-to-b from-white to-[#f5f5f5] shadow-[0_1px_2px_rgb(10_13_18/0.06),inset_0_-2px_0_rgb(10_13_18/0.04)] ring-1 ring-[rgb(10_13_18/0.1)] ring-inset dark:from-[#22262f] dark:to-[#13161b] dark:ring-white/10"
       aria-hidden="true"
@@ -50,14 +50,14 @@ const id = useId();
         />
       </svg>
     </span>
-    <span v-if="!markOnly" class="flex min-w-0 flex-col items-start">
+    <span v-if="!markOnly" class="flex min-w-0 flex-col items-start text-left">
       <span class="text-lg leading-none font-bold tracking-[-0.02em] text-[#0a0d12] dark:text-white"
         >Promoted</span
       >
       <!-- Tagline sits directly under the wordmark -->
       <span
         v-if="tagline"
-        class="mt-1 text-xs leading-4 font-semibold whitespace-nowrap text-[#0a0d12] dark:text-white"
+        class="mt-1 text-xs leading-4 font-semibold text-balance text-[#0a0d12] dark:text-white"
         >{{ tagline }}</span
       >
     </span>

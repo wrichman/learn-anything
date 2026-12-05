@@ -1,5 +1,5 @@
 const en = {
-  'brand.slogan': 'Climb your career ladder in months',
+  'brand.slogan': 'Certainty to climb your career ladder in 10 months instead of 10 years',
   'brand.tagline': 'Climb to the top of your career in months, not years',
   'nav.home': 'Home',
   'nav.level': 'Your level',
