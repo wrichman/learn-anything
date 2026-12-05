@@ -1,0 +1,574 @@
+{
+  "$comment": "Sample users for the demo. Every person here is fictional. There is no separate mentor account: a user becomes a mentor by publishing courses, and a user with no courses is just a learner. Each lesson is tagged with skill slugs from target-skills.default.json (the Target and gaps catalog), which is how gaps are matched to lessons. bookingUrl is a secondary action.",
+  "version": 1,
+  "users": [
+    {
+      "id": "priya-raman-sample",
+      "name": "Priya Raman-Okafor",
+      "company": "microsoft",
+      "companyName": "Microsoft",
+      "level": "64",
+      "title": "Senior SDE",
+      "field": "software-engineering",
+      "focus": "Distributed systems",
+      "team": "Azure Storage",
+      "years": 9,
+      "bio": "Designs partitioning and replication for large storage services. Has run the design review for dozens of 61 to 63 promotions.",
+      "bookingUrl": "https://example.com/book/priya-raman-sample",
+      "courses": [
+        {
+          "id": "design-docs-that-get-approved",
+          "title": "System design for the Senior SDE bar",
+          "summary": "How senior engineers scope, write and defend a design doc for a service that has to scale.",
+          "skills": [
+            "system-design",
+            "distributed-systems",
+            "observability",
+            "technical-design-docs"
+          ],
+          "lessons": [
+            {
+              "id": "scoping",
+              "title": "Scoping a design: requirements, SLOs and non-goals",
+              "minutes": 18,
+              "skills": ["system-design"]
+            },
+            {
+              "id": "partitioning",
+              "title": "Partitioning, replication and consistency trade-offs",
+              "minutes": 26,
+              "skills": ["distributed-systems", "system-design"]
+            },
+            {
+              "id": "failure-modes",
+              "title": "Designing for failure: retries, idempotency, backpressure",
+              "minutes": 22,
+              "skills": ["distributed-systems", "observability"]
+            },
+            {
+              "id": "defending",
+              "title": "Running your own design review",
+              "minutes": 15,
+              "skills": ["technical-design-docs", "system-design"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "marcus-lindqvist-sample",
+      "name": "Marcus Lindqvist-Bayo",
+      "company": "microsoft",
+      "companyName": "Microsoft",
+      "level": "63",
+      "title": "Senior SDE",
+      "field": "software-engineering",
+      "focus": "Backend services",
+      "team": "Teams Calling",
+      "years": 7,
+      "bio": "Went from 61 to 63 in three years by owning the on-call quality of a real-time service.",
+      "bookingUrl": "https://example.com/book/marcus-lindqvist-sample",
+      "courses": [
+        {
+          "id": "own-your-service",
+          "title": "Owning a production service",
+          "summary": "Observability, on-call and incident response, the way a 63 is expected to run them.",
+          "skills": ["observability", "debugging", "feature-ownership"],
+          "lessons": [
+            {
+              "id": "dashboards",
+              "title": "Metrics, logs and traces you actually use",
+              "minutes": 20,
+              "skills": ["observability"]
+            },
+            {
+              "id": "alerts",
+              "title": "Alerts that page for the right things",
+              "minutes": 14,
+              "skills": ["observability"]
+            },
+            {
+              "id": "incident-commander",
+              "title": "Being incident commander",
+              "minutes": 21,
+              "skills": ["observability", "debugging"]
+            },
+            {
+              "id": "postmortems",
+              "title": "Blameless postmortems and repair items",
+              "minutes": 16,
+              "skills": ["observability", "feature-ownership"]
+            },
+            {
+              "id": "debugging-prod",
+              "title": "Debugging a live production issue",
+              "minutes": 18,
+              "skills": ["debugging"]
+            }
+          ]
+        },
+        {
+          "id": "api-design-backend",
+          "title": "API design for services other teams depend on",
+          "summary": "Versioning, contracts and backward compatibility.",
+          "skills": ["api-design"],
+          "lessons": [
+            {
+              "id": "contracts",
+              "title": "Contracts, versioning and breaking changes",
+              "minutes": 19,
+              "skills": ["api-design"]
+            },
+            {
+              "id": "pagination",
+              "title": "Pagination, rate limits and errors",
+              "minutes": 17,
+              "skills": ["api-design"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aiko-brennan-sample",
+      "name": "Aiko Brennan-Silva",
+      "company": "microsoft",
+      "companyName": "Microsoft",
+      "level": "65",
+      "title": "Principal SDE",
+      "field": "software-engineering",
+      "focus": "Technical leadership",
+      "team": "Microsoft 365 Platform",
+      "years": 12,
+      "bio": "Leads a virtual team of 20 engineers across three orgs. Coaches new seniors on scope and influence.",
+      "bookingUrl": "https://example.com/book/aiko-brennan-sample",
+      "courses": [
+        {
+          "id": "lead-without-authority",
+          "title": "Leading without the title",
+          "summary": "The leadership signals promo committees look for at 63 and up.",
+          "skills": [
+            "feature-ownership",
+            "technical-strategy",
+            "mentoring",
+            "cross-team-collaboration",
+            "org-influence",
+            "business-impact",
+            "growth-mindset"
+          ],
+          "lessons": [
+            {
+              "id": "scope",
+              "title": "Growing your scope from feature to area",
+              "minutes": 17,
+              "skills": ["feature-ownership", "technical-strategy"]
+            },
+            {
+              "id": "mentoring-juniors",
+              "title": "Mentoring 59s and 60s without slowing down",
+              "minutes": 15,
+              "skills": ["mentoring"]
+            },
+            {
+              "id": "cross-team",
+              "title": "Driving a change across team boundaries",
+              "minutes": 23,
+              "skills": ["cross-team-collaboration", "org-influence"]
+            },
+            {
+              "id": "promo-packet",
+              "title": "Writing the impact story for your promo",
+              "minutes": 12,
+              "skills": ["business-impact", "feature-ownership"]
+            },
+            {
+              "id": "growth-mindset",
+              "title": "Growth mindset in practice: feedback loops for your own growth",
+              "minutes": 10,
+              "skills": ["growth-mindset", "mentoring"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "devon-achterberg-sample",
+      "name": "Devon Achterberg",
+      "company": "microsoft",
+      "companyName": "Microsoft",
+      "level": "63",
+      "title": "Senior SDE",
+      "field": "software-engineering",
+      "focus": "Engineering quality",
+      "team": "Visual Studio Code",
+      "years": 6,
+      "bio": "Known on the team for thorough, kind code reviews and for fixing the flaky test suite. Reached 63 last year.",
+      "bookingUrl": "https://example.com/book/devon-achterberg-sample",
+      "courses": [
+        {
+          "id": "review-and-test",
+          "title": "Code review and testing that raise the bar",
+          "summary": "Reviews that teach, and test suites that catch regressions without flaking.",
+          "skills": [
+            "production-code",
+            "code-review",
+            "mentoring",
+            "testing",
+            "ci-cd",
+            "version-control"
+          ],
+          "lessons": [
+            {
+              "id": "prod-ready",
+              "title": "What makes code production-ready",
+              "minutes": 14,
+              "skills": ["production-code", "testing"]
+            },
+            {
+              "id": "reviewing",
+              "title": "What a senior looks for in a code review",
+              "minutes": 16,
+              "skills": ["code-review"]
+            },
+            {
+              "id": "feedback",
+              "title": "Review comments that teach instead of block",
+              "minutes": 11,
+              "skills": ["code-review", "mentoring"]
+            },
+            {
+              "id": "test-pyramid",
+              "title": "Unit, integration and end-to-end: where each pays off",
+              "minutes": 20,
+              "skills": ["testing"]
+            },
+            {
+              "id": "flaky",
+              "title": "Hunting flaky tests in CI",
+              "minutes": 14,
+              "skills": ["testing", "ci-cd"]
+            },
+            {
+              "id": "pr-hygiene",
+              "title": "Small pull requests and clean history",
+              "minutes": 9,
+              "skills": ["version-control", "code-review"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sofia-mbeki-sample",
+      "name": "Sofia Mbeki-Larsen",
+      "company": "microsoft",
+      "companyName": "Microsoft",
+      "level": "64",
+      "title": "Senior SDE",
+      "field": "software-engineering",
+      "focus": "Cloud infrastructure",
+      "team": "Azure Kubernetes Service",
+      "years": 8,
+      "bio": "Runs deployment safety for a fleet of clusters. Teaches safe rollouts and cost-aware infrastructure.",
+      "bookingUrl": "https://example.com/book/sofia-mbeki-sample",
+      "courses": [
+        {
+          "id": "ship-safely",
+          "title": "Shipping safely to the cloud",
+          "summary": "CI/CD pipelines, staged rollouts and infrastructure as code.",
+          "skills": [
+            "ci-cd",
+            "observability",
+            "cloud-services",
+            "azure-platform",
+            "performance-scalability"
+          ],
+          "lessons": [
+            {
+              "id": "pipelines",
+              "title": "Pipelines with quality gates",
+              "minutes": 18,
+              "skills": ["ci-cd"]
+            },
+            {
+              "id": "rollouts",
+              "title": "Rings, flags and safe rollback",
+              "minutes": 21,
+              "skills": ["ci-cd", "observability"]
+            },
+            {
+              "id": "iac",
+              "title": "Infrastructure as code with Bicep and Terraform",
+              "minutes": 24,
+              "skills": ["cloud-services", "azure-platform"]
+            },
+            {
+              "id": "cost",
+              "title": "Capacity and cost: right-sizing a service",
+              "minutes": 13,
+              "skills": ["cloud-services", "azure-platform", "performance-scalability"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rahul-ferreira-sample",
+      "name": "Rahul Ferreira-Nguyen",
+      "company": "microsoft",
+      "companyName": "Microsoft",
+      "level": "63",
+      "title": "Senior SDE",
+      "field": "software-engineering",
+      "focus": "Performance and data",
+      "team": "Bing Indexing",
+      "years": 6,
+      "bio": "Profiles hot paths for a living. Cut p99 latency on an indexing service by 40 percent.",
+      "bookingUrl": "https://example.com/book/rahul-ferreira-sample",
+      "courses": [
+        {
+          "id": "fast-at-scale",
+          "title": "Performance and data at scale",
+          "summary": "Profiling, caching and choosing the right data store.",
+          "skills": [
+            "performance-scalability",
+            "distributed-systems",
+            "system-design",
+            "data-structures-algorithms"
+          ],
+          "lessons": [
+            {
+              "id": "profiling",
+              "title": "Profiling the hot path",
+              "minutes": 19,
+              "skills": ["performance-scalability"]
+            },
+            {
+              "id": "caching",
+              "title": "Caching strategies and invalidation",
+              "minutes": 17,
+              "skills": ["performance-scalability", "distributed-systems"]
+            },
+            {
+              "id": "stores",
+              "title": "SQL, NoSQL or both: picking a store",
+              "minutes": 22,
+              "skills": ["system-design"]
+            },
+            {
+              "id": "algorithms",
+              "title": "Algorithms that show up in real services",
+              "minutes": 20,
+              "skills": ["data-structures-algorithms"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elena-kowalczyk-sample",
+      "name": "Elena Kowalczyk-Adeyemi",
+      "company": "microsoft",
+      "companyName": "Microsoft",
+      "level": "63",
+      "title": "Senior SDE",
+      "field": "software-engineering",
+      "focus": "Security",
+      "team": "Microsoft Entra",
+      "years": 7,
+      "bio": "Threat-models every feature her team ships, and teaches others to do the same.",
+      "bookingUrl": "https://example.com/book/elena-kowalczyk-sample",
+      "courses": [
+        {
+          "id": "secure-by-design",
+          "title": "Secure by design",
+          "summary": "Threat modeling, auth and handling secrets in services.",
+          "skills": ["security-compliance", "api-design", "azure-platform"],
+          "lessons": [
+            {
+              "id": "threat-model",
+              "title": "Threat modeling a feature in an hour",
+              "minutes": 18,
+              "skills": ["security-compliance"]
+            },
+            {
+              "id": "authn-authz",
+              "title": "Authentication and authorization patterns",
+              "minutes": 21,
+              "skills": ["security-compliance", "api-design"]
+            },
+            {
+              "id": "secrets",
+              "title": "Secrets, keys and least privilege",
+              "minutes": 14,
+              "skills": ["security-compliance", "azure-platform"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jonah-takeda-sample",
+      "name": "Jonah Takeda-Morris",
+      "company": "microsoft",
+      "companyName": "Microsoft",
+      "level": "61",
+      "title": "SDE II",
+      "field": "software-engineering",
+      "focus": "Career growth",
+      "team": "Xbox Services",
+      "years": 4,
+      "bio": "Promoted from 59 to 61 recently. Shares what worked, from planning to estimating.",
+      "bookingUrl": "https://example.com/book/jonah-takeda-sample",
+      "courses": [
+        {
+          "id": "from-sde-to-sde2",
+          "title": "From SDE to SDE II",
+          "summary": "Planning, estimating and delivering features on your own.",
+          "skills": ["feature-ownership", "production-code", "cross-team-collaboration", "testing"],
+          "lessons": [
+            {
+              "id": "estimates",
+              "title": "Estimating and breaking down work",
+              "minutes": 13,
+              "skills": ["feature-ownership", "production-code"]
+            },
+            {
+              "id": "status",
+              "title": "Status updates your manager will read",
+              "minutes": 9,
+              "skills": ["cross-team-collaboration"]
+            },
+            {
+              "id": "own-tests",
+              "title": "Testing your own features end to end",
+              "minutes": 15,
+              "skills": ["testing", "production-code"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nadia-castellanos-sample",
+      "name": "Nadia Castellanos-Weir",
+      "company": "google",
+      "companyName": "Google",
+      "level": "L6",
+      "title": "Staff Software Engineer",
+      "field": "software-engineering",
+      "focus": "Large-scale systems",
+      "team": "Cloud Spanner",
+      "years": 10,
+      "bio": "Tech lead for a globally replicated database. Sits on promotion committees for L4 to L5 and L5 to L6.",
+      "bookingUrl": "https://example.com/book/nadia-castellanos-sample",
+      "courses": [
+        {
+          "id": "l5-systems",
+          "title": "Large-scale systems for the L5 bar",
+          "summary": "Designing, documenting and reviewing systems that run across many data centers.",
+          "skills": [
+            "large-scale-systems",
+            "distributed-systems",
+            "technical-design-docs",
+            "system-design",
+            "performance-scalability",
+            "cross-team-collaboration"
+          ],
+          "lessons": [
+            {
+              "id": "planet-scale",
+              "title": "Designing for planet scale: sharding and replication",
+              "minutes": 24,
+              "skills": ["large-scale-systems", "distributed-systems"]
+            },
+            {
+              "id": "design-doc",
+              "title": "Writing a design doc your committee will remember",
+              "minutes": 16,
+              "skills": ["technical-design-docs", "system-design"]
+            },
+            {
+              "id": "capacity",
+              "title": "Capacity planning and load testing",
+              "minutes": 18,
+              "skills": ["large-scale-systems", "performance-scalability"]
+            },
+            {
+              "id": "cross-org",
+              "title": "Landing a change across three teams",
+              "minutes": 14,
+              "skills": ["cross-team-collaboration"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "theo-mwangi-sample",
+      "name": "Theo Mwangi-Lund",
+      "company": "google",
+      "companyName": "Google",
+      "level": "L5",
+      "title": "Senior Software Engineer",
+      "field": "software-engineering",
+      "focus": "Code health",
+      "team": "Android Developer Tools",
+      "years": 6,
+      "bio": "Readability reviewer for two languages. Reached L5 by leading the team's code health work.",
+      "bookingUrl": "https://example.com/book/theo-mwangi-sample",
+      "courses": [
+        {
+          "id": "readable-code",
+          "title": "Readability and code health",
+          "summary": "Getting readability, reviewing well and being a good teammate.",
+          "skills": [
+            "code-readability",
+            "code-review",
+            "mentoring",
+            "googleyness",
+            "cross-team-collaboration"
+          ],
+          "lessons": [
+            {
+              "id": "readability",
+              "title": "Earning readability: style guides in practice",
+              "minutes": 17,
+              "skills": ["code-readability"]
+            },
+            {
+              "id": "review-l5",
+              "title": "Code review at L5: from nits to design feedback",
+              "minutes": 13,
+              "skills": ["code-review", "code-readability", "mentoring"]
+            },
+            {
+              "id": "googleyness",
+              "title": "Googleyness: collaboration and handling ambiguity",
+              "minutes": 11,
+              "skills": ["googleyness", "cross-team-collaboration"]
+            },
+            {
+              "id": "mentor-interns",
+              "title": "Hosting an intern and mentoring new hires",
+              "minutes": 12,
+              "skills": ["mentoring", "googleyness"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sam-oyelaran-sample",
+      "name": "Sam Oyelaran-Price",
+      "company": "microsoft",
+      "companyName": "Microsoft",
+      "level": "63",
+      "title": "Senior SDE",
+      "field": "software-engineering",
+      "team": "Outlook Mobile",
+      "years": 6,
+      "courses": []
+    }
+  ]
+}

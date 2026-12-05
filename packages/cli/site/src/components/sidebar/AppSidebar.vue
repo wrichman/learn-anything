@@ -165,10 +165,24 @@ function onQuizBatchSelected(batch: {
           "
         />
         <NavItem
+          :label="t('nav.level')"
+          icon="progress"
+          to="/level"
+          :active="page === 'level'"
+          @click="closeMobile"
+        />
+        <NavItem
           :label="t('nav.career')"
           icon="career"
           to="/career"
           :active="page === 'career'"
+          @click="closeMobile"
+        />
+        <NavItem
+          :label="t('nav.target')"
+          icon="target"
+          to="/target"
+          :active="page === 'target'"
           @click="closeMobile"
         />
         <NavItem

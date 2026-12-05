@@ -326,6 +326,54 @@
           }
         }
       ]
+    },
+    {
+      "slug": "google",
+      "name": "Google",
+      "color": "red",
+      "domain": "google.com",
+      "levels": [
+        {
+          "code": "L3",
+          "title": "Software Engineer II",
+          "span": 3
+        },
+        {
+          "code": "L4",
+          "title": "Software Engineer III",
+          "span": 3
+        },
+        {
+          "code": "L5",
+          "title": "Senior Software Engineer",
+          "span": 3.8
+        },
+        {
+          "code": "L6",
+          "title": "Staff Software Engineer",
+          "span": 1.6
+        },
+        {
+          "code": "L7",
+          "title": "Senior Staff Software Engineer",
+          "span": 1.4
+        },
+        {
+          "code": "L8",
+          "title": "Principal Engineer",
+          "span": 1
+        },
+        {
+          "code": "L9",
+          "title": "Distinguished Engineer",
+          "span": 0.8
+        },
+        {
+          "code": "L10",
+          "title": "Google Fellow",
+          "span": 0.6
+        }
+      ]
     }
   ]
 }

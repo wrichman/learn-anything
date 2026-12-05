@@ -61,6 +61,11 @@ function openPage() {
   emit('navigated');
 }
 
+function openTarget() {
+  void router.push('/target');
+  emit('navigated');
+}
+
 function openOnboarding() {
   const topic = company.value?.courseTopic;
   void router.push({ path: '/onboarding', query: topic ? { topic } : {} });
@@ -74,13 +79,22 @@ function openOnboarding() {
       <p class="text-sm font-semibold text-(--color-nav-fg)">
         {{ t('career.track') }}
       </p>
-      <button
-        type="button"
-        class="text-xs text-text-3 hover:text-brand-2 transition-colors cursor-pointer"
-        @click="openPage"
-      >
-        {{ t('career.title') }} →
-      </button>
+      <span class="flex gap-3">
+        <button
+          type="button"
+          class="text-xs text-text-3 hover:text-brand-2 transition-colors cursor-pointer"
+          @click="openTarget"
+        >
+          Target &amp; gaps →
+        </button>
+        <button
+          type="button"
+          class="text-xs text-text-3 hover:text-brand-2 transition-colors cursor-pointer"
+          @click="openPage"
+        >
+          {{ t('career.title') }} →
+        </button>
+      </span>
     </div>
 
     <p v-if="lockedTopic" class="mb-3 flex items-center gap-2 text-sm font-medium text-text-1">

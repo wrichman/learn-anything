@@ -23,6 +23,7 @@ const TOPICS_DIR = process.env.TOPICS_DIR || join(__dirname, '..', '..', '.learn
 const PORT = parseInt(process.env.PORT || '24278', 10);
 /** Resume / LinkedIn files for skill matching: <.learn>/profile/ (personal data — keep out of git). */
 const PROFILE_DIR = join(dirname(resolve(TOPICS_DIR)), 'profile');
+const TARGET_FILE = join(dirname(resolve(TOPICS_DIR)), 'target.json');
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -390,6 +391,31 @@ async function handleProfileMeta(req, res) {
   mkdirSync(PROFILE_DIR, { recursive: true });
   writeFileSync(join(PROFILE_DIR, PROFILE_META), JSON.stringify(meta, null, 2));
   return json(res, profileResponse());
+}
+
+/**
+ * GET /api/target → <.learn>/target.json (the learner's target role and skill gaps)
+ * PUT /api/target   { version: 1, target, skills, ... }
+ */
+async function handleTarget(req, res) {
+  if (req.method === 'GET') {
+    const data = safeReadJson(TARGET_FILE);
+    return data ? json(res, data) : json(res, { error: 'No target yet' }, 404);
+  }
+  if (req.method !== 'PUT') return json(res, { error: 'Method not allowed' }, 405);
+  if (!isTrustedWrite(req)) return json(res, { error: 'Forbidden' }, 403);
+  let body;
+  try {
+    body = JSON.parse((await readBody(req, 256 * 1024)).toString('utf-8'));
+  } catch {
+    return json(res, { error: 'Invalid JSON' }, 400);
+  }
+  if (body?.version !== 1 || !body.target || !Array.isArray(body.skills)) {
+    return json(res, { error: 'Expected a version 1 gap list' }, 400);
+  }
+  mkdirSync(dirname(TARGET_FILE), { recursive: true });
+  writeFileSync(TARGET_FILE, JSON.stringify(body, null, 2));
+  return json(res, { ok: true });
 }
 
 /* ------------------------------------------------------------------ */
@@ -770,6 +796,11 @@ function handler(req, res) {
 
   if (pathname === '/api/profile') {
     handleProfile(req, res, url).catch(() => json(res, { error: 'Upload failed' }, 500));
+    return;
+  }
+
+  if (pathname === '/api/target') {
+    handleTarget(req, res).catch(() => json(res, { error: 'Save failed' }, 500));
     return;
   }
 

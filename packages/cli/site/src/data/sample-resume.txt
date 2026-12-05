@@ -1,0 +1,22 @@
+Jordan Rivera
+Seattle, WA · jordan.rivera@example.com · linkedin.com/in/jordan-rivera-example
+
+SUMMARY
+Software engineer on Azure developer tooling. I ship backend services in C# and TypeScript and want to grow into owning larger systems.
+
+EXPERIENCE
+Software Engineer | Microsoft | Aug 2024 – Present
+• Built a telemetry ingestion API in C# (.NET 8) for Azure DevOps pipelines, handling 40k requests per second.
+• Cut p95 latency of the build-status service by 35% with Redis caching and async batching.
+• Wrote integration tests and on-call runbooks; fixed 60+ customer-reported bugs.
+• Shipped a TypeScript React dashboard used by 300 internal teams.
+
+Software Engineering Intern | Contoso Labs | May 2023 – Aug 2023
+• Added OAuth sign-in to an internal Node.js tool.
+• Wrote unit tests that raised coverage from 52% to 81%.
+
+EDUCATION
+University of Washington | B.S. Computer Science | Sep 2020 – Jun 2024
+
+SKILLS
+C#, .NET, TypeScript, React, Node.js, SQL, Redis, Azure, Git, CI/CD, REST APIs, unit testing

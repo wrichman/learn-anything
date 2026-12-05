@@ -1,0 +1,727 @@
+{
+  "$comment": "Required skills for a target role, used by the Target & gaps page. A skill applies from its 'band' upward. Each company maps its level codes (from career-levels) onto the shared bands. 'keywords' drive the quick resume check when no /learn:match result exists. Skill slugs are the join key for mentor courses: keep them stable. 'fallbackLadders' supplies a company's levels when career-levels.json doesn't have that company.",
+  "version": 1,
+  "bands": [
+    {
+      "slug": "entry",
+      "name": "Entry"
+    },
+    {
+      "slug": "mid",
+      "name": "Mid"
+    },
+    {
+      "slug": "senior",
+      "name": "Senior"
+    },
+    {
+      "slug": "staff",
+      "name": "Staff"
+    },
+    {
+      "slug": "principal",
+      "name": "Principal"
+    }
+  ],
+  "companyBands": {
+    "microsoft": {
+      "59": "entry",
+      "60": "entry",
+      "61": "mid",
+      "62": "mid",
+      "63": "senior",
+      "64": "senior",
+      "65": "staff",
+      "66": "staff",
+      "67": "principal",
+      "68": "principal",
+      "69": "principal",
+      "70": "principal",
+      "80": "principal"
+    },
+    "amazon": {
+      "L4": "entry",
+      "L5": "mid",
+      "L6": "senior",
+      "L7": "staff",
+      "L8": "principal",
+      "L10": "principal"
+    },
+    "shopify": {
+      "L4": "entry",
+      "L5": "mid",
+      "L6": "senior",
+      "L7": "staff",
+      "L8": "staff",
+      "L9": "principal",
+      "L10": "principal"
+    },
+    "google": {
+      "L3": "entry",
+      "L4": "mid",
+      "L5": "senior",
+      "L6": "staff",
+      "L7": "staff",
+      "L8": "principal",
+      "L9": "principal",
+      "L10": "principal"
+    }
+  },
+  "fields": [
+    {
+      "slug": "software-engineering",
+      "name": "Software Engineering",
+      "aliases": [
+        "software engineer",
+        "sde",
+        "swe",
+        "developer",
+        "backend",
+        "frontend",
+        "full stack",
+        "programmer"
+      ],
+      "titles": {
+        "entry": "Software Engineer",
+        "mid": "Software Engineer II",
+        "senior": "Senior Software Engineer",
+        "staff": "Staff Software Engineer",
+        "principal": "Principal Software Engineer"
+      },
+      "skills": [
+        {
+          "slug": "data-structures-algorithms",
+          "name": "Data structures & algorithms",
+          "category": "Coding",
+          "band": "entry",
+          "importance": "core",
+          "keywords": [
+            "algorithm",
+            "data structure",
+            "leetcode",
+            "complexity",
+            "graph",
+            "dynamic programming"
+          ]
+        },
+        {
+          "slug": "production-code",
+          "name": "Writing production code",
+          "category": "Coding",
+          "band": "entry",
+          "importance": "core",
+          "keywords": [
+            "shipped",
+            "production",
+            "implemented",
+            "built",
+            "developed",
+            "typescript",
+            "java",
+            "c#",
+            "python",
+            "go"
+          ]
+        },
+        {
+          "slug": "testing",
+          "name": "Automated testing",
+          "category": "Coding",
+          "band": "entry",
+          "importance": "core",
+          "keywords": [
+            "unit test",
+            "integration test",
+            "jest",
+            "vitest",
+            "pytest",
+            "junit",
+            "tdd",
+            "test coverage"
+          ]
+        },
+        {
+          "slug": "version-control",
+          "name": "Git & code review etiquette",
+          "category": "Coding",
+          "band": "entry",
+          "importance": "nice",
+          "keywords": ["git", "pull request", "github", "gitlab"]
+        },
+        {
+          "slug": "debugging",
+          "name": "Debugging & troubleshooting",
+          "category": "Operations",
+          "band": "entry",
+          "importance": "core",
+          "keywords": ["debug", "root cause", "troubleshoot", "bug fix", "investigated"]
+        },
+        {
+          "slug": "feature-ownership",
+          "name": "Owning a feature end to end",
+          "category": "Delivery",
+          "band": "mid",
+          "importance": "core",
+          "keywords": ["owned", "end-to-end", "end to end", "led the", "drove", "launched"]
+        },
+        {
+          "slug": "api-design",
+          "name": "API design",
+          "category": "Design",
+          "band": "mid",
+          "importance": "core",
+          "keywords": ["api", "rest", "graphql", "grpc", "endpoint", "schema"]
+        },
+        {
+          "slug": "cloud-services",
+          "name": "Cloud services",
+          "category": "Operations",
+          "band": "mid",
+          "importance": "core",
+          "keywords": ["azure", "aws", "gcp", "cloud", "kubernetes", "docker", "serverless"]
+        },
+        {
+          "slug": "ci-cd",
+          "name": "CI/CD & deployment",
+          "category": "Operations",
+          "band": "mid",
+          "importance": "nice",
+          "keywords": ["ci/cd", "pipeline", "github actions", "azure devops", "jenkins", "deploy"]
+        },
+        {
+          "slug": "code-review",
+          "name": "Reviewing others' code",
+          "category": "Collaboration",
+          "band": "mid",
+          "importance": "core",
+          "keywords": ["code review", "reviewed", "reviewer", "pull request"]
+        },
+        {
+          "slug": "observability",
+          "name": "Monitoring & on-call",
+          "category": "Operations",
+          "band": "mid",
+          "importance": "nice",
+          "keywords": [
+            "on-call",
+            "oncall",
+            "monitoring",
+            "telemetry",
+            "alerting",
+            "incident",
+            "grafana",
+            "datadog"
+          ]
+        },
+        {
+          "slug": "system-design",
+          "name": "System design",
+          "category": "Design",
+          "band": "senior",
+          "importance": "core",
+          "keywords": ["system design", "architecture", "architected", "designed the", "scalab"]
+        },
+        {
+          "slug": "distributed-systems",
+          "name": "Distributed systems",
+          "category": "Design",
+          "band": "senior",
+          "importance": "core",
+          "keywords": [
+            "distributed",
+            "microservice",
+            "queue",
+            "kafka",
+            "event-driven",
+            "consistency",
+            "replication"
+          ]
+        },
+        {
+          "slug": "performance-scalability",
+          "name": "Performance & scalability",
+          "category": "Design",
+          "band": "senior",
+          "importance": "core",
+          "keywords": ["latency", "throughput", "performance", "optimiz", "p99", "scale", "million"]
+        },
+        {
+          "slug": "mentoring",
+          "name": "Mentoring engineers",
+          "category": "Leadership",
+          "band": "senior",
+          "importance": "core",
+          "keywords": ["mentor", "onboarded", "coached", "interns", "taught"]
+        },
+        {
+          "slug": "technical-design-docs",
+          "name": "Writing design docs",
+          "category": "Collaboration",
+          "band": "senior",
+          "importance": "core",
+          "keywords": ["design doc", "rfc", "spec", "proposal", "technical writing"]
+        },
+        {
+          "slug": "cross-team-collaboration",
+          "name": "Cross-team collaboration",
+          "category": "Collaboration",
+          "band": "senior",
+          "importance": "nice",
+          "keywords": ["cross-team", "cross-functional", "partnered", "stakeholder", "collaborated"]
+        },
+        {
+          "slug": "technical-strategy",
+          "name": "Technical strategy & roadmap",
+          "category": "Leadership",
+          "band": "staff",
+          "importance": "core",
+          "keywords": ["strategy", "roadmap", "vision", "multi-year", "direction"]
+        },
+        {
+          "slug": "org-influence",
+          "name": "Influence across the org",
+          "category": "Leadership",
+          "band": "staff",
+          "importance": "core",
+          "keywords": ["org-wide", "across teams", "influenced", "standard", "adopted by"]
+        },
+        {
+          "slug": "business-impact",
+          "name": "Business impact",
+          "category": "Delivery",
+          "band": "staff",
+          "importance": "nice",
+          "keywords": ["revenue", "cost", "saved", "customers", "impact", "%"]
+        },
+        {
+          "slug": "industry-leadership",
+          "name": "Industry-level technical leadership",
+          "category": "Leadership",
+          "band": "principal",
+          "importance": "core",
+          "keywords": ["patent", "conference", "talk", "published", "open source maintainer"]
+        }
+      ]
+    },
+    {
+      "slug": "product-management",
+      "name": "Product Management",
+      "aliases": ["product manager", "pm", "program manager", "product owner"],
+      "titles": {
+        "entry": "Product Manager",
+        "mid": "Product Manager II",
+        "senior": "Senior Product Manager",
+        "staff": "Principal Product Manager",
+        "principal": "Group Product Manager"
+      },
+      "skills": [
+        {
+          "slug": "customer-discovery",
+          "name": "Customer discovery",
+          "category": "Product",
+          "band": "entry",
+          "importance": "core",
+          "keywords": ["user research", "interview", "customer", "discovery", "persona"]
+        },
+        {
+          "slug": "requirements-writing",
+          "name": "Writing specs & PRDs",
+          "category": "Product",
+          "band": "entry",
+          "importance": "core",
+          "keywords": ["prd", "spec", "requirements", "user stor"]
+        },
+        {
+          "slug": "data-analysis",
+          "name": "Data analysis & metrics",
+          "category": "Analytics",
+          "band": "entry",
+          "importance": "core",
+          "keywords": ["sql", "metric", "kpi", "a/b", "experiment", "dashboard", "analytics"]
+        },
+        {
+          "slug": "prioritization",
+          "name": "Prioritization",
+          "category": "Product",
+          "band": "mid",
+          "importance": "core",
+          "keywords": ["prioritiz", "backlog", "trade-off", "tradeoff", "rice"]
+        },
+        {
+          "slug": "launch-execution",
+          "name": "Launch execution",
+          "category": "Delivery",
+          "band": "mid",
+          "importance": "core",
+          "keywords": ["launched", "shipped", "go-to-market", "release", "rollout"]
+        },
+        {
+          "slug": "cross-team-collaboration",
+          "name": "Cross-team collaboration",
+          "category": "Collaboration",
+          "band": "mid",
+          "importance": "core",
+          "keywords": ["cross-functional", "stakeholder", "partnered", "engineering and design"]
+        },
+        {
+          "slug": "product-strategy",
+          "name": "Product strategy",
+          "category": "Strategy",
+          "band": "senior",
+          "importance": "core",
+          "keywords": ["strategy", "vision", "roadmap", "market"]
+        },
+        {
+          "slug": "business-impact",
+          "name": "Business impact",
+          "category": "Strategy",
+          "band": "senior",
+          "importance": "core",
+          "keywords": ["revenue", "growth", "retention", "%", "customers"]
+        },
+        {
+          "slug": "mentoring",
+          "name": "Mentoring PMs",
+          "category": "Leadership",
+          "band": "staff",
+          "importance": "core",
+          "keywords": ["mentor", "coached", "managed", "hired"]
+        },
+        {
+          "slug": "org-influence",
+          "name": "Influence across the org",
+          "category": "Leadership",
+          "band": "staff",
+          "importance": "core",
+          "keywords": ["org-wide", "executive", "leadership team", "influenced"]
+        }
+      ]
+    },
+    {
+      "slug": "data-science",
+      "name": "Data Science",
+      "aliases": [
+        "data scientist",
+        "ml engineer",
+        "machine learning",
+        "applied scientist",
+        "ai engineer",
+        "analyst"
+      ],
+      "titles": {
+        "entry": "Data Scientist",
+        "mid": "Data Scientist II",
+        "senior": "Senior Data Scientist",
+        "staff": "Principal Data Scientist",
+        "principal": "Partner Data Scientist"
+      },
+      "skills": [
+        {
+          "slug": "statistics",
+          "name": "Statistics & experimentation",
+          "category": "Analytics",
+          "band": "entry",
+          "importance": "core",
+          "keywords": ["statistic", "hypothesis", "a/b", "regression", "experiment"]
+        },
+        {
+          "slug": "data-analysis",
+          "name": "SQL & data wrangling",
+          "category": "Analytics",
+          "band": "entry",
+          "importance": "core",
+          "keywords": ["sql", "pandas", "spark", "etl", "data pipeline"]
+        },
+        {
+          "slug": "machine-learning",
+          "name": "Machine learning models",
+          "category": "ML",
+          "band": "entry",
+          "importance": "core",
+          "keywords": ["machine learning", "model", "pytorch", "tensorflow", "scikit", "xgboost"]
+        },
+        {
+          "slug": "production-code",
+          "name": "Production-quality code",
+          "category": "Coding",
+          "band": "mid",
+          "importance": "core",
+          "keywords": ["production", "deployed", "python", "api"]
+        },
+        {
+          "slug": "ml-ops",
+          "name": "MLOps & deployment",
+          "category": "ML",
+          "band": "mid",
+          "importance": "nice",
+          "keywords": ["mlops", "mlflow", "deployment", "serving", "monitoring"]
+        },
+        {
+          "slug": "llm-applications",
+          "name": "LLM applications",
+          "category": "ML",
+          "band": "mid",
+          "importance": "nice",
+          "keywords": ["llm", "gpt", "claude", "rag", "prompt", "fine-tun", "embedding"]
+        },
+        {
+          "slug": "system-design",
+          "name": "ML system design",
+          "category": "Design",
+          "band": "senior",
+          "importance": "core",
+          "keywords": ["system design", "architecture", "scalab", "feature store"]
+        },
+        {
+          "slug": "business-impact",
+          "name": "Business impact",
+          "category": "Strategy",
+          "band": "senior",
+          "importance": "core",
+          "keywords": ["revenue", "cost", "saved", "%", "impact"]
+        },
+        {
+          "slug": "mentoring",
+          "name": "Mentoring",
+          "category": "Leadership",
+          "band": "senior",
+          "importance": "nice",
+          "keywords": ["mentor", "coached", "interns"]
+        },
+        {
+          "slug": "technical-strategy",
+          "name": "Technical strategy",
+          "category": "Leadership",
+          "band": "staff",
+          "importance": "core",
+          "keywords": ["strategy", "roadmap", "vision"]
+        }
+      ]
+    }
+  ],
+  "companySkills": {
+    "amazon": [
+      {
+        "slug": "leadership-principles",
+        "name": "Amazon Leadership Principles",
+        "category": "Culture",
+        "band": "entry",
+        "importance": "core",
+        "keywords": [
+          "customer obsession",
+          "ownership",
+          "bias for action",
+          "leadership principles",
+          "dive deep"
+        ]
+      },
+      {
+        "slug": "operational-excellence",
+        "name": "Operational excellence (COEs, on-call)",
+        "category": "Operations",
+        "band": "mid",
+        "importance": "core",
+        "keywords": ["on-call", "coe", "postmortem", "incident", "operational"]
+      },
+      {
+        "slug": "writing-narratives",
+        "name": "Six-page narratives",
+        "category": "Collaboration",
+        "band": "senior",
+        "importance": "core",
+        "keywords": ["narrative", "6-pager", "six-page", "pr/faq", "design doc"]
+      }
+    ],
+    "microsoft": [
+      {
+        "slug": "growth-mindset",
+        "name": "Growth mindset & inclusive collaboration",
+        "category": "Culture",
+        "band": "entry",
+        "importance": "nice",
+        "keywords": ["growth mindset", "inclusive", "learned", "feedback"]
+      },
+      {
+        "slug": "azure-platform",
+        "name": "Azure platform",
+        "category": "Operations",
+        "band": "mid",
+        "importance": "core",
+        "keywords": ["azure", "cosmos", "service fabric", "aks", "azure devops"]
+      },
+      {
+        "slug": "security-compliance",
+        "name": "Security & compliance (SFI)",
+        "category": "Operations",
+        "band": "senior",
+        "importance": "core",
+        "keywords": [
+          "security",
+          "threat model",
+          "compliance",
+          "authentication",
+          "encryption",
+          "sdl"
+        ]
+      }
+    ],
+    "shopify": [
+      {
+        "slug": "ruby-on-rails",
+        "name": "Ruby on Rails",
+        "category": "Coding",
+        "band": "entry",
+        "importance": "core",
+        "keywords": ["ruby", "rails"]
+      },
+      {
+        "slug": "merchant-empathy",
+        "name": "Merchant empathy",
+        "category": "Culture",
+        "band": "mid",
+        "importance": "nice",
+        "keywords": ["merchant", "e-commerce", "ecommerce", "commerce", "checkout"]
+      },
+      {
+        "slug": "trust-and-autonomy",
+        "name": "Autonomous delivery (GSD)",
+        "category": "Delivery",
+        "band": "senior",
+        "importance": "core",
+        "keywords": ["gsd", "autonomous", "self-directed", "owned", "shipped"]
+      }
+    ],
+    "google": [
+      {
+        "slug": "code-readability",
+        "name": "Code readability & style (Readability)",
+        "category": "Coding",
+        "band": "entry",
+        "importance": "core",
+        "keywords": ["readability", "style guide", "code quality", "clean code", "linting"]
+      },
+      {
+        "slug": "googleyness",
+        "name": "Googleyness & collaboration",
+        "category": "Culture",
+        "band": "entry",
+        "importance": "nice",
+        "keywords": ["collaborat", "teamwork", "ambiguity", "humble", "feedback"]
+      },
+      {
+        "slug": "large-scale-systems",
+        "name": "Large-scale systems (Borg, Spanner-style)",
+        "category": "Design",
+        "band": "mid",
+        "importance": "core",
+        "keywords": [
+          "large-scale",
+          "large scale",
+          "billion",
+          "million",
+          "distributed",
+          "kubernetes",
+          "bigtable",
+          "spanner"
+        ]
+      }
+    ]
+  },
+  "trending": [
+    {
+      "company": "microsoft",
+      "field": "software-engineering",
+      "level": "61",
+      "label": "Microsoft SDE II"
+    },
+    {
+      "company": "microsoft",
+      "field": "software-engineering",
+      "level": "63",
+      "label": "Microsoft Senior SDE"
+    },
+    {
+      "company": "amazon",
+      "field": "software-engineering",
+      "level": "L5",
+      "label": "Amazon SDE II"
+    },
+    {
+      "company": "amazon",
+      "field": "software-engineering",
+      "level": "L6",
+      "label": "Amazon SDE III"
+    },
+    {
+      "company": "google",
+      "field": "software-engineering",
+      "level": "L4",
+      "label": "Google SWE III"
+    },
+    {
+      "company": "google",
+      "field": "software-engineering",
+      "level": "L5",
+      "label": "Google Senior SWE"
+    },
+    {
+      "company": "shopify",
+      "field": "software-engineering",
+      "level": "L6",
+      "label": "Shopify Senior Dev"
+    },
+    {
+      "company": "microsoft",
+      "field": "product-management",
+      "level": "63",
+      "label": "Microsoft Senior PM"
+    },
+    {
+      "company": "amazon",
+      "field": "data-science",
+      "level": "L5",
+      "label": "Amazon Applied Scientist II"
+    }
+  ],
+  "fallbackLadders": {
+    "google": {
+      "slug": "google",
+      "name": "Google",
+      "color": "red",
+      "levels": [
+        {
+          "code": "L3",
+          "title": "Software Engineer II"
+        },
+        {
+          "code": "L4",
+          "title": "Software Engineer III"
+        },
+        {
+          "code": "L5",
+          "title": "Senior Software Engineer"
+        },
+        {
+          "code": "L6",
+          "title": "Staff Software Engineer"
+        },
+        {
+          "code": "L7",
+          "title": "Senior Staff Software Engineer"
+        },
+        {
+          "code": "L8",
+          "title": "Principal Engineer"
+        },
+        {
+          "code": "L9",
+          "title": "Distinguished Engineer"
+        },
+        {
+          "code": "L10",
+          "title": "Google Fellow"
+        }
+      ]
+    }
+  }
+}
