@@ -1,0 +1,87 @@
+{
+  "$comment": "Demo gap list for the Mentors page when no target is saved yet: a Microsoft SDE II (61) aiming for Senior SDE (63). Same shape as GapListV1 in useTargetGaps.",
+  "version": 1,
+  "created": "2026-12-05",
+  "current": {
+    "company": "microsoft",
+    "level": "61"
+  },
+  "target": {
+    "company": "microsoft",
+    "field": "software-engineering",
+    "level": "63",
+    "title": "Microsoft Senior SDE (63)"
+  },
+  "skills": [
+    {
+      "slug": "system-design",
+      "name": "System design",
+      "category": "Design",
+      "importance": "core",
+      "rating": "red"
+    },
+    {
+      "slug": "technical-design-docs",
+      "name": "Technical design docs",
+      "category": "Design",
+      "importance": "core",
+      "rating": "red"
+    },
+    {
+      "slug": "mentoring",
+      "name": "Mentoring",
+      "category": "Leadership",
+      "importance": "core",
+      "rating": "red"
+    },
+    {
+      "slug": "security-compliance",
+      "name": "Security & compliance",
+      "category": "Operations",
+      "importance": "core",
+      "rating": "red"
+    },
+    {
+      "slug": "distributed-systems",
+      "name": "Distributed systems",
+      "category": "Design",
+      "importance": "core",
+      "rating": "yellow"
+    },
+    {
+      "slug": "cross-team-collaboration",
+      "name": "Cross-team collaboration",
+      "category": "Collaboration",
+      "importance": "core",
+      "rating": "yellow"
+    },
+    {
+      "slug": "performance-scalability",
+      "name": "Performance & scalability",
+      "category": "Design",
+      "importance": "core",
+      "rating": "yellow"
+    },
+    {
+      "slug": "observability",
+      "name": "Monitoring & on-call",
+      "category": "Operations",
+      "importance": "nice",
+      "rating": "yellow"
+    },
+    {
+      "slug": "code-review",
+      "name": "Reviewing others' code",
+      "category": "Collaboration",
+      "importance": "core",
+      "rating": "green"
+    },
+    {
+      "slug": "testing",
+      "name": "Automated testing",
+      "category": "Coding",
+      "importance": "core",
+      "rating": "green"
+    }
+  ]
+}

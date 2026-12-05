@@ -10,6 +10,7 @@ import LessonPanel from './LessonPanel.vue';
 import CourseVideo from './CourseVideo.vue';
 import CompanyLogo from '@/components/career/CompanyLogo.vue';
 import CourseCommands from './CourseCommands.vue';
+import GapMentorMatches from '@/components/mentors/GapMentorMatches.vue';
 import { useCareerLevels } from '@/composables/useCareerLevels';
 import { useLessonFocus } from '@/composables/useLessonFocus';
 import { useCertifications } from '@/composables/useCertifications';
@@ -56,6 +57,12 @@ async function openChapter(slug: string) {
 }
 
 const startHere = computed(() => (props.match ? nextGaps(props.state, props.match) : null));
+
+/** Who the mentor lessons are filtered for: this course's company and the learner's target level. */
+const mentorTarget = computed(() => ({
+  company: company.value?.slug,
+  level: props.match?.targetLevel,
+}));
 
 const onboardingLink = computed(() => `/onboarding?topic=${encodeURIComponent(props.state.slug)}`);
 
@@ -389,6 +396,16 @@ onBeforeUnmount(() => clearTimeout(glowTimer));
               :concept="c"
               :rating="baseRatingOf(match, c.slug)"
               :evidence="match.concepts[c.slug]?.evidence"
+            />
+            <GapMentorMatches
+              v-if="ratingOf(match, c.slug) === 'red' || ratingOf(match, c.slug) === 'yellow'"
+              class="px-4 pb-4"
+              :skill="{
+                slug: c.slug,
+                name: c.name,
+                rating: ratingOf(match, c.slug) as 'red' | 'yellow',
+              }"
+              :target="mentorTarget"
             />
           </li>
         </ul>

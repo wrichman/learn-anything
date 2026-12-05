@@ -254,6 +254,19 @@ const zhCN: Record<I18nKey, string> = {
   'certify.learners': '名学员已获认证',
   'certify.courseCertified': '课程已由导师认证',
   'certify.lessonCertified': '课时已由导师认证',
+  'mentors.title': '晋升到 {level} 的路径与导师',
+  'mentors.subtitle': '每个差距都链接到已经完成这次晋升的工程师的课程。开始学习，或预约导师。',
+  'mentors.from': '从',
+  'mentors.to': '到',
+  'mentors.learnFrom': '向导师学习',
+  'mentors.startLesson': '开始课程',
+  'mentors.book': '预约',
+  'mentors.minutes': '{n} 分钟',
+  'mentors.sample': '示例',
+  'mentors.sampleHint': '演示数据：此导师为虚构人物。',
+  'mentors.noMatch': '暂无导师课程覆盖此技能。',
+  'mentors.demoNote': '正在显示演示差距列表（Microsoft 61 到 63）。选择目标以查看你自己的。',
+  'mentors.gaps': '{n} 个差距待补齐',
 };
 
 export default zhCN;

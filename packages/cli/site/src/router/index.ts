@@ -34,6 +34,11 @@ const router = createRouter({
       component: () => import('@/views/TopicPage.vue'),
       props: true,
     },
+    {
+      path: '/mentors',
+      name: 'mentors',
+      component: () => import('@/views/Mentors.vue'),
+    },
   ],
   scrollBehavior(to) {
     if (to.hash) {

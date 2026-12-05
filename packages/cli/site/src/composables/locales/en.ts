@@ -261,6 +261,21 @@ const en = {
   'certify.learners': 'learners certified',
   'certify.courseCertified': 'Course certified by mentors',
   'certify.lessonCertified': 'Lesson certified by mentors',
+  'mentors.title': 'Your path to {level}, with mentors',
+  'mentors.subtitle':
+    'Each gap below links to lessons from engineers who already made this promotion. Start a lesson, or book time with the mentor.',
+  'mentors.from': 'From',
+  'mentors.to': 'to',
+  'mentors.learnFrom': 'Learn from a mentor',
+  'mentors.startLesson': 'Start lesson',
+  'mentors.book': 'Book',
+  'mentors.minutes': '{n} min',
+  'mentors.sample': 'Sample',
+  'mentors.sampleHint': 'Demo data: this mentor is fictional.',
+  'mentors.noMatch': 'No mentor lesson covers this skill yet.',
+  'mentors.demoNote':
+    'Showing a demo gap list (Microsoft 61 to 63). Pick a target to see your own.',
+  'mentors.gaps': '{n} gaps to close',
 };
 
 export type I18nKey = keyof typeof en;
