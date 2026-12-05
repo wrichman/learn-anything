@@ -6,7 +6,10 @@ import { useId } from 'vue';
  * then the wordmark in Inter Bold. The mark is a staircase rising to the
  * right (climbing the ladder), lit from above like glass.
  */
-withDefaults(defineProps<{ markOnly?: boolean }>(), { markOnly: false });
+withDefaults(defineProps<{ markOnly?: boolean; tagline?: string }>(), {
+  markOnly: false,
+  tagline: '',
+});
 
 const id = useId();
 </script>
@@ -47,10 +50,16 @@ const id = useId();
         />
       </svg>
     </span>
-    <span
-      v-if="!markOnly"
-      class="text-lg leading-none font-bold tracking-[-0.02em] text-[#0a0d12] dark:text-white"
-      >Promoted</span
-    >
+    <span v-if="!markOnly" class="flex min-w-0 flex-col items-start">
+      <span class="text-lg leading-none font-bold tracking-[-0.02em] text-[#0a0d12] dark:text-white"
+        >Promoted</span
+      >
+      <!-- Tagline sits directly under the wordmark -->
+      <span
+        v-if="tagline"
+        class="mt-1 text-xs leading-4 font-semibold whitespace-nowrap text-[#0a0d12] dark:text-white"
+        >{{ tagline }}</span
+      >
+    </span>
   </span>
 </template>

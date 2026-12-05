@@ -143,14 +143,8 @@ function onQuizBatchSelected(batch: {
         :aria-label="`Promoted, ${t('nav.home')}`"
         @click="emit('back-to-dashboard')"
       >
-        <PromotedLogo />
+        <PromotedLogo :tagline="t('brand.slogan')" />
       </button>
-      <!-- Slogan: hangs under the wordmark, aligned with "Promoted" -->
-      <p
-        class="mt-1.5 pr-2 pl-[42px] text-[13px] leading-5 font-semibold text-balance tracking-[-0.01em] text-[#0a0d12] dark:text-white"
-      >
-        {{ t('brand.slogan') }}
-      </p>
     </div>
 
     <!-- Search -->
