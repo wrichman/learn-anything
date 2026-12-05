@@ -88,7 +88,7 @@ function walkDir(dirPath, relativePrefix, includeBinary, filterFn, results) {
 }
 
 function scanTopicFiles(topicDir) {
-  const files = { sessions: [], exercises: [], quizzes: [] };
+  const files = { sessions: [], exercises: [], quizzes: [], reports: [] };
   walkDir(
     join(topicDir, 'sessions'),
     'sessions',
@@ -103,6 +103,14 @@ function scanTopicFiles(topicDir) {
     true,
     (name) => name.toLowerCase().endsWith('.json'),
     files.quizzes,
+  );
+  // AI-written course reports, e.g. reports/review-YYYY-MM-DD.md from /learn:review
+  walkDir(
+    join(topicDir, 'reports'),
+    'reports',
+    true,
+    (name) => name.toLowerCase().endsWith('.md'),
+    files.reports,
   );
   return files;
 }

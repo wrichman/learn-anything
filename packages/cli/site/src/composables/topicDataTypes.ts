@@ -39,6 +39,8 @@ export interface TopicFiles {
   sessions: string[];
   exercises: string[];
   quizzes: string[];
+  /** Course reports written by the AI, e.g. reports/review-YYYY-MM-DD.md. */
+  reports?: string[];
 }
 
 export interface SelectedFilePayload {

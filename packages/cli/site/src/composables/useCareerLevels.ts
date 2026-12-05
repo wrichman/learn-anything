@@ -29,7 +29,15 @@ export interface CareerCompany {
   color?: TrackColor;
   /** Slug of a Learn Anything topic that teaches this ladder (one domain per promotion). */
   courseTopic?: string;
+  /** Intro video shown at the top of the course's Skill match page (a YouTube link). */
+  courseVideo?: CourseVideo;
   levels: CareerLevel[];
+}
+
+export interface CourseVideo {
+  url: string;
+  title?: string;
+  channel?: string;
 }
 
 export interface CareerLevelsData {

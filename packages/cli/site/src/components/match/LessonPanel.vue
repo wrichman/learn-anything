@@ -1,13 +1,10 @@
 <script setup lang="ts">
 import { computed, inject, ref, watch } from 'vue';
 import { useI18n, type I18nKey } from '@/composables/useI18n';
-import {
-  loadTopicFiles,
-  loadFileContent,
-  getDataVersion,
-  type Concept,
-} from '@/composables/useTopicData';
-import { renderMarkdown } from '@/utils/markdown';
+import { loadTopicFiles, getDataVersion, type Concept } from '@/composables/useTopicData';
+import { fetchQuizDeck } from '@/components/quiz/quizApi';
+import type { QuizDeck, QuestionType } from '@/components/quiz/types';
+import MarkdownFile from './MarkdownFile.vue';
 import { lessonFiles, lessonPlan, type LessonStep } from './lessonFiles';
 import type { RatingOrNone } from './matchUtils';
 
@@ -34,11 +31,11 @@ const files = computed(() => {
 
 const plan = computed(() => lessonPlan(props.rating));
 
+/** Done = the learner actually did it (state.json), not just that material exists. */
 function done(step: LessonStep): boolean {
-  if (step === 'learn') return files.value.sessions.length > 0 || props.concept.explain_count > 0;
-  if (step === 'practice')
-    return files.value.exercises.length > 0 || props.concept.practice_count > 0;
-  return files.value.quizzes.length > 0;
+  if (step === 'learn') return props.concept.explain_count > 0;
+  if (step === 'practice') return props.concept.practice_count > 0;
+  return false;
 }
 
 const STEP_TITLE: Record<LessonStep, I18nKey> = {
@@ -74,30 +71,73 @@ async function copy(step: LessonStep) {
   }
 }
 
-/* --- Inline lesson notes (latest explain session) --- */
+/* --- Command output under each step --- */
 
-const notesOpen = ref(false);
-const notesHtml = ref('');
-const notesLoading = ref(false);
+const topicPath = (rel: string) => `/topics/${props.topicSlug}/${rel}`;
 
-watch(
-  () => [notesOpen.value, files.value.sessions[0]] as const,
-  async ([open, path]) => {
-    if (!open || !path) return;
-    notesLoading.value = true;
-    const md = await loadFileContent(`/topics/${props.topicSlug}/${path}`);
-    notesHtml.value = md ? renderMarkdown(md) : '';
-    notesLoading.value = false;
-  },
+const notesPath = computed(() => files.value.sessions[0]);
+/** The exercise brief (README.md), plus any other files (starter code, practice sessions). */
+const exerciseReadme = computed(() =>
+  files.value.exercises.find((p) => /(^|\/)readme\.md$/i.test(p)),
 );
+const exerciseExtras = computed(() =>
+  files.value.exercises.filter((p) => p !== exerciseReadme.value),
+);
+
+function hasOutput(step: LessonStep): boolean {
+  if (step === 'learn') return !!notesPath.value;
+  if (step === 'practice') return files.value.exercises.length > 0;
+  return files.value.quizzes.length > 0;
+}
+
+/** First required step starts open, the rest collapsed. */
+const open = ref<Set<LessonStep>>(new Set());
+watch(
+  () => props.concept.slug,
+  () => {
+    const first = plan.value.find((p) => !p.optional)?.step;
+    open.value = new Set(first ? [first] : []);
+  },
+  { immediate: true },
+);
+function toggle(step: LessonStep) {
+  const next = new Set(open.value);
+  if (next.has(step)) next.delete(step);
+  else next.add(step);
+  open.value = next;
+}
+
+/* Quiz deck summary: question count and types, no answers. */
+const deck = ref<QuizDeck | null>(null);
+watch(
+  () => [open.value.has('quiz'), files.value.quizzes[0]] as const,
+  async ([isOpen, path]) => {
+    if (!isOpen || !path || deck.value?.concept_slug === props.concept.slug) return;
+    try {
+      deck.value = await fetchQuizDeck(props.topicSlug, path.replace(/^quizzes\//, ''));
+    } catch {
+      deck.value = null;
+    }
+  },
+  { immediate: true },
+);
+
+const TYPE_KEY: Record<QuestionType, I18nKey> = {
+  multiple_choice: 'lesson.qtype.multiple_choice',
+  multi_select: 'lesson.qtype.multi_select',
+  true_false: 'lesson.qtype.true_false',
+  fill_in_blank: 'lesson.qtype.fill_in_blank',
+  error_correction: 'lesson.qtype.error_correction',
+};
+const deckTypes = computed(() => {
+  const counts = new Map<QuestionType, number>();
+  for (const q of deck.value?.questions ?? []) counts.set(q.type, (counts.get(q.type) ?? 0) + 1);
+  return [...counts].map(([type, n]) => `${n} ${t(TYPE_KEY[type])}`);
+});
 
 function startQuiz() {
   const latest = files.value.quizzes[0];
   if (latest) openQuiz({ path: latest.replace(/^quizzes\//, '') });
-}
-
-function openExercise(path: string) {
-  openFile(`/topics/${props.topicSlug}/${path}`, 'exercises');
 }
 
 const STATUS_KEY: Record<Concept['status'], I18nKey> = {
@@ -143,7 +183,6 @@ const STATUS_KEY: Record<Concept['status'], I18nKey> = {
         v-for="(p, n) in plan"
         :key="p.step"
         class="rounded-xl border border-(--color-divider) bg-(--color-bg) p-4"
-        :class="p.optional ? 'opacity-80' : ''"
       >
         <div class="flex items-start gap-3">
           <span
@@ -179,36 +218,8 @@ const STATUS_KEY: Record<Concept['status'], I18nKey> = {
             </p>
             <p class="mt-0.5 text-xs text-text-2">{{ t(STEP_BODY[p.step]) }}</p>
 
-            <!-- Existing material -->
+            <!-- Command -->
             <div class="mt-3 flex flex-wrap items-center gap-2">
-              <button
-                v-if="p.step === 'learn' && files.sessions.length > 0"
-                type="button"
-                class="rounded-lg bg-brand-2 px-3 py-1.5 text-xs font-medium text-white hover:bg-brand-1 cursor-pointer"
-                :aria-expanded="notesOpen"
-                @click="notesOpen = !notesOpen"
-              >
-                {{ notesOpen ? t('lesson.hideNotes') : t('lesson.readNotes') }}
-              </button>
-              <button
-                v-for="ex in p.step === 'practice' ? files.exercises.slice(0, 3) : []"
-                :key="ex"
-                type="button"
-                class="max-w-56 truncate rounded-lg border border-(--color-divider) px-3 py-1.5 text-xs text-text-1 hover:border-brand-2 cursor-pointer"
-                @click="openExercise(ex)"
-              >
-                {{ ex.split('/').pop() }}
-              </button>
-              <button
-                v-if="p.step === 'quiz' && files.quizzes.length > 0"
-                type="button"
-                class="rounded-lg bg-brand-2 px-3 py-1.5 text-xs font-medium text-white hover:bg-brand-1 cursor-pointer"
-                @click="startQuiz"
-              >
-                {{ t('lesson.startQuiz') }}
-              </button>
-
-              <!-- Generate / continue with the AI tutor -->
               <button
                 type="button"
                 class="inline-flex max-w-full items-center gap-2 rounded-lg border border-(--color-divider) bg-(--color-bg-soft) px-3 py-1.5 text-xs text-text-1 hover:border-brand-2 cursor-pointer"
@@ -220,16 +231,89 @@ const STATUS_KEY: Record<Concept['status'], I18nKey> = {
                   {{ copied === p.step ? t('match.copied') : t('onboarding.copy') }}
                 </span>
               </button>
+              <button
+                v-if="hasOutput(p.step)"
+                type="button"
+                class="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-text-2 hover:text-text-1 cursor-pointer"
+                :aria-expanded="open.has(p.step)"
+                @click="toggle(p.step)"
+              >
+                {{ open.has(p.step) ? t('lesson.hideOutput') : t('lesson.showOutput') }}
+                <svg
+                  class="h-3.5 w-3.5 transition-transform"
+                  :class="open.has(p.step) ? 'rotate-180' : ''"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  aria-hidden="true"
+                >
+                  <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <span v-else class="text-xs text-text-3">{{ t('lesson.noOutput') }}</span>
             </div>
 
-            <!-- Inline notes -->
+            <!-- Output -->
             <div
-              v-if="p.step === 'learn' && notesOpen"
-              class="mt-3 max-h-96 overflow-y-auto rounded-lg border border-(--color-divider) p-4"
+              v-if="hasOutput(p.step) && open.has(p.step)"
+              class="mt-3 overflow-hidden rounded-lg border border-(--color-divider)"
             >
-              <p v-if="notesLoading" class="text-xs text-text-3">{{ t('lesson.loading') }}</p>
-              <!-- eslint-disable-next-line vue/no-v-html -- renderMarkdown sanitizes with DOMPurify -->
-              <div v-else class="prose-content text-sm" v-html="notesHtml" />
+              <div
+                class="flex items-center gap-2 border-b border-(--color-divider) bg-(--color-bg-soft) px-3 py-1.5 text-[11px] font-medium text-text-3"
+              >
+                <span
+                  class="h-1.5 w-1.5 rounded-full bg-(--match-green-badge)"
+                  aria-hidden="true"
+                />
+                {{ t('lesson.output') }}
+              </div>
+
+              <!-- explain: lesson notes -->
+              <div v-if="p.step === 'learn' && notesPath" class="max-h-[32rem] overflow-y-auto p-4">
+                <MarkdownFile :path="topicPath(notesPath)" />
+              </div>
+
+              <!-- practice: exercise brief + files -->
+              <div v-else-if="p.step === 'practice'">
+                <div v-if="exerciseReadme" class="max-h-[32rem] overflow-y-auto p-4">
+                  <MarkdownFile :path="topicPath(exerciseReadme)" />
+                </div>
+                <div
+                  v-if="exerciseExtras.length > 0"
+                  class="flex flex-wrap items-center gap-2 border-t border-(--color-divider) px-4 py-3"
+                >
+                  <span class="text-xs text-text-3">{{ t('lesson.files') }}</span>
+                  <button
+                    v-for="ex in exerciseExtras"
+                    :key="ex"
+                    type="button"
+                    class="max-w-56 truncate rounded-lg border border-(--color-divider) bg-(--color-bg) px-2.5 py-1 font-mono text-xs text-text-1 hover:border-brand-2 cursor-pointer"
+                    @click="openFile(topicPath(ex), 'exercises')"
+                  >
+                    {{ ex.split('/').pop() }}
+                  </button>
+                </div>
+              </div>
+
+              <!-- quiz: deck summary -->
+              <div v-else-if="p.step === 'quiz'" class="flex flex-wrap items-center gap-3 p-4">
+                <div class="min-w-0 flex-1">
+                  <p class="text-sm font-medium text-text-1">
+                    {{
+                      t('lesson.quizReady').replace('{n}', String(deck?.questions.length ?? '…'))
+                    }}
+                  </p>
+                  <p class="mt-0.5 text-xs text-text-3">{{ deckTypes.join(' · ') }}</p>
+                </div>
+                <button
+                  type="button"
+                  class="rounded-lg bg-brand-2 px-3 py-1.5 text-xs font-medium text-white hover:bg-brand-1 cursor-pointer"
+                  @click="startQuiz"
+                >
+                  {{ t('lesson.startQuiz') }}
+                </button>
+              </div>
             </div>
           </div>
         </div>
