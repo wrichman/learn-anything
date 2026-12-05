@@ -8,7 +8,11 @@ const { t } = useI18n();
 const viewMode = inject<Ref<ViewMode>>('viewMode', ref<ViewMode>('map'));
 const setViewMode = inject<(m: ViewMode) => void>('setViewMode', () => {});
 
-const options: { value: ViewMode; label: 'topic.view.map' | 'topic.view.progress'; d: string }[] = [
+const options: {
+  value: ViewMode;
+  label: 'topic.view.map' | 'topic.view.progress' | 'topic.view.match';
+  d: string;
+}[] = [
   {
     value: 'map',
     label: 'topic.view.map',
@@ -18,6 +22,11 @@ const options: { value: ViewMode; label: 'topic.view.map' | 'topic.view.progress
     value: 'progress',
     label: 'topic.view.progress',
     d: 'M4 4v16h16 M9 16v-4 M13 16V8 M17 16v-6',
+  },
+  {
+    value: 'match',
+    label: 'topic.view.match',
+    d: 'M9 12l2 2 4-4 M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z',
   },
 ];
 </script>
@@ -40,7 +49,13 @@ const options: { value: ViewMode; label: 'topic.view.map' | 'topic.view.progress
       :aria-pressed="viewMode === opt.value"
       @click="setViewMode(opt.value)"
     >
-      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <svg
+        class="w-3.5 h-3.5"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" :d="opt.d" />
       </svg>
       {{ t(opt.label) }}

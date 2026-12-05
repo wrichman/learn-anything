@@ -86,6 +86,11 @@
   --career-stock: #3b7be8;
   --career-bonus: #e8b93b;
 
+  /* --- Skill match ratings --- */
+  --match-green: #18794e;
+  --match-yellow: #b7791f;
+  --match-red: #c53030;
+
   /* --- Code --- */
   --color-code-bg: var(--color-bg-alt);
 
@@ -122,6 +127,10 @@
   --color-mastered: #3dd68c;
   --color-mastered-rgb: 61 214 140;
   --color-progress: #f9b44e;
+
+  --match-green: #3dd68c;
+  --match-yellow: #f6c453;
+  --match-red: #f87171;
 }
 
 /* ------------------------------------------------------------------ */

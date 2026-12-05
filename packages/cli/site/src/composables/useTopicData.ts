@@ -10,7 +10,7 @@
 /* ================================================================== */
 
 import { ref } from 'vue';
-import type { StateV1, TopicSummary, TopicFiles } from './topicDataTypes';
+import type { StateV1, TopicSummary, TopicFiles, MatchV1 } from './topicDataTypes';
 import { createSSEListener } from './useSSE';
 import { clearFileContentCache, setFileContent } from './fileContentCache';
 
@@ -26,6 +26,9 @@ export type {
   TopicSummary,
   TopicFiles,
   SelectedFilePayload,
+  MatchRating,
+  ConceptMatch,
+  MatchV1,
 } from './topicDataTypes';
 
 export { loadFileContent, loadSessionContent, loadExerciseContent } from './fileContentCache';
@@ -41,6 +44,7 @@ let initVersion = 0;
 const stateBySlug = new Map<string, StateV1>();
 const knowledgeMapBySlug = new Map<string, string>();
 const filesBySlug = new Map<string, TopicFiles>();
+const matchBySlug = new Map<string, MatchV1>();
 
 let topicSummaryCache: TopicSummary[] | null = null;
 
@@ -61,6 +65,7 @@ function clearIndexes() {
   stateBySlug.clear();
   knowledgeMapBySlug.clear();
   filesBySlug.clear();
+  matchBySlug.clear();
   clearFileContentCache();
   topicSummaryCache = null;
 }
@@ -100,6 +105,7 @@ function buildIndexes(
       state: StateV1;
       knowledgeMap: string;
       files?: TopicFiles;
+      match?: MatchV1 | null;
     }
   >,
 ) {
@@ -109,6 +115,7 @@ function buildIndexes(
     stateBySlug.set(slug, data.state);
     knowledgeMapBySlug.set(slug, data.knowledgeMap || '');
     if (data.files) filesBySlug.set(slug, data.files);
+    if (isMatch(data.match)) matchBySlug.set(slug, data.match);
   }
 }
 
@@ -175,6 +182,17 @@ export function listAllTopics(): TopicSummary[] {
 
 export function loadTopic(slug: string): StateV1 | null {
   return stateBySlug.get(slug) ?? null;
+}
+
+/** Skill match for a topic, if /learn:match has been run for it. */
+export function loadMatch(slug: string): MatchV1 | null {
+  return matchBySlug.get(slug) ?? null;
+}
+
+function isMatch(value: unknown): value is MatchV1 {
+  if (!value || typeof value !== 'object') return false;
+  const concepts = (value as { concepts?: unknown }).concepts;
+  return !!concepts && typeof concepts === 'object' && !Array.isArray(concepts);
 }
 
 export function loadKnowledgeMap(slug: string): string | null {

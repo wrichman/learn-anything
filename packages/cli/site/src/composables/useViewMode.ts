@@ -1,7 +1,7 @@
 import { provide, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
-export type ViewMode = 'map' | 'progress';
+export type ViewMode = 'map' | 'progress' | 'match';
 
 export function useViewMode() {
   const route = useRoute();
@@ -15,15 +15,16 @@ export function useViewMode() {
     viewMode.value = mode;
     if (!syncUrl) return;
     const query = { ...route.query };
-    if (mode === 'progress') query.view = 'progress';
-    else delete query.view;
+    if (mode === 'map') delete query.view;
+    else query.view = mode;
     router.replace({ query });
   }
 
   provide('setViewMode', setMode);
 
   function restoreFromRoute(): void {
-    viewMode.value = route.query.view === 'progress' ? 'progress' : 'map';
+    const view = route.query.view;
+    viewMode.value = view === 'progress' || view === 'match' ? view : 'map';
   }
 
   watch(

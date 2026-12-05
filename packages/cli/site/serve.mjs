@@ -10,6 +10,9 @@ import {
   openSync,
   readSync,
   closeSync,
+  writeFileSync,
+  mkdirSync,
+  unlinkSync,
 } from 'node:fs';
 import { join, extname, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -18,6 +21,8 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const STATIC_DIR = __dirname;
 const TOPICS_DIR = process.env.TOPICS_DIR || join(__dirname, '..', '..', '.learn', 'topics');
 const PORT = parseInt(process.env.PORT || '24278', 10);
+/** Resume / LinkedIn files for skill matching: <.learn>/profile/ (personal data — keep out of git). */
+const PROFILE_DIR = join(dirname(resolve(TOPICS_DIR)), 'profile');
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -158,6 +163,118 @@ function safeReadText(filePath) {
 }
 
 /* ------------------------------------------------------------------ */
+/*  Profile uploads (resume / LinkedIn) for skill matching             */
+/* ------------------------------------------------------------------ */
+
+const PROFILE_KINDS = new Set(['resume', 'linkedin']);
+const PROFILE_EXTS = new Set(['.pdf', '.docx', '.txt', '.md']);
+const PROFILE_MAX_BYTES = 10 * 1024 * 1024;
+
+/**
+ * Writes are only accepted from this machine, from a page served by localhost,
+ * with a custom header (which a cross-site form cannot send without a CORS
+ * preflight this server never approves).
+ */
+function isTrustedWrite(req) {
+  const remote = req.socket.remoteAddress || '';
+  const loopback = remote === '127.0.0.1' || remote === '::1' || remote === '::ffff:127.0.0.1';
+  if (!loopback) return false;
+  if (req.headers['x-learn-anything'] !== '1') return false;
+  const origin = req.headers.origin;
+  if (origin) {
+    try {
+      const { hostname } = new URL(origin);
+      if (hostname !== 'localhost' && hostname !== '127.0.0.1' && hostname !== '[::1]')
+        return false;
+    } catch {
+      return false;
+    }
+  }
+  return true;
+}
+
+function listProfileFiles() {
+  if (!existsSync(PROFILE_DIR)) return [];
+  return readdirSync(PROFILE_DIR, { withFileTypes: true })
+    .filter((e) => e.isFile())
+    .map((e) => {
+      const ext = extname(e.name).toLowerCase();
+      const kind = e.name.slice(0, e.name.length - ext.length);
+      if (!PROFILE_KINDS.has(kind) || !PROFILE_EXTS.has(ext)) return null;
+      const st = statSync(join(PROFILE_DIR, e.name));
+      return { kind, name: e.name, size: st.size, updated: st.mtime.toISOString() };
+    })
+    .filter(Boolean);
+}
+
+function removeProfileKind(kind) {
+  for (const f of listProfileFiles()) {
+    if (f.kind === kind) unlinkSync(join(PROFILE_DIR, f.name));
+  }
+}
+
+function readBody(req, limit) {
+  return new Promise((resolveBody, reject) => {
+    const chunks = [];
+    let size = 0;
+    req.on('data', (chunk) => {
+      size += chunk.length;
+      if (size > limit) {
+        reject(new Error('too-large'));
+        req.destroy();
+        return;
+      }
+      chunks.push(chunk);
+    });
+    req.on('end', () => resolveBody(Buffer.concat(chunks)));
+    req.on('error', reject);
+  });
+}
+
+/**
+ * GET    /api/profile                         → { files: [...] }
+ * POST   /api/profile?kind=resume&ext=.pdf    → raw file body
+ * POST   /api/profile?kind=linkedin&ext=.txt  → raw text body (pasted profile)
+ * DELETE /api/profile?kind=resume
+ */
+async function handleProfile(req, res, url) {
+  if (req.method === 'GET') {
+    return json(res, { files: listProfileFiles() });
+  }
+  if (req.method !== 'POST' && req.method !== 'DELETE') {
+    return json(res, { error: 'Method not allowed' }, 405);
+  }
+  if (!isTrustedWrite(req)) {
+    return json(res, { error: 'Forbidden' }, 403);
+  }
+  const kind = url.searchParams.get('kind') || '';
+  if (!PROFILE_KINDS.has(kind)) {
+    return json(res, { error: 'kind must be resume or linkedin' }, 400);
+  }
+  if (req.method === 'DELETE') {
+    removeProfileKind(kind);
+    return json(res, { files: listProfileFiles() });
+  }
+  const ext = (url.searchParams.get('ext') || '').toLowerCase();
+  if (!PROFILE_EXTS.has(ext)) {
+    return json(res, { error: 'Use a .pdf, .docx, .txt or .md file' }, 400);
+  }
+  let body;
+  try {
+    body = await readBody(req, PROFILE_MAX_BYTES);
+  } catch {
+    return json(res, { error: 'File is larger than 10 MB' }, 413);
+  }
+  if (body.length === 0) {
+    return json(res, { error: 'Empty file' }, 400);
+  }
+  mkdirSync(PROFILE_DIR, { recursive: true });
+  removeProfileKind(kind);
+  writeFileSync(join(PROFILE_DIR, `${kind}${ext}`), body);
+  return json(res, { files: listProfileFiles() });
+}
+
+/* ------------------------------------------------------------------ */
 /*  File watcher → SSE                                                 */
 /* ------------------------------------------------------------------ */
 
@@ -249,8 +366,10 @@ function buildTopicData(slug) {
   const state = safeReadJson(join(topicDir, 'state.json'));
   const knowledgeMap = safeReadText(join(topicDir, 'knowledge-map.md')) || '';
   const files = scanTopicFiles(topicDir);
+  // Skill match from /learn:match (resume/LinkedIn vs. each concept), if one has been run.
+  const match = safeReadJson(join(topicDir, 'match.json'));
 
-  return { state, knowledgeMap, files };
+  return { state, knowledgeMap, files, match };
 }
 
 /** Read and return a single quiz deck JSON file with path traversal protection. */
@@ -513,6 +632,11 @@ function handler(req, res) {
     return json(res, data);
   }
 
+  if (pathname === '/api/profile') {
+    handleProfile(req, res, url).catch(() => json(res, { error: 'Upload failed' }, 500));
+    return;
+  }
+
   if (pathname === '/api/search-index') {
     return json(res, getSearchIndex());
   }
@@ -546,9 +670,7 @@ function handler(req, res) {
   }
 
   // Static files
-  // App routes (/career, /topics/x) have no file extension: serve the SPA shell.
-  const decoded = decodeURIComponent(pathname);
-  const cleanPath = pathname === '/' || !extname(decoded) ? '/index.html' : decoded;
+  const cleanPath = pathname === '/' ? '/index.html' : decodeURIComponent(pathname);
   serveStatic(res, cleanPath);
 }
 

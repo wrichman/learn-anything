@@ -3,6 +3,8 @@ import { computed, nextTick, onBeforeUnmount, ref } from 'vue';
 import CompCard from './CompCard.vue';
 import { useI18n } from '@/composables/useI18n';
 import type { CareerCompany, CareerLevel, TrackColor } from '@/composables/useCareerLevels';
+import { getDataVersion, loadMatch, loadTopic } from '@/composables/useTopicData';
+import { domainCounts } from '@/components/match/matchUtils';
 
 const props = withDefaults(
   defineProps<{
@@ -18,6 +20,46 @@ const props = withDefaults(
 );
 
 const { t } = useI18n();
+
+/**
+ * Skill-match summary for the promotion into a level: gap count (red), else
+ * partial count (yellow), else ready (green). Null when no match has been run.
+ */
+const gapsByLevel = computed(() => {
+  void getDataVersion();
+  const out = new Map<string, { label: string; short: string; color: string; title: string }>();
+  const topic = props.company.courseTopic;
+  const match = topic ? loadMatch(topic) : null;
+  const state = topic ? loadTopic(topic) : null;
+  if (!match || !state) return out;
+  for (const level of props.company.levels) {
+    const domain = state.domains.find((d) => d.slug === level.courseDomain);
+    if (!domain) continue;
+    const c = domainCounts(match, domain);
+    const title = `${c.red} ${t('match.red')} · ${c.yellow} ${t('match.yellow')} · ${c.green} ${t('match.green')}`;
+    if (c.red > 0)
+      out.set(level.code, {
+        label: `${c.red} ${t('match.gapsBadge')}`,
+        short: String(c.red),
+        color: 'var(--match-red)',
+        title,
+      });
+    else if (c.yellow > 0)
+      out.set(level.code, {
+        label: `${c.yellow} ${t('match.partialShort')}`,
+        short: String(c.yellow),
+        color: 'var(--match-yellow)',
+        title,
+      });
+    else if (c.green > 0)
+      out.set(level.code, { label: '✓', short: '✓', color: 'var(--match-green)', title });
+  }
+  return out;
+});
+
+function gapInfo(level: CareerLevel) {
+  return gapsByLevel.value.get(level.code) ?? null;
+}
 
 const emit = defineEmits<{ 'level-click': [level: CareerLevel, index: number] }>();
 
@@ -128,7 +170,7 @@ const activeLevel = computed(() =>
       :key="`${level.code}-${i}`"
       data-level-block
       type="button"
-      class="flex w-full flex-col items-center justify-center rounded-lg text-center transition-[filter,box-shadow] duration-150 cursor-pointer hover:brightness-95 focus-visible:outline-2 focus-visible:outline-brand-2 dark:hover:brightness-125"
+      class="relative flex w-full flex-col items-center justify-center rounded-lg text-center transition-[filter,box-shadow] duration-150 cursor-pointer hover:brightness-95 focus-visible:outline-2 focus-visible:outline-brand-2 dark:hover:brightness-125"
       :class="[compact ? 'px-2' : 'px-3', active === i && pinned ? 'ring-2 ring-brand-2' : '']"
       :style="blockStyle(level, i)"
       :aria-label="`${company.name} ${level.code}${level.title ? `, ${level.title}` : ''}`"
@@ -154,11 +196,24 @@ const activeLevel = computed(() =>
       </span>
       <span
         v-if="company.courseTopic && level.courseDomain"
-        class="mt-0.5 inline-flex items-center gap-1 text-brand-1"
-        :class="compact ? 'text-[10px]' : 'text-[11px]'"
+        class="inline-flex items-center gap-1"
+        :class="[
+          compact
+            ? 'absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-semibold tabular-nums'
+            : 'mt-0.5 text-[11px]',
+          gapInfo(level) ? 'text-text-2' : 'text-brand-1',
+        ]"
+        :title="gapInfo(level)?.title"
       >
-        <span class="h-1.5 w-1.5 rounded-full bg-brand-2" aria-hidden="true" />
-        {{ compact ? '' : t('career.lessons') }}
+        <span
+          class="h-1.5 w-1.5 rounded-full"
+          :style="{ background: gapInfo(level)?.color ?? 'var(--color-brand-2)' }"
+          aria-hidden="true"
+        />
+        <template v-if="gapInfo(level)">{{
+          compact ? gapInfo(level)?.short : gapInfo(level)?.label
+        }}</template>
+        <template v-else-if="!compact">{{ t('career.lessons') }}</template>
       </span>
     </button>
 

@@ -47,6 +47,12 @@ function openPage() {
   void router.push('/career');
   emit('navigated');
 }
+
+function openOnboarding() {
+  const topic = company.value?.courseTopic;
+  void router.push({ path: '/onboarding', query: topic ? { topic } : {} });
+  emit('navigated');
+}
 </script>
 
 <template>
@@ -80,5 +86,14 @@ function openPage() {
       compact
       @level-click="onLevelClick"
     />
+
+    <button
+      v-if="company.courseTopic"
+      type="button"
+      class="mt-3 w-full rounded-md border border-(--color-divider) px-3 py-1.5 text-xs font-medium text-text-2 hover:border-brand-2 hover:text-brand-2 transition-colors cursor-pointer"
+      @click="openOnboarding"
+    >
+      {{ t('match.getStarted') }}
+    </button>
   </section>
 </template>

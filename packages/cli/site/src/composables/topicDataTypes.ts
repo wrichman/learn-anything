@@ -53,3 +53,30 @@ export interface SelectedFilePayload {
 }
 
 export type OmitQuizSourceType = 'topics' | 'exercises';
+
+/* ------------------------------------------------------------------ */
+/*  Skill match (written by /learn:match into <topic>/match.json)      */
+/* ------------------------------------------------------------------ */
+
+/** green = already shown in the profile, yellow = partial evidence, red = gap. */
+export type MatchRating = 'green' | 'yellow' | 'red';
+
+export interface ConceptMatch {
+  rating: MatchRating;
+  /** Why: a short paraphrase of the resume/LinkedIn evidence, or what is missing. */
+  evidence?: string;
+}
+
+export interface MatchV1 {
+  version: 1;
+  topic: string;
+  created: string;
+  /** Profile files the match was made from, e.g. ["profile/resume.pdf"]. */
+  sources?: string[];
+  /** Estimated current level on the career track (e.g. "62"), if the topic is a career course. */
+  currentLevel?: string;
+  targetLevel?: string;
+  summary?: string;
+  /** Keyed by concept slug. */
+  concepts: Record<string, ConceptMatch>;
+}

@@ -150,6 +150,14 @@ export class InitCommand {
         chalk.dim('   — Quick text Q&A quiz (saved for re-practice)'),
       ),
     );
+    console.log(
+      cmd(
+        chalk.cyan('/learn:match [topic-name]'),
+        chalk.dim(
+          '     — Match your resume/LinkedIn to a topic; rate each lesson green/yellow/red',
+        ),
+      ),
+    );
     console.log('');
 
     if (this.context7Enabled) {
@@ -267,7 +275,7 @@ export class InitCommand {
         );
       }
 
-      // review → no scripts needed
+      // review / match → no scripts needed
     }
   }
 

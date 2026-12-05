@@ -14,6 +14,11 @@ const router = createRouter({
       component: () => import('@/views/CareerLevels.vue'),
     },
     {
+      path: '/onboarding',
+      name: 'onboarding',
+      component: () => import('@/views/Onboarding.vue'),
+    },
+    {
       path: '/topics/:slug',
       name: 'topic',
       component: () => import('@/views/TopicPage.vue'),

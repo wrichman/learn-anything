@@ -108,6 +108,61 @@ const en = {
   'career.noneSelected': 'Pick at least one company.',
   'career.lessons': 'Lessons',
   'career.clickForLessons': 'Click to open the lessons for this promotion →',
+  'topic.view.match': 'Skill match',
+  'match.title': 'Your lesson plan',
+  'match.green': 'Already have',
+  'match.yellow': 'Partial',
+  'match.red': 'Gap',
+  'match.unrated': 'Not rated',
+  'match.currentLevel': 'Current level',
+  'match.target': 'target',
+  'match.update': 'Update profile',
+  'match.startHere': 'Start here',
+  'match.learn': 'Learn',
+  'match.copyCommand': 'Copy the /learn:explain command for this lesson',
+  'match.copied': 'Copied',
+  'match.gapsShort': 'gaps',
+  'match.partialShort': 'partial',
+  'match.haveShort': 'have',
+  'match.emptyTitle': 'See which lessons you can skip',
+  'match.emptyBody':
+    'Add your resume or LinkedIn profile and every lesson gets rated green (you have it), yellow (partly) or red (a gap to close).',
+  'match.getStarted': 'Match my skills',
+  'match.gapsBadge': 'gaps',
+  'onboarding.title': 'Skill match',
+  'onboarding.subtitle':
+    'Match your experience to a career track so your lesson plan focuses on the gaps between you and your next promotion.',
+  'onboarding.resumeTitle': 'Upload your resume',
+  'onboarding.resumeBody': 'Your current resume, as a PDF or Word file.',
+  'onboarding.resumeDrop': 'Drop your resume here or click to choose',
+  'onboarding.fileTypes': 'PDF, Word (.docx), .txt or .md · up to 10 MB',
+  'onboarding.linkedinTitle': 'Add your LinkedIn profile',
+  'onboarding.linkedinBody':
+    "Optional, but it often lists projects and skills a resume leaves out. LinkedIn requires sign-in, so a profile link can't be read: export or paste it instead.",
+  'onboarding.linkedinPdf': 'Upload PDF',
+  'onboarding.linkedinPaste': 'Paste text',
+  'onboarding.linkedinPdfHowTo':
+    'On your LinkedIn profile, click More (or Resources) → Save to PDF.',
+  'onboarding.linkedinDrop': 'Drop your LinkedIn PDF here or click to choose',
+  'onboarding.pastePlaceholder': 'Paste your About, Experience and Skills sections…',
+  'onboarding.pasteTooShort':
+    'That looks too short to match against. Paste your About, Experience and Skills sections.',
+  'onboarding.savePasted': 'Save profile text',
+  'onboarding.uploading': 'Saving…',
+  'onboarding.replace': 'Replace',
+  'onboarding.remove': 'Remove',
+  'onboarding.matchTitle': 'Match against a career track',
+  'onboarding.matchBody':
+    'Your AI assistant reads your profile and rates every lesson in the track against it.',
+  'onboarding.track': 'Career track',
+  'onboarding.copy': 'Copy',
+  'onboarding.needProfile': 'Add a resume or LinkedIn profile first.',
+  'onboarding.runHint':
+    'Run this in Claude Code (or your AI tool) in the folder that holds .learn. This page updates when the match is saved.',
+  'onboarding.matched': 'Matched on',
+  'onboarding.seePlan': 'See my lesson plan',
+  'onboarding.privacy':
+    "Your files stay on this computer in .learn/profile/. Don't commit them, or match.json, to a public repository.",
 };
 
 export type I18nKey = keyof typeof en;

@@ -6,6 +6,7 @@ import {
   getLearnReviewSkillTemplate,
   getLearnStatusSkillTemplate,
   getLearnQuizSkillTemplate,
+  getLearnMatchSkillTemplate,
 } from '../src/core/templates/skill-templates.js';
 import {
   getSkillTemplates,
@@ -27,6 +28,7 @@ describe('Skill Templates', () => {
       'review',
       'status',
       'quiz',
+      'match',
     ]);
 
     for (const entry of templates) {
@@ -83,6 +85,7 @@ describe('Command Templates', () => {
       'review',
       'status',
       'quiz',
+      'match',
     ]);
   });
 
@@ -95,6 +98,7 @@ describe('Command Templates', () => {
       'review',
       'status',
       'quiz',
+      'match',
     ]);
     for (const c of contents) {
       expect(c.id).toBeTruthy();
@@ -428,5 +432,17 @@ describe('Context7 Guidance Injection', () => {
     const status = getLearnStatusSkillTemplate();
     expect(review.instructions).not.toContain('Context7');
     expect(status.instructions).not.toContain('Context7');
+  });
+
+  it('match template should rate every concept from the profile and keep it private', () => {
+    const t = getLearnMatchSkillTemplate();
+    expect(t.name).toBe('learn-anything-match');
+    expect(t.instructions).toContain('/learn:match');
+    expect(t.instructions).toContain('.learn/profile/');
+    expect(t.instructions).toContain('match.json');
+    expect(t.instructions).toMatch(/green[\s\S]*yellow[\s\S]*red/);
+    expect(t.instructions).toContain('Never invent evidence');
+    expect(t.instructions).toContain('.gitignore');
+    expect(t.instructions).toContain('Do NOT change state.json');
   });
 });
