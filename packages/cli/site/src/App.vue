@@ -83,7 +83,8 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="flex min-h-screen bg-(--color-page) text-(--color-ink)">
+  <router-view v-if="route.meta.bare" />
+  <div v-else class="flex min-h-screen bg-(--color-page) text-(--color-ink)">
     <AppSidebar
       :context="sidebarContext"
       :topic-slug="currentTopicSlug"
