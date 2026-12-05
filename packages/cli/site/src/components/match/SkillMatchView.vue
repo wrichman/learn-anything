@@ -145,7 +145,7 @@ onBeforeUnmount(() => clearTimeout(glowTimer));
 
   <div v-else>
     <!-- Watch-page header: video, title, channel row, description -->
-    <div class="-mx-6 -mt-10 bg-black lg:-mx-10">
+    <div class="-mx-6 -mt-20 bg-black lg:-mx-10 lg:-mt-10">
       <CourseVideo
         theater
         :video="company?.courseVideo"

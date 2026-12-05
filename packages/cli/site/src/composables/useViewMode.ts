@@ -27,8 +27,9 @@ export function useViewMode() {
     viewMode.value = view === 'progress' || view === 'match' ? view : 'map';
   }
 
+  // Follow the URL: a new topic, or a link that asks for a view (?view=match).
   watch(
-    () => route.params.slug,
+    () => [route.params.slug, route.query.view],
     () => restoreFromRoute(),
     { immediate: true },
   );

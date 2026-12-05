@@ -11,7 +11,7 @@ const props = withDefaults(
     company?: { slug: string; name: string; domain?: string; logo?: string } | null;
     /** Used when there is no company (e.g. a topic that isn't a career track). */
     name?: string;
-    size?: 'xs' | 'sm' | 'md' | 'lg';
+    size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
   }>(),
   { size: 'sm', company: null, name: '' },
 );
@@ -21,6 +21,7 @@ const SIZE = {
   sm: 'h-5 w-5 rounded-md text-[10px]',
   md: 'h-7 w-7 rounded-lg text-xs',
   lg: 'h-10 w-10 rounded-full text-base',
+  xl: 'h-12 w-12 rounded-xl text-lg shadow-lg',
 } as const;
 
 const label = computed(() => props.company?.name ?? props.name);

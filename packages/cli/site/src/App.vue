@@ -99,7 +99,7 @@ onUnmounted(() => {
     />
 
     <main class="flex-1 min-w-0 lg:pl-74">
-      <div class="px-6 py-10 lg:px-10">
+      <div class="px-6 pt-20 pb-10 lg:px-10 lg:pt-10">
         <router-view />
       </div>
     </main>

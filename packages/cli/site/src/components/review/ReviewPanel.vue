@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import UIcon from '@/components/icons/UIcon.vue';
 import { useReviewItems, type ReviewReason, type ReviewItem } from './useReview';
 import { useI18n, type I18nKey } from '@/composables/useI18n';
 import { useRouter } from 'vue-router';
@@ -14,9 +15,10 @@ const REASON_BORDER: Record<ReviewReason, string> = {
   stale: 'var(--color-text-3)',
 };
 
+/** Text shades stay at AA contrast on white and on dark. */
 const REASON_TEXT: Record<ReviewReason, string> = {
-  never_practiced: 'var(--color-brand-2)',
-  needs_practice: 'var(--color-brand-3)',
+  never_practiced: 'var(--color-brand-1)',
+  needs_practice: 'var(--color-brand-1)',
   low_confidence: 'var(--color-progress)',
   stale: 'var(--color-text-2)',
 };
@@ -41,35 +43,43 @@ function goToTopic(slug: string): void {
 </script>
 
 <template>
-  <div
-    v-if="items.length > 0"
-    class="bg-(--color-bg-soft) rounded-xl border border-(--color-divider) shadow-sm overflow-hidden lg:h-[400px] lg:flex lg:flex-col"
-  >
-    <!-- Header -->
-    <div class="flex items-baseline justify-between px-5 py-3 shrink-0">
-      <h3 class="text-sm font-semibold text-text-1">{{ t('review.title') }}</h3>
-      <span class="text-xs text-text-3 tabular-nums">{{ items.length }}</span>
+  <div v-if="items.length > 0">
+    <!-- Header (matches the page's section headings) -->
+    <div class="mb-4 flex items-baseline gap-2">
+      <h2 class="!m-0 !border-0 !p-0 text-lg font-semibold text-text-1">{{ t('review.title') }}</h2>
+      <span class="text-sm tabular-nums text-text-3">{{ items.length }}</span>
     </div>
 
     <!-- Items -->
-    <div class="divide-y divide-(--color-divider) border-t border-(--color-divider) lg:flex-1 lg:overflow-y-auto">
+    <div
+      class="divide-y divide-(--color-divider) overflow-hidden rounded-xl border border-(--color-divider) bg-(--color-bg) shadow-xs lg:max-h-[400px] lg:overflow-y-auto"
+    >
       <button
         v-for="item in items"
         :key="item.topicSlug + '-' + item.conceptSlug"
-        class="w-full flex items-center gap-3 pl-4 pr-5 py-2.5 text-left border-l-[3px] border-solid hover:bg-(--color-brand-soft) transition-all duration-150 cursor-pointer"
-        :style="{ borderLeftColor: REASON_BORDER[item.reason] }"
+        class="flex w-full items-center gap-3 px-4 py-3 text-left transition-colors duration-100 hover:bg-(--color-nav-active) cursor-pointer"
         @click="goToTopic(item.topicSlug)"
       >
-        <span class="flex-1 min-w-0 truncate text-sm font-medium text-text-1">
-          {{ item.conceptName }}
+        <span
+          class="h-2 w-2 shrink-0 rounded-full"
+          :style="{ background: REASON_BORDER[item.reason] }"
+          aria-hidden="true"
+        />
+        <span class="min-w-0 flex-1">
+          <span class="block truncate text-sm font-semibold text-text-1">{{
+            item.conceptName
+          }}</span>
+          <span class="mt-0.5 flex items-center gap-1.5 truncate text-xs text-text-3">
+            <span class="font-medium" :style="{ color: REASON_TEXT[item.reason] }">{{
+              t(REASON_KEYS[item.reason])
+            }}</span>
+            <span aria-hidden="true">·</span>
+            <span class="tabular-nums">{{ formatTime(item) }}</span>
+            <span aria-hidden="true">·</span>
+            <span class="truncate">{{ item.topicName }}</span>
+          </span>
         </span>
-        <span class="shrink-0 flex items-center gap-1.5 text-xs text-text-3 ml-3">
-          <span class="font-medium" :style="{ color: REASON_TEXT[item.reason] }">{{ t(REASON_KEYS[item.reason]) }}</span>
-          <span class="opacity-40">·</span>
-          <span class="tabular-nums">{{ formatTime(item) }}</span>
-          <span class="opacity-40 hidden sm:inline">·</span>
-          <span class="hidden sm:inline">{{ item.topicName }}</span>
-        </span>
+        <UIcon name="chevronRight" :size="16" class="shrink-0 text-(--color-nav-icon)" />
       </button>
     </div>
   </div>

@@ -8,16 +8,28 @@ import StatsHero from '@/components/stats/StatsHero.vue';
 import StatsSummary from '@/components/stats/StatsSummary.vue';
 import ReviewPanel from '@/components/review/ReviewPanel.vue';
 import { useReviewItems } from '@/components/review/useReview';
-import { useCertifications } from '@/composables/useCertifications';
-import AvatarGroup from '@/components/certify/AvatarGroup.vue';
-import CertifiedCheck from '@/components/certify/CertifiedCheck.vue';
+import TopicPoster from '@/components/dashboard/TopicPoster.vue';
+import { useCareerLevels } from '@/composables/useCareerLevels';
 
 const router = useRouter();
 const { t } = useI18n();
 const topics = computed(() => listAllTopics());
 const reviewItems = useReviewItems(8);
 const stats = useDashboardStats();
-const { course: courseCert } = useCertifications();
+const { data: career } = useCareerLevels();
+
+/** The career ladder a course belongs to, for its logo and colour. */
+function companyFor(slug: string) {
+  return career.value.companies.find((c) => c.courseTopic === slug) ?? null;
+}
+
+/** Career courses first, then the rest; most progress first within each. */
+const ordered = computed(() =>
+  [...topics.value].sort(
+    (a, b) =>
+      Number(!!companyFor(b.slug)) - Number(!!companyFor(a.slug)) || b.percentage - a.percentage,
+  ),
+);
 
 function goToTopic(slug: string) {
   router.push(`/topics/${slug}`);
@@ -25,118 +37,71 @@ function goToTopic(slug: string) {
 </script>
 
 <template>
-  <div class="w-full pr-0 lg:pr-8 xl:pr-12 2xl:pr-16">
-    <!-- Header — VitePress-style page heading with brand accent -->
-    <div class="flex items-center gap-3 mb-4">
-      <span class="w-1 h-6 rounded-full bg-brand-2 shrink-0" />
-      <h1>
+  <div class="w-full">
+    <!-- Page header (Untitled UI) -->
+    <header class="mb-8">
+      <h1
+        class="!m-0 !border-0 !p-0 text-2xl font-semibold tracking-[-0.02em] text-text-1 sm:text-3xl"
+      >
         {{ t('dashboard.title') }}
       </h1>
-    </div>
-    <p class="text-base text-text-2 mb-2">{{ t('brand.tagline') }}</p>
-    <p v-if="topics.length > 0" class="text-sm text-text-3 mb-10">
-      {{ topics.length }} {{ topics.length === 1 ? 'topic' : 'topics' }}
-    </p>
+      <p class="mt-1 text-base text-text-2">{{ t('dashboard.subtitle') }}</p>
+    </header>
 
     <!-- Empty state -->
     <div
       v-if="topics.length === 0"
-      class="flex flex-col items-center justify-center py-24 text-center"
+      class="flex flex-col items-center justify-center rounded-xl border border-dashed border-(--color-border) py-24 text-center"
     >
-      <p class="text-sm font-medium text-text-2 mb-2">
+      <p class="mb-2 text-sm font-semibold text-text-1">
         {{ t('dashboard.noTopics') }}
       </p>
-      <p class="text-xs text-text-3 max-w-md">
+      <p class="max-w-md text-sm text-text-2">
         {{ t('dashboard.startLearning') }}
       </p>
     </div>
 
-    <!-- Content (only when topics exist) -->
     <template v-else>
-      <!-- Topics band (top, full width) -->
-      <section class="mb-8">
-        <div class="grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-4">
-          <button
-            v-for="topic in topics"
-            :key="topic.slug"
-            class="text-left bg-(--color-bg-soft) rounded-xl border border-(--color-divider) p-6 shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:border-brand-2 transition-all duration-200 cursor-pointer"
-            @click="goToTopic(topic.slug)"
-          >
-            <!-- Title -->
-            <h3 class="text-base font-semibold text-text-1 leading-snug mb-3">
-              <template v-if="courseCert(topic.slug).certified">
-                {{ topic.name.split(' ').slice(0, -1).join(' ') }}
-                <span class="whitespace-nowrap"
-                  >{{ topic.name.split(' ').slice(-1)[0] }}
-                  <CertifiedCheck
-                    :size="16"
-                    :label="t('certify.courseCertified')"
-                    class="align-[-2px]"
-                /></span>
-              </template>
-              <template v-else>{{ topic.name }}</template>
-            </h3>
-
-            <!-- Stats -->
-            <p class="text-[13px] text-text-2 leading-relaxed">
-              {{ topic.domainCount }} {{ t('topic.domains') }} · {{ topic.totalConcepts }}
-              {{ t('topic.concepts') }} · {{ topic.masteredCount }}/{{ topic.totalConcepts }}
-              {{ t('topic.mastered') }}
-            </p>
-
-            <!-- Progress bar — mastered-green, slightly thicker -->
-            <div class="mt-4 flex items-center gap-3">
-              <div class="flex-1 h-1.5 bg-(--color-divider) rounded-full overflow-hidden">
-                <div
-                  class="h-full rounded-full bg-mastered transition-all duration-500"
-                  :style="{ width: `${topic.percentage}%` }"
-                />
-              </div>
-              <span class="text-xs font-semibold tabular-nums text-mastered">
-                {{ topic.percentage }}%
-              </span>
-            </div>
-
-            <!-- Certified learners -->
-            <div
-              v-if="courseCert(topic.slug).learners.length > 0"
-              class="mt-4 flex items-center gap-2 text-xs text-text-3"
-            >
-              <AvatarGroup
-                :people="courseCert(topic.slug).learners"
-                :max="5"
-                size="xs"
-                :label="t('certify.learners')"
-              />
-              <span>
-                <span class="font-semibold tabular-nums text-text-2">{{
-                  courseCert(topic.slug).learners.length
-                }}</span>
-                {{ t('certify.learners') }}
-              </span>
-            </div>
-          </button>
+      <!-- Courses: one row, like a streaming shelf -->
+      <section class="mb-10" :aria-label="t('dashboard.courses')">
+        <div class="mb-4 flex items-baseline gap-2">
+          <h2 class="!m-0 !border-0 !p-0 text-lg font-semibold text-text-1">
+            {{ t('dashboard.courses') }}
+          </h2>
+          <span class="text-sm tabular-nums text-text-3">{{ topics.length }}</span>
+        </div>
+        <div
+          class="-mx-1 grid snap-x snap-mandatory auto-cols-[minmax(240px,1fr)] grid-flow-col gap-5 overflow-x-auto px-1 pt-1 pb-3"
+        >
+          <div v-for="topic in ordered" :key="topic.slug" class="snap-start">
+            <TopicPoster
+              :topic="topic"
+              :company="companyFor(topic.slug)"
+              @open="goToTopic(topic.slug)"
+            />
+          </div>
         </div>
       </section>
 
-      <!-- Bottom: stats (left, grows) + review (right, fixed width) -->
-      <div class="flex flex-col lg:flex-row gap-8 lg:gap-10">
-        <!-- Left: merged stats card -->
-        <div class="flex-1 min-w-0">
+      <!-- Progress, then suggested review, both full width -->
+      <div class="flex flex-col gap-10">
+        <section class="min-w-0 flex-1" :aria-label="t('dashboard.progress')">
+          <h2 class="!m-0 !mb-4 !border-0 !p-0 text-lg font-semibold text-text-1">
+            {{ t('dashboard.progress') }}
+          </h2>
           <div
-            class="bg-(--color-bg-soft) rounded-xl border border-(--color-divider) shadow-sm overflow-hidden"
+            class="overflow-hidden rounded-xl border border-(--color-divider) bg-(--color-bg) shadow-xs"
           >
             <StatsHero :stats="stats" />
             <div class="border-t border-(--color-divider)">
               <StatsSummary :stats="stats" />
             </div>
           </div>
-        </div>
+        </section>
 
-        <!-- Right: Review panel (no longer sticky) -->
-        <aside v-if="reviewItems.length > 0" class="w-full lg:w-72 xl:w-96 2xl:w-xl shrink-0">
+        <section v-if="reviewItems.length > 0">
           <ReviewPanel />
-        </aside>
+        </section>
       </div>
     </template>
   </div>

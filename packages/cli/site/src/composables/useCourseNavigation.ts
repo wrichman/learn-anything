@@ -1,11 +1,12 @@
 import { useRouter } from 'vue-router';
-import { loadTopic } from '@/composables/useTopicData';
+import { loadMatch, loadTopic } from '@/composables/useTopicData';
 import { headingSlug } from '@/utils/slug';
 
 /**
- * Opens a career course topic at the section (domain) for one promotion.
- * The knowledge map renders after navigation, so the scroll retries briefly
- * until the heading exists.
+ * Opens a career course topic at the section (domain) for one promotion:
+ * on its Skill match page when the course has one (that chapter), otherwise
+ * on the knowledge map (that heading). The page renders after navigation,
+ * so the scroll retries briefly until the target exists.
  */
 export function useCourseNavigation() {
   const router = useRouter();
@@ -16,8 +17,13 @@ export function useCourseNavigation() {
   }
 
   async function openCourse(topic: string, domainSlug?: string) {
-    const hash = domainSlug ? sectionHash(topic, domainSlug) : '';
-    await router.push({ path: `/topics/${topic}`, hash });
+    const match = !!loadMatch(topic);
+    const hash = domainSlug
+      ? match
+        ? `#chapter-${domainSlug}`
+        : sectionHash(topic, domainSlug)
+      : '';
+    await router.push({ path: `/topics/${topic}`, query: match ? { view: 'match' } : {}, hash });
     if (!hash) return;
     for (let i = 0; i < 20; i++) {
       const el = document.querySelector(hash);
