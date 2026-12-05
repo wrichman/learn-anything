@@ -13,6 +13,7 @@ import { useQuizLauncher } from './composables/useQuizLauncher';
 import { useDarkMode } from './composables/useDarkMode';
 
 const route = useRoute();
+const isFocusedExercise = computed(() => route.name === 'smtp-courses' && !!route.params.exerciseId);
 
 useDarkMode();
 
@@ -83,7 +84,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <router-view v-if="route.meta.bare" />
+  <router-view v-if="route.meta.bare || isFocusedExercise" />
   <div v-else class="flex min-h-screen bg-(--color-page) text-(--color-ink)">
     <AppSidebar
       :context="sidebarContext"
