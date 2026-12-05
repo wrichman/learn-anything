@@ -2,6 +2,7 @@ const en = {
   'brand.slogan': 'Climb your career ladder in months',
   'brand.tagline': 'Climb to the top of your career in months, not years',
   'nav.home': 'Home',
+  'nav.level': 'Your level',
   'nav.career': 'Career levels',
   'nav.match': 'Match my skills',
   'nav.topics': 'Topics',

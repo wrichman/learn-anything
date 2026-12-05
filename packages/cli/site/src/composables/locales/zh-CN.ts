@@ -4,6 +4,7 @@ const zhCN: Record<I18nKey, string> = {
   'brand.slogan': '几个月内登上你的职业阶梯',
   'brand.tagline': '用几个月而不是几年，登上职业的顶峰',
   'nav.home': '首页',
+  'nav.level': '我的职级',
   'nav.career': '职级对比',
   'nav.match': '技能匹配',
   'nav.topics': '主题',
