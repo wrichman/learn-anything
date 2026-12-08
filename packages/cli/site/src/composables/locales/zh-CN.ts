@@ -1,7 +1,7 @@
 import type { I18nKey } from './en';
 
 const zhCN: Record<I18nKey, string> = {
-  'brand.slogan': '确定地用 10 个月而不是 10 年登上你的职业阶梯',
+  'brand.slogan': '几个月内登上你的职业阶梯',
   'brand.tagline': '用几个月而不是几年，登上职业的顶峰',
   'nav.home': '首页',
   'nav.level': '我的职级',
@@ -35,6 +35,7 @@ const zhCN: Record<I18nKey, string> = {
   'dashboard.lessons': '节课',
   'dashboard.progress': '我的进度',
   'dashboard.subtitle': '从上次中断处继续，或开始下一次晋升。',
+  'dashboard.noTopics': '还没有主题',
   'dashboard.title': '学习仪表盘',
   'dashboard.practiceCourses': '练习课程',
   'dashboard.startCourse': '开始课程',
@@ -269,13 +270,14 @@ const zhCN: Record<I18nKey, string> = {
   'mentors.from': '从',
   'mentors.to': '到',
   'mentors.learnFrom': '向导师学习',
-  'mentorLesson.back': "返回导师课程",
-  'mentorLesson.missing': "未找到该课程",
-  'mentorLesson.practice': "练习",
-  'mentorLesson.skills': "涵盖的技能",
-  'mentorLesson.courseLessons': "本课程的课时",
-  'mentorLesson.exercise': "用最近的一个项目练习「{lesson}」。写下当时的情况、你会做的决定，以及如何判断结果是否达到目标。",
-  'mentorLesson.reflection': "你做了什么取舍？下次会怎么改进？",
+  'mentorLesson.back': '返回导师课程',
+  'mentorLesson.missing': '未找到该课程',
+  'mentorLesson.practice': '练习',
+  'mentorLesson.skills': '涵盖的技能',
+  'mentorLesson.courseLessons': '本课程的课时',
+  'mentorLesson.exercise':
+    '用最近的一个项目练习「{lesson}」。写下当时的情况、你会做的决定，以及如何判断结果是否达到目标。',
+  'mentorLesson.reflection': '你做了什么取舍？下次会怎么改进？',
   'mentors.smtpCourses': '试试 Go SMTP 编程课程',
   'mentors.startLesson': '开始课程',
   'mentors.book': '预约',
